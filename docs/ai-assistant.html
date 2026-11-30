@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AI assistant — MedICS Documentation</title>
-  <meta name="description" content="The Chat panel and Agents Window: ask questions, hand off tasks, approve actions, and configure the provider." />
+  <meta name="description" content="Use the MedICS assistant in the desktop app, or install its Agent Skill and use the CLI from another agent." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../css/style.css" />
@@ -189,12 +189,28 @@ See <a href="settings.html#chat-agent-tab">Settings &amp; preferences</a> for ea
 <p class="anchor-note">The assistant's <strong>Customize agent</strong> action (in the Agents Window's ⋯ menu, or the
 <b>Customize</b> item in the session list) opens a dialog of instruction files that are prepended to every
 prompt — instructions, personality, notes about you, long-term memory and more.</p>
+
+
+<h3 id="other-agents">Use MedICS from another agent</h3>
+<p>Other coding and research agents can use MedICS through its installable <strong>Agent Skill</strong> and the <code>medics</code> command-line interface. The Skill teaches an agent how to discover and call MedICS tools; it does not install the MedICS desktop application or its Python dependencies.</p>
+<ol class="plain">
+<li>Install MedICS and make sure the <code>medics</code> command is available in the agent's terminal.</li>
+<li>Install the Skill from the MedICS repository:</li>
+</ol>
+<pre><code>npx skills add Medical-Image-Computing-Suite/MedICS --skill medics</code></pre>
+<p>On Windows PowerShell, use <code>npx.cmd</code> if the shell blocks the <code>npx</code> script.</p>
+<p>After the agent loads the Skill, it can list the installed tool schemas and call a tool by name:</p>
+<pre><code>medics tool
+medics tool ui_state --args-json '{}'</code></pre>
+<p>Keep the MedICS desktop app running when the agent needs the current GUI session. In that mode, CLI calls share the live workspace and permission rules; actions that need approval appear in MedICS. Without a running GUI, the CLI uses a separate headless runtime, so it cannot access in-memory GUI state and tools that require a desktop session will report that limitation.</p>
+<p>See the <a href="https://github.com/Medical-Image-Computing-Suite/MedICS/tree/main/skills/medics">MedICS Skill source</a> for the complete instructions and supported command examples.</p>
+
       </article>
       <nav class="docs-pager"><a class="prev" href="toolboxes.html"><span>&#8592; Previous</span>Toolboxes</a></nav>
     </main>
     <aside class="docs-toc">
       <div class="docs-toc__title">On this page</div>
-      <nav><ul><li><a class="lvl-2" href="#ai-assistant">AI assistant</a></li><li><a class="lvl-3" href="#using-the-chat">Using the chat</a></li><li><a class="lvl-3" href="#approvals">Approvals &amp; permissions</a></li><li><a class="lvl-3" href="#the-agents-window">The Agents Window</a></li><li><a class="lvl-3" href="#sessions">Sessions &amp; history</a></li><li><a class="lvl-3" href="#what-it-is-good-at">What it is good at</a></li><li><a class="lvl-3" href="#configuration">Configuration</a></li></ul></nav>
+      <nav><ul><li><a class="lvl-2" href="#ai-assistant">AI assistant</a></li><li><a class="lvl-3" href="#using-the-chat">Using the chat</a></li><li><a class="lvl-3" href="#approvals">Approvals &amp; permissions</a></li><li><a class="lvl-3" href="#the-agents-window">The Agents Window</a></li><li><a class="lvl-3" href="#sessions">Sessions &amp; history</a></li><li><a class="lvl-3" href="#what-it-is-good-at">What it is good at</a></li><li><a class="lvl-3" href="#configuration">Configuration</a></li><li><a class="lvl-3" href="#other-agents">Use MedICS from another agent</a></li></ul></nav>
     </aside>
   </div>
   <footer class="footer">
