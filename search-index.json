@@ -116,10 +116,10 @@
   {
    "page": "extensions.html",
    "pageTitle": "Extending abilities of MedICS",
-   "section": "OCT Viewer",
+   "section": "OCTAnalyzer",
    "id": "official",
    "url": "extensions.html#official",
-   "text": "OCT Viewer Medical Imaging OCT / OCTA visualization and analysis. pip Copy pip install medics-ext-oct-viewer"
+   "text": "OCTAnalyzer Medical Imaging OCT / OCTA visualization and analysis. pip Copy pip install medics-ext-oct-viewer"
   },
   {
    "page": "extensions.html",
@@ -143,7 +143,7 @@
    "section": "Extension user guides",
    "id": "official",
    "url": "extensions.html#official",
-   "text": "Extension user guides Each guide is maintained as Markdown in its extension repository and rendered for this site: Volume Viewer ? GraphicPy ? Image Labeler Retinal Layer Segmentation ? Volume Labeler ? OCT Viewer Image Registration ? Image Processing ? OCT/OCTA Enhancement Browse all published packages on PyPI , or see the wiki for the full catalogue. Update one later with pip install --upgrade medics-ext-volume-viewer ."
+   "text": "Extension user guides Each guide is maintained as Markdown in its extension repository and rendered for this site: Volume Viewer ? GraphicPy ? Image Labeler Retinal Layer Segmentation ? Volume Labeler ? OCTAnalyzer Image Registration ? Image Processing ? OCT/OCTA Enhancement Browse all published packages on PyPI , or see the wiki for the full catalogue. Update one later with pip install --upgrade medics-ext-volume-viewer ."
   },
   {
    "page": "extensions.html",
@@ -735,7 +735,7 @@
    "section": "Overview",
    "id": "overview",
    "url": "docs/retinal-layer-segmentation.html#overview",
-   "text": "Overview Retinal Layer Segmentation runs on OCT volume for segmenting retina. It runs a deep-learning model on every B-scan, detects the retinal layer boundaries, reconstructs them into smooth curves, and builds a 3-D view of the layers across the volume. Everything runs locally. Your data never leave the machine. The extension opens its own window, titled RetinalLayerSegmentation . Retinal Layer Segmentation. A data source and control panel on the left, and four linked views on the right."
+   "text": "Overview Retinal Layer Segmentation runs on OCT volume for segmenting retina. It runs a deep-learning model on every B-scan, detects the retinal layer boundaries, reconstructs them into smooth curves, and builds a 3-D view of the layers across the volume. Everything runs locally. Your data never leave the machine. The extension opens its own window, titled RetinalLayerSegmentation . Retinal Layer Segmentation. The current empty workspace has controls on the left and four linked views on the right."
   },
   {
    "page": "docs/retinal-layer-segmentation.html",
@@ -855,7 +855,7 @@
    "section": "The Retinal Layer Segmentation window",
    "id": "the-retinal-layer-segmentation-window",
    "url": "docs/retinal-layer-segmentation.html#the-retinal-layer-segmentation-window",
-   "text": "The Retinal Layer Segmentation window The window has two areas. The left panel holds everything you operate; the right side shows four linked views of the data. Loaded volume. An OCT volume loaded and segmented; the four views show the corresponding frames."
+   "text": "The Retinal Layer Segmentation window The window has two areas. The left panel holds everything you operate; the right side shows four linked views of the data. Synthetic example. This 32-frame TIFF stack contains a geometric object, not retinal anatomy. No segmentation or OCTA is loaded; the image illustrates the current views and frame controls, not segmentation results. Fabricated boundaries. The colored curves were generated separately for illustration and loaded over the same geometric stack. They are not AI predictions or retinal measurements. The 3-D panel remains blank in this capture."
   },
   {
    "page": "docs/retinal-layer-segmentation.html",
@@ -863,7 +863,7 @@
    "section": "Data source",
    "id": "data-source",
    "url": "docs/retinal-layer-segmentation.html#data-source",
-   "text": "Data source The top of the left panel loads input data. It has two tabs. Data source. The File and Save to WS tabs at the top of the left panel. Switching tabs between File (load) and Save to WS (transfer)."
+   "text": "Data source The top of the left panel loads input data. It has two tabs. Switch between File (load) and Save to WS (transfer)."
   },
   {
    "page": "docs/retinal-layer-segmentation.html",
@@ -927,7 +927,7 @@
    "section": "Segmentation controls",
    "id": "segmentation-controls",
    "url": "docs/retinal-layer-segmentation.html#segmentation-controls",
-   "text": "Segmentation controls These controls drive the AI model and the manual refinement. They sit below the data and preprocessing groups. Segmentation controls. Run AI Segmentation, scan options, device, corrector, interpolation and save."
+   "text": "Segmentation controls These controls drive the AI model and the manual refinement. They sit below the data and preprocessing groups. Segmentation controls. Automatic segmentation options and ROI appear above the manual corrector and interpolation controls; saving is below them."
   },
   {
    "page": "docs/retinal-layer-segmentation.html",
@@ -1039,7 +1039,7 @@
    "section": "Status bar",
    "id": "status-bar",
    "url": "docs/retinal-layer-segmentation.html#status-bar",
-   "text": "Status bar The bar along the bottom reports where the pointer is and what the data is. Status bar. Pointer position, pixel value under the pointer, the volume shape, and its dtype. Readout Meaning Pointer position Where the pointer is in the hovered image, in data coordinates. index The pixel value under the pointer. Shape The loaded volume's shape (frames × rows × columns); shows No data loaded before you load anything. Dtype The volume's data type. One-off messages — loading, saving, warnings — also appear here."
+   "text": "Status bar The bar along the bottom reports where the pointer is and what the data is. Status bar. The status bar reports the loaded volume shape and dtype, along with pointer information when available. Readout Meaning Pointer position Where the pointer is in the hovered image, in data coordinates. index The pixel value under the pointer. Shape The loaded volume's shape (frames × rows × columns); shows No data loaded before you load anything. Dtype The volume's data type. One-off messages — loading, saving, warnings — also appear here."
   },
   {
    "page": "docs/retinal-layer-segmentation.html",
@@ -2259,7 +2259,7 @@
   },
   {
    "page": "docs/oct-viewer.html",
-   "pageTitle": "MedICS Extension: OCT / OCTA Viewer",
+   "pageTitle": "OCTAnalyzer (formerly OCT Viewer)",
    "section": "Overview",
    "id": "overview",
    "url": "docs/oct-viewer.html#overview",
@@ -2267,7 +2267,7 @@
   },
   {
    "page": "docs/oct-viewer.html",
-   "pageTitle": "MedICS Extension: OCT / OCTA Viewer",
+   "pageTitle": "OCTAnalyzer (formerly OCT Viewer)",
    "section": "Requirements",
    "id": "requirements",
    "url": "docs/oct-viewer.html#requirements",
@@ -2275,15 +2275,15 @@
   },
   {
    "page": "docs/oct-viewer.html",
-   "pageTitle": "MedICS Extension: OCT / OCTA Viewer",
+   "pageTitle": "OCTAnalyzer (formerly OCT Viewer)",
    "section": "Installation",
    "id": "installation",
    "url": "docs/oct-viewer.html#installation",
-   "text": "Installation pip install medics-ext-oct-viewer Then start MedICS: medics # or python -m medics Open OCTAnalyzer from the Extensions menu. The viewer appears in a MedICS tab."
+   "text": "Installation pip install medics-ext-oct-analyzer Then start MedICS: medics # or python -m medics Open OCTAnalyzer from the Extensions menu. The viewer appears in a MedICS tab."
   },
   {
    "page": "docs/oct-viewer.html",
-   "pageTitle": "MedICS Extension: OCT / OCTA Viewer",
+   "pageTitle": "OCTAnalyzer (formerly OCT Viewer)",
    "section": "Supported files",
    "id": "supported-files",
    "url": "docs/oct-viewer.html#supported-files",
@@ -2291,15 +2291,15 @@
   },
   {
    "page": "docs/oct-viewer.html",
-   "pageTitle": "MedICS Extension: OCT / OCTA Viewer",
+   "pageTitle": "OCTAnalyzer (formerly OCT Viewer)",
    "section": "Window layout",
    "id": "window-layout",
    "url": "docs/oct-viewer.html#window-layout",
-   "text": "Window layout The left side panel has three data-source tabs, then frame / transform controls. The slab list sits below the transforms and drives the en-face maps. Workspace — pick arrays already in the MedICS workspace. File — browse or drop files from disk. Transfer — push loaded OCT, OCTA, or segmentation into the workspace under a name you choose. The Analyzer checkboxes below Flatten show or hide OCT, OCTA, Thickness, retinal fluid, Drusen, Geographic Atrophy, Vessel Density, Nonperfusion area, Skeleton, and Fractal Dimension panels. Only OCT and OCTA are enabled initially. Hover over the"
+   "text": "Window layout The left panel has File and Transfer tabs, followed by frame, resolution, flattening, Analyzer and slab controls. Drag a workspace variable onto the window to load it; the former Workspace selector tab is hidden. Transfer sends loaded data back to the workspace. The Analyzer checkboxes below Flatten show or hide OCT Enface, OCTA Enface, Thickness, Vessel Density and Skeleton panels. Other analyzer controls are currently hidden. Only OCT and OCTA are enabled initially. Hover over the sidebar controls and panel tools for descriptions. Hiding a panel retains it for reopening; change"
   },
   {
    "page": "docs/oct-viewer.html",
-   "pageTitle": "MedICS Extension: OCT / OCTA Viewer",
+   "pageTitle": "OCTAnalyzer (formerly OCT Viewer)",
    "section": "Load data",
    "id": "load-data",
    "url": "docs/oct-viewer.html#load-data",
@@ -2307,15 +2307,15 @@
   },
   {
    "page": "docs/oct-viewer.html",
-   "pageTitle": "MedICS Extension: OCT / OCTA Viewer",
+   "pageTitle": "OCTAnalyzer (formerly OCT Viewer)",
    "section": "From the workspace",
    "id": "from-the-workspace",
    "url": "docs/oct-viewer.html#from-the-workspace",
-   "text": "From the workspace Open the Workspace tab. Choose OCT, OCTA, and/or Segment from the dropdowns. Click the refresh button if you just imported variables in MedICS. The viewer updates as soon as a valid array is selected. You can also drag a variable from the MedICS variables panel onto the window ( ws.variable_name ). Volumes load as OCT/OCTA; curve dictionaries load as segmentation (you will be asked to confirm)."
+   "text": "From the workspace Drag a variable from the MedICS variables panel onto the window ( ws.variable_name ). Volumes load as OCT/OCTA; curve dictionaries load as segmentation (you will be asked to confirm)."
   },
   {
    "page": "docs/oct-viewer.html",
-   "pageTitle": "MedICS Extension: OCT / OCTA Viewer",
+   "pageTitle": "OCTAnalyzer (formerly OCT Viewer)",
    "section": "From files",
    "id": "from-files",
    "url": "docs/oct-viewer.html#from-files",
@@ -2323,7 +2323,7 @@
   },
   {
    "page": "docs/oct-viewer.html",
-   "pageTitle": "MedICS Extension: OCT / OCTA Viewer",
+   "pageTitle": "OCTAnalyzer (formerly OCT Viewer)",
    "section": "Custom readers",
    "id": "custom-readers",
    "url": "docs/oct-viewer.html#custom-readers",
@@ -2331,7 +2331,7 @@
   },
   {
    "page": "docs/oct-viewer.html",
-   "pageTitle": "MedICS Extension: OCT / OCTA Viewer",
+   "pageTitle": "OCTAnalyzer (formerly OCT Viewer)",
    "section": "Paired files",
    "id": "paired-files",
    "url": "docs/oct-viewer.html#paired-files",
@@ -2339,15 +2339,15 @@
   },
   {
    "page": "docs/oct-viewer.html",
-   "pageTitle": "MedICS Extension: OCT / OCTA Viewer",
+   "pageTitle": "OCTAnalyzer (formerly OCT Viewer)",
    "section": "Worked example: browse and transfer a synthetic stack",
    "id": "worked-example-browse-and-transfer-a-synthetic-stack",
    "url": "docs/oct-viewer.html#worked-example-browse-and-transfer-a-synthetic-stack",
-   "text": "Worked example: browse and transfer a synthetic stack Download the synthetic TIFF stack . It contains 32 frames of 128 x 128 pixels and depicts a geometric object, not retinal anatomy. No OCTA volume or layer segmentation is included. Import the TIFF as a three-dimensional variable into the MedICS workspace. For example, in Volume Viewer select File > Load Volume... , then use the volume card's Save to Workspace button and name the variable synthetic_volume . The workspace should show shape (32, 128, 128) and type uint8 . Open OCTAnalyzer , choose the Workspace tab, press the refresh button ne"
+   "text": "Worked example: browse and transfer a synthetic stack Download the synthetic TIFF stack . It contains 32 frames of 128 x 128 pixels and depicts a geometric object, not retinal anatomy. No OCTA volume or layer segmentation is included. Import the TIFF as a three-dimensional variable into the MedICS workspace. For example, in Volume Viewer select File > Load Volume... , then use the volume card's Save to Workspace button and name the variable synthetic_volume . The workspace should show shape (32, 128, 128) and type uint8 . Open OCTAnalyzer and drag synthetic_volume from the Variables panel onto"
   },
   {
    "page": "docs/oct-viewer.html",
-   "pageTitle": "MedICS Extension: OCT / OCTA Viewer",
+   "pageTitle": "OCTAnalyzer (formerly OCT Viewer)",
    "section": "Navigate the volume",
    "id": "navigate-the-volume",
    "url": "docs/oct-viewer.html#navigate-the-volume",
@@ -2355,7 +2355,7 @@
   },
   {
    "page": "docs/oct-viewer.html",
-   "pageTitle": "MedICS Extension: OCT / OCTA Viewer",
+   "pageTitle": "OCTAnalyzer (formerly OCT Viewer)",
    "section": "Frame control",
    "id": "frame-control",
    "url": "docs/oct-viewer.html#frame-control",
@@ -2363,7 +2363,7 @@
   },
   {
    "page": "docs/oct-viewer.html",
-   "pageTitle": "MedICS Extension: OCT / OCTA Viewer",
+   "pageTitle": "OCTAnalyzer (formerly OCT Viewer)",
    "section": "Linked crosshairs",
    "id": "linked-crosshairs",
    "url": "docs/oct-viewer.html#linked-crosshairs",
@@ -2371,7 +2371,7 @@
   },
   {
    "page": "docs/oct-viewer.html",
-   "pageTitle": "MedICS Extension: OCT / OCTA Viewer",
+   "pageTitle": "OCTAnalyzer (formerly OCT Viewer)",
    "section": "Zoom and pan",
    "id": "zoom-and-pan",
    "url": "docs/oct-viewer.html#zoom-and-pan",
@@ -2379,7 +2379,7 @@
   },
   {
    "page": "docs/oct-viewer.html",
-   "pageTitle": "MedICS Extension: OCT / OCTA Viewer",
+   "pageTitle": "OCTAnalyzer (formerly OCT Viewer)",
    "section": "Hide panes",
    "id": "hide-panes",
    "url": "docs/oct-viewer.html#hide-panes",
@@ -2387,7 +2387,7 @@
   },
   {
    "page": "docs/oct-viewer.html",
-   "pageTitle": "MedICS Extension: OCT / OCTA Viewer",
+   "pageTitle": "OCTAnalyzer (formerly OCT Viewer)",
    "section": "En-face slabs",
    "id": "en-face-slabs",
    "url": "docs/oct-viewer.html#en-face-slabs",
@@ -2395,7 +2395,7 @@
   },
   {
    "page": "docs/oct-viewer.html",
-   "pageTitle": "MedICS Extension: OCT / OCTA Viewer",
+   "pageTitle": "OCTAnalyzer (formerly OCT Viewer)",
    "section": "Presets",
    "id": "presets",
    "url": "docs/oct-viewer.html#presets",
@@ -2403,7 +2403,7 @@
   },
   {
    "page": "docs/oct-viewer.html",
-   "pageTitle": "MedICS Extension: OCT / OCTA Viewer",
+   "pageTitle": "OCTAnalyzer (formerly OCT Viewer)",
    "section": "Projection mode",
    "id": "projection-mode",
    "url": "docs/oct-viewer.html#projection-mode",
@@ -2411,7 +2411,7 @@
   },
   {
    "page": "docs/oct-viewer.html",
-   "pageTitle": "MedICS Extension: OCT / OCTA Viewer",
+   "pageTitle": "OCTAnalyzer (formerly OCT Viewer)",
    "section": "Contrast and colormap",
    "id": "contrast-and-colormap",
    "url": "docs/oct-viewer.html#contrast-and-colormap",
@@ -2419,7 +2419,7 @@
   },
   {
    "page": "docs/oct-viewer.html",
-   "pageTitle": "MedICS Extension: OCT / OCTA Viewer",
+   "pageTitle": "OCTAnalyzer (formerly OCT Viewer)",
    "section": "Layer overlay",
    "id": "layer-overlay",
    "url": "docs/oct-viewer.html#layer-overlay",
@@ -2427,7 +2427,7 @@
   },
   {
    "page": "docs/oct-viewer.html",
-   "pageTitle": "MedICS Extension: OCT / OCTA Viewer",
+   "pageTitle": "OCTAnalyzer (formerly OCT Viewer)",
    "section": "Layer names",
    "id": "layer-names",
    "url": "docs/oct-viewer.html#layer-names",
@@ -2435,15 +2435,15 @@
   },
   {
    "page": "docs/oct-viewer.html",
-   "pageTitle": "MedICS Extension: OCT / OCTA Viewer",
+   "pageTitle": "OCTAnalyzer (formerly OCT Viewer)",
    "section": "Transforms",
    "id": "transforms",
    "url": "docs/oct-viewer.html#transforms",
-   "text": "Transforms The Data Transform group applies to the currently loaded volumes. Control What it does Flatten None , Fitting , or RPE-BM . Fitting / RPE-BM axially flatten the retina (and OCTA, if loaded) so en-face slabs follow anatomy. RPE-BM uses the RPEBM curve. Permute Reorder axes ( 0,1,2 is frames, depth, width). Use this when a vendor volume is stored in a different order. Flip Axis None , Left-Right , or Up-Down . ROI Top and bottom depth indices. Auto estimates a retina-containing band so projections ignore empty vitreous/sclera. Flattening can take a few seconds on large volumes; a prog"
+   "text": "Transforms The Flatten control applies to the currently loaded volumes. Permute, Flip Axis and ROI controls are currently hidden; the viewer uses the full depth. Control What it does Flatten None , Fitting , or RPE-BM . Fitting / RPE-BM axially flatten the retina (and OCTA, if loaded) so en-face slabs follow anatomy. RPE-BM uses the RPEBM curve. Flattening can take a few seconds on large volumes; a progress dialog is shown. Segmentation curves are updated to stay aligned with the flattened data."
   },
   {
    "page": "docs/oct-viewer.html",
-   "pageTitle": "MedICS Extension: OCT / OCTA Viewer",
+   "pageTitle": "OCTAnalyzer (formerly OCT Viewer)",
    "section": "Scan resolution",
    "id": "scan-resolution",
    "url": "docs/oct-viewer.html#scan-resolution",
@@ -2451,15 +2451,15 @@
   },
   {
    "page": "docs/oct-viewer.html",
-   "pageTitle": "MedICS Extension: OCT / OCTA Viewer",
+   "pageTitle": "OCTAnalyzer (formerly OCT Viewer)",
    "section": "Send data to the workspace",
    "id": "send-data-to-the-workspace",
    "url": "docs/oct-viewer.html#send-data-to-the-workspace",
-   "text": "Send data to the workspace On the Transfer tab: Optionally rename the variables ( oct_data , octa_data , seg_data by default). Names must be valid Python identifiers. Click >> next to OCT, OCTA, or Segment. The arrays appear in the MedICS workspace and in the Workspace dropdowns after refresh. Use this to hand volumes to other extensions (layer segmentation, quantification, custom scripts)."
+   "text": "Send data to the workspace On the Transfer tab: Optionally rename the variables ( oct_data , octa_data , seg_data by default). Names must be valid Python identifiers. Click >> next to OCT, OCTA, or Segment. The arrays appear in the MedICS workspace after refresh. Use this to hand volumes to other extensions (layer segmentation, quantification, custom scripts)."
   },
   {
    "page": "docs/oct-viewer.html",
-   "pageTitle": "MedICS Extension: OCT / OCTA Viewer",
+   "pageTitle": "OCTAnalyzer (formerly OCT Viewer)",
    "section": "Typical workflows",
    "id": "typical-workflows",
    "url": "docs/oct-viewer.html#typical-workflows",
@@ -2467,7 +2467,7 @@
   },
   {
    "page": "docs/oct-viewer.html",
-   "pageTitle": "MedICS Extension: OCT / OCTA Viewer",
+   "pageTitle": "OCTAnalyzer (formerly OCT Viewer)",
    "section": "Review a paired OCT / OCTA cube",
    "id": "review-a-paired-oct-octa-cube",
    "url": "docs/oct-viewer.html#review-a-paired-oct-octa-cube",
@@ -2475,15 +2475,15 @@
   },
   {
    "page": "docs/oct-viewer.html",
-   "pageTitle": "MedICS Extension: OCT / OCTA Viewer",
+   "pageTitle": "OCTAnalyzer (formerly OCT Viewer)",
    "section": "Inspect a segmented retina",
    "id": "inspect-a-segmented-retina",
    "url": "docs/oct-viewer.html#inspect-a-segmented-retina",
-   "text": "Inspect a segmented retina Load OCT (and OCTA if available). Load the matching *_seg.mat / .json / .med segmentation. Confirm layer curves overlay the B-scans. Choose Retina , NFL , or a custom ILM–RPEBM slab and switch projection to Thickness for a thickness map."
+   "text": "Inspect a segmented retina Load OCT (and OCTA if available). Load the matching *_seg.mat / .json / .med segmentation. Confirm layer curves overlay the B-scans. Choose Retina , NFL , or a custom ILM–RPEBM slab and switch enable Thickness in Analyzer for a thickness map."
   },
   {
    "page": "docs/oct-viewer.html",
-   "pageTitle": "MedICS Extension: OCT / OCTA Viewer",
+   "pageTitle": "OCTAnalyzer (formerly OCT Viewer)",
    "section": "Flatten for cleaner en-face maps",
    "id": "flatten-for-cleaner-en-face-maps",
    "url": "docs/oct-viewer.html#flatten-for-cleaner-en-face-maps",
@@ -2491,7 +2491,7 @@
   },
   {
    "page": "docs/oct-viewer.html",
-   "pageTitle": "MedICS Extension: OCT / OCTA Viewer",
+   "pageTitle": "OCTAnalyzer (formerly OCT Viewer)",
    "section": "Work from the MedICS workspace",
    "id": "work-from-the-medics-workspace",
    "url": "docs/oct-viewer.html#work-from-the-medics-workspace",
@@ -2499,35 +2499,35 @@
   },
   {
    "page": "docs/oct-viewer.html",
-   "pageTitle": "MedICS Extension: OCT / OCTA Viewer",
+   "pageTitle": "OCTAnalyzer (formerly OCT Viewer)",
    "section": "Tips",
    "id": "tips",
    "url": "docs/oct-viewer.html#tips",
-   "text": "Tips Uncheck OCTA before Load Data if the paired flow file is missing or you only need structure. If B-scans look rotated or the en-face map is stretched, try Permute and transpose on the en-face pane before assuming the file is wrong. Auto ROI is a good first step when vitreous or deep choroid dominates the projection. Drop .med / .mat containers rather than guessing keys — the group picker lists every array in the file. The status bar reports shape as frames × depth × width after load."
+   "text": "Tips Uncheck OCTA before Load Data if the paired flow file is missing or you only need structure. Use transpose on an en-face pane to change its display orientation. Drop .med / .mat containers rather than guessing keys — the group picker lists every array in the file. The status bar reports shape as frames × depth × width after load."
   },
   {
    "page": "docs/oct-viewer.html",
-   "pageTitle": "MedICS Extension: OCT / OCTA Viewer",
+   "pageTitle": "OCTAnalyzer (formerly OCT Viewer)",
    "section": "Troubleshooting",
    "id": "troubleshooting",
    "url": "docs/oct-viewer.html#troubleshooting",
-   "text": "Troubleshooting Problem What to try Load Data says invalid path At least one of OCT / OCTA / Segment must be a real file. Empty fields are fine; typo paths are not. OCTA did not appear Check the OCTA checkbox, confirm the paired suffix, or browse the flow file manually. En-face is blank / noise Load or create segmentation, pick a slab that sits on the retina, or run Auto ROI . Flattening often helps. Layers do not match B-scans Check Permute and Flip . Segmentation stores its own permute/flip and is reapplied when you change those controls. Flatten does nothing useful RPE-BM needs a valid RPEB"
+   "text": "Troubleshooting Problem What to try Load Data says invalid path At least one of OCT / OCTA / Segment must be a real file. Empty fields are fine; typo paths are not. OCTA did not appear Check the OCTA checkbox, confirm the paired suffix, or browse the flow file manually. En-face is blank / noise Load or create segmentation and pick a slab that sits on the retina. Flattening often helps. Layers do not match B-scans Check that the input volume and segmentation have matching dimensions and orientation. Flatten does nothing useful RPE-BM needs a valid RPEBM curve. Use Fitting if you only have OCT. "
   },
   {
    "page": "docs/oct-viewer.html",
-   "pageTitle": "MedICS Extension: OCT / OCTA Viewer",
+   "pageTitle": "OCTAnalyzer (formerly OCT Viewer)",
    "section": "Vessel skeleton and projection defaults",
    "id": "vessel-skeleton-and-projection-defaults",
    "url": "docs/oct-viewer.html#vessel-skeleton-and-projection-defaults",
-   "text": "Vessel skeleton and projection defaults Skeleton thresholds the selected OCTA slab projection, skeletonizes the vessel mask, and removes 2-D 8-connected skeleton components of five pixels or fewer. The remaining native-resolution skeleton is used for its pixel-count metric. Vessel Density and Skeleton default to Maximum projection; Fractal Dimension defaults to Mean . Projection choices are retained when a panel is hidden and reopened during the same viewer session."
+   "text": "Vessel skeleton and projection defaults Skeleton thresholds the selected OCTA slab projection, skeletonizes the vessel mask, and removes 2-D 8-connected skeleton components of five pixels or fewer. The remaining native-resolution skeleton is used for its pixel-count metric. Vessel Density and Skeleton default to Maximum projection; the currently hidden Fractal Dimension panel defaults to Mean . Projection choices are retained when a panel is hidden and reopened during the same viewer session."
   },
   {
    "page": "docs/oct-viewer.html",
-   "pageTitle": "MedICS Extension: OCT / OCTA Viewer",
-   "section": "ETDRS statistics and fractal dimension",
-   "id": "etdrs-statistics-and-fractal-dimension",
-   "url": "docs/oct-viewer.html#etdrs-statistics-and-fractal-dimension",
-   "text": "ETDRS statistics and fractal dimension Each en-face context menu includes ETDRS gride with show gride and export metrics . The grid shows the nine 1/3/6 mm ETDRS sectors and their current values. Values update when the input, slab or projection changes. Transpose and display contrast do not change the measurements. Native OCT/OCTA panels also support repositioning the grid with Draw Center Point . CSV exports contain all nine sectors plus Whole , which includes the entire valid image, including pixels outside the outer ring. Empty/unavailable sectors contain NaN. Set the scan width and height "
+   "pageTitle": "OCTAnalyzer (formerly OCT Viewer)",
+   "section": "ETDRS statistics and hidden analyzers",
+   "id": "etdrs-statistics-and-hidden-analyzers",
+   "url": "docs/oct-viewer.html#etdrs-statistics-and-hidden-analyzers",
+   "text": "ETDRS statistics and hidden analyzers Each en-face context menu includes ETDRS gride with show gride and export metrics . The grid shows the nine 1/3/6 mm ETDRS sectors and their current values. Values update when the input, slab or projection changes. Transpose and display contrast do not change the measurements. Native OCT/OCTA panels also support repositioning the grid with Draw Center Point . CSV exports contain all nine sectors plus Whole , which includes the entire valid image, including pixels outside the outer ring. Empty/unavailable sectors contain NaN. Set the scan width and height c"
   },
   {
    "page": "docs/volume-viewer.html",

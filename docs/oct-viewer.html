@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OCT Viewer — MedICS Documentation</title>
+  <title>OCTAnalyzer — MedICS Documentation</title>
   <meta name="description" content="Comprehensive OCT viewer tool with visualization and analysis features" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -17,12 +17,12 @@
   <header class="nav" id="site-nav"></header>
   <div class="docs-shell container">
     <aside class="docs-side"><div class="docs-side__title">Documentation</div>
-      <nav><div class="docs-side__group">Getting started</div><ul><li><a href="../document.html">Overview</a></li></ul><div class="docs-side__group">Basics</div><ul><li><a href="interface.html">Interface &amp; components</a></li><li><a href="settings.html">Settings &amp; preferences</a></li></ul><div class="docs-side__group">Features</div><ul><li><a href="toolboxes.html">Toolboxes</a></li><li><a href="ai-assistant.html">AI assistant</a></li></ul><div class="docs-side__group">Official Extensions</div><ul><li><a href="graphicpy.html">GraphicPy</a></li><li><a href="image-labeler.html">Image Labeler</a></li><li><a href="image-processing.html">Image Processing</a></li><li><a href="image-registration.html">Image Registration</a></li><li><a href="oct-octa-enhancement.html">OctOctaEnhancement</a></li><li><a class=is-current href="oct-viewer.html">OCT Viewer</a></li><li><a href="retinal-layer-segmentation.html">RetinalLayerSegmentation</a></li><li><a href="volume-labeler.html">Volume Labeler</a></li><li><a href="volume-viewer.html">Volume Viewer</a></li></ul></nav>
+      <nav><div class="docs-side__group">Getting started</div><ul><li><a href="../document.html">Overview</a></li></ul><div class="docs-side__group">Basics</div><ul><li><a href="interface.html">Interface &amp; components</a></li><li><a href="settings.html">Settings &amp; preferences</a></li></ul><div class="docs-side__group">Features</div><ul><li><a href="toolboxes.html">Toolboxes</a></li><li><a href="ai-assistant.html">AI assistant</a></li></ul><div class="docs-side__group">Official Extensions</div><ul><li><a href="graphicpy.html">GraphicPy</a></li><li><a href="image-labeler.html">Image Labeler</a></li><li><a href="image-processing.html">Image Processing</a></li><li><a href="image-registration.html">Image Registration</a></li><li><a href="oct-octa-enhancement.html">OctOctaEnhancement</a></li><li><a class=is-current href="oct-viewer.html">OCTAnalyzer</a></li><li><a href="retinal-layer-segmentation.html">RetinalLayerSegmentation</a></li><li><a href="volume-labeler.html">Volume Labeler</a></li><li><a href="volume-viewer.html">Volume Viewer</a></li></ul></nav>
     </aside>
     <main class="docs-main">
-      <header class="docs-hero"><div class="tag">Documents · Official Extensions</div><h1>OCT Viewer</h1><p>Comprehensive OCT viewer tool with visualization and analysis features</p></header>
-      <article class="docs-content"><h1 id="medics-extension-oct-octa-viewer">MedICS Extension: OCT / OCTA Viewer</h1>
-<p><img alt="The OCTAnalyzer workspace before loading data." src="../assets/img/extensions/oct-viewer/main-window-cua.png" /></p>
+      <header class="docs-hero"><div class="tag">Documents · Official Extensions</div><h1>OCTAnalyzer</h1><p>Comprehensive OCT viewer tool with visualization and analysis features</p></header>
+      <article class="docs-content"><h1 id="octanalyzer-formerly-oct-viewer">OCTAnalyzer (formerly OCT Viewer)</h1>
+<p><img alt="The OCTAnalyzer workspace before loading data." src="../assets/img/extensions/oct-viewer/main-window-current.png" /></p>
 <p>Interactive viewer for optical coherence tomography (OCT) and OCT angiography
 (OCTA) volumes, built as a MedICS extension. Use it to load scans, scroll
 B-scans, generate en-face slabs, overlay layer segmentation, and send volumes
@@ -65,7 +65,7 @@ the en-face maps.</p>
 <li>Python <strong>3.11</strong> or later</li>
 </ul>
 <h2 id="installation">Installation</h2>
-<pre><code class="language-bash">pip install medics-ext-oct-viewer
+<pre><code class="language-bash">pip install medics-ext-oct-analyzer
 </code></pre>
 <p>Then start MedICS:</p>
 <pre><code class="language-bash">medics
@@ -103,27 +103,14 @@ detected by filename suffix (see <a href="#paired-files">Paired files</a>).</p>
 <p>A volume is expected as a 3-D array <code>(frames, depth, width)</code>. Segmentation is
 a set of per-B-scan layer curves (see <a href="#layer-names">Layer names</a>).</p>
 <h2 id="window-layout">Window layout</h2>
-<p>The left side panel has three data-source tabs, then frame / transform
-controls. The slab list sits below the transforms and drives the en-face maps.</p>
-<ol>
-<li><strong>Workspace</strong> — pick arrays already in the MedICS workspace.</li>
-<li><strong>File</strong> — browse or drop files from disk.</li>
-<li><strong>Transfer</strong> — push loaded OCT, OCTA, or segmentation into the workspace
-   under a name you choose.</li>
-</ol>
-<p>The <strong>Analyzer</strong> checkboxes below Flatten show or hide OCT, OCTA, Thickness, retinal fluid, Drusen, Geographic Atrophy, Vessel Density, Nonperfusion area, Skeleton, and Fractal Dimension panels. Only OCT and OCTA are enabled initially. Hover over the sidebar controls and panel tools for descriptions. Hiding a panel retains it for reopening; changes made while hidden are applied when it is shown again.</p>
+<p>The left panel has <strong>File</strong> and <strong>Transfer</strong> tabs, followed by frame, resolution, flattening, Analyzer and slab controls. Drag a workspace variable onto the window to load it; the former Workspace selector tab is hidden. <strong>Transfer</strong> sends loaded data back to the workspace.</p>
+<p>The <strong>Analyzer</strong> checkboxes below Flatten show or hide OCT Enface, OCTA Enface, Thickness, Vessel Density and Skeleton panels. Other analyzer controls are currently hidden. Only OCT and OCTA are enabled initially. Hover over the sidebar controls and panel tools for descriptions. Hiding a panel retains it for reopening; changes made while hidden are applied when it is shown again.</p>
 <p>The status bar (green) shows load progress, mouse coordinates, pixel
 intensity, and volume shape.</p>
 <h2 id="load-data">Load data</h2>
-<p><img alt="Data and slabs controls." src="../assets/img/extensions/oct-viewer/data-and-slabs-cua.png" /></p>
+<p><img alt="Current File, frame, Flatten and Analyzer controls." src="../assets/img/extensions/oct-viewer/sidebar-current.png" /></p>
 <h3 id="from-the-workspace">From the workspace</h3>
-<ol>
-<li>Open the <strong>Workspace</strong> tab.</li>
-<li>Choose OCT, OCTA, and/or Segment from the dropdowns. Click the refresh
-   button if you just imported variables in MedICS.</li>
-<li>The viewer updates as soon as a valid array is selected.</li>
-</ol>
-<p>You can also <strong>drag a variable</strong> from the MedICS variables panel onto the
+<p><strong>Drag a variable</strong> from the MedICS variables panel onto the
 window (<code>ws.variable_name</code>). Volumes load as OCT/OCTA; curve dictionaries
 load as segmentation (you will be asked to confirm).</p>
 <h3 id="from-files">From files</h3>
@@ -157,14 +144,15 @@ looked up automatically (for example <code>.foct</code> ↔ <code>.ssada</code>,
 <p>Download the <a href="../assets/img/extensions/oct-viewer/example-volume.tif">synthetic TIFF stack</a>. It contains 32 frames of 128 x 128 pixels and depicts a geometric object, not retinal anatomy. No OCTA volume or layer segmentation is included.</p>
 <ol>
 <li>Import the TIFF as a three-dimensional variable into the MedICS workspace. For example, in Volume Viewer select <strong>File &gt; Load Volume...</strong>, then use the volume card's <strong>Save to Workspace</strong> button and name the variable <code>synthetic_volume</code>. The workspace should show shape <code>(32, 128, 128)</code> and type <code>uint8</code>.</li>
-<li>Open <strong>OCTAnalyzer</strong>, choose the <strong>Workspace</strong> tab, press the refresh button next to OCT, and select <code>synthetic_volume</code> in the OCT dropdown. The left B-scan pane displays the first frame; the frame counter reports 32 frames.</li>
+<li>Open <strong>OCTAnalyzer</strong> and drag <code>synthetic_volume</code> from the Variables panel onto the window. The left B-scan pane displays the first frame; the frame counter reports 32 frames.</li>
 <li>Set <strong>Frame</strong> to <code>16</code>. The displayed circle grows compared with frame 1, reflecting the changing cross-section of the synthetic object. Use the frame control to inspect other slices.</li>
 </ol>
-<p><img alt="OCTAnalyzer displaying frame 16 of the synthetic stack." src="../assets/img/extensions/oct-viewer/example-workspace-cua.png" /></p>
+<p><img alt="Current OCTAnalyzer interface showing frame 16 of the synthetic stack." src="../assets/img/extensions/oct-viewer/example-loaded-current.png" /></p>
+<p>The geometric stack has no OCTA or segmentation; empty projection panels do not represent retinal results.</p>
 <ol start="4">
 <li>Open <strong>Transfer</strong>. Enter <code>oct_example_copy</code> in the OCT field and click its <strong>&gt;&gt;</strong> button. The Variables panel shows the new variable with shape <code>(32, 128, 128)</code> and type <code>uint8</code>.</li>
 </ol>
-<p><img alt="Transfer controls after sending the loaded OCT array to the workspace." src="../assets/img/extensions/oct-viewer/example-transfer-cua.png" /></p>
+<p><img alt="Current Transfer tab with default variable names and send buttons." src="../assets/img/extensions/oct-viewer/transfer-current.png" /></p>
 <p>This example verifies loading, frame navigation and workspace transfer. Because no segmentation or OCTA is loaded, it does not demonstrate a retinal slab or flow projection; use suitable paired data and layer boundaries for those features.</p>
 <h2 id="navigate-the-volume">Navigate the volume</h2>
 <h3 id="frame-control">Frame control</h3>
@@ -351,7 +339,7 @@ valid RPEBM surface.</p>
 (<a href="https://pypi.org/project/medics-ext-retinal-layer-segmentation/">medics-ext-retinal-layer-segmentation</a>);
 this viewer displays and uses those results.</p>
 <h2 id="transforms">Transforms</h2>
-<p>The <strong>Data Transform</strong> group applies to the currently loaded volumes.</p>
+<p>The <strong>Flatten</strong> control applies to the currently loaded volumes. Permute, Flip Axis and ROI controls are currently hidden; the viewer uses the full depth.</p>
 <table>
 <thead>
 <tr>
@@ -363,18 +351,6 @@ this viewer displays and uses those results.</p>
 <tr>
 <td><strong>Flatten</strong></td>
 <td><code>None</code>, <code>Fitting</code>, or <code>RPE-BM</code>. Fitting / RPE-BM axially flatten the retina (and OCTA, if loaded) so en-face slabs follow anatomy. RPE-BM uses the RPEBM curve.</td>
-</tr>
-<tr>
-<td><strong>Permute</strong></td>
-<td>Reorder axes (<code>0,1,2</code> is frames, depth, width). Use this when a vendor volume is stored in a different order.</td>
-</tr>
-<tr>
-<td><strong>Flip Axis</strong></td>
-<td><code>None</code>, <code>Left-Right</code>, or <code>Up-Down</code>.</td>
-</tr>
-<tr>
-<td><strong>ROI</strong></td>
-<td>Top and bottom depth indices. <strong>Auto</strong> estimates a retina-containing band so projections ignore empty vitreous/sclera.</td>
 </tr>
 </tbody>
 </table>
@@ -398,7 +374,7 @@ thickness or export to other MedICS tools. Thickness maps display millimetres; E
    default). Names must be valid Python identifiers.</li>
 <li>Click <strong>&gt;&gt;</strong> next to OCT, OCTA, or Segment.</li>
 </ol>
-<p>The arrays appear in the MedICS workspace and in the <strong>Workspace</strong> dropdowns
+<p>The arrays appear in the MedICS workspace
 after refresh. Use this to hand volumes to other extensions (layer
 segmentation, quantification, custom scripts).</p>
 <h2 id="typical-workflows">Typical workflows</h2>
@@ -417,7 +393,7 @@ segmentation, quantification, custom scripts).</p>
 <li>Load the matching <code>*_seg.mat</code> / <code>.json</code> / <code>.med</code> segmentation.</li>
 <li>Confirm layer curves overlay the B-scans.</li>
 <li>Choose <strong>Retina</strong>, <strong>NFL</strong>, or a custom ILM–RPEBM slab and switch
-   projection to <strong>Thickness</strong> for a thickness map.</li>
+   enable <strong>Thickness</strong> in Analyzer for a thickness map.</li>
 </ol>
 <h3 id="flatten-for-cleaner-en-face-maps">Flatten for cleaner en-face maps</h3>
 <ol>
@@ -437,10 +413,7 @@ segmentation, quantification, custom scripts).</p>
 <ul>
 <li>Uncheck OCTA before <strong>Load Data</strong> if the paired flow file is missing or
   you only need structure.</li>
-<li>If B-scans look rotated or the en-face map is stretched, try <strong>Permute</strong>
-  and <strong>transpose</strong> on the en-face pane before assuming the file is wrong.</li>
-<li><strong>Auto ROI</strong> is a good first step when vitreous or deep choroid dominates
-  the projection.</li>
+<li>Use <strong>transpose</strong> on an en-face pane to change its display orientation.</li>
 <li>Drop <code>.med</code> / <code>.mat</code> containers rather than guessing keys — the group
   picker lists every array in the file.</li>
 <li>The status bar reports shape as <code>frames × depth × width</code> after load.</li>
@@ -464,11 +437,11 @@ segmentation, quantification, custom scripts).</p>
 </tr>
 <tr>
 <td>En-face is blank / noise</td>
-<td>Load or create segmentation, pick a slab that sits on the retina, or run <strong>Auto ROI</strong>. Flattening often helps.</td>
+<td>Load or create segmentation and pick a slab that sits on the retina. Flattening often helps.</td>
 </tr>
 <tr>
 <td>Layers do not match B-scans</td>
-<td>Check <strong>Permute</strong> and <strong>Flip</strong>. Segmentation stores its own permute/flip and is reapplied when you change those controls.</td>
+<td>Check that the input volume and segmentation have matching dimensions and orientation.</td>
 </tr>
 <tr>
 <td>Flatten does nothing useful</td>
@@ -484,13 +457,13 @@ segmentation, quantification, custom scripts).</p>
 </tr>
 <tr>
 <td>Extension does not show in the menu</td>
-<td>Confirm <code>pip show medics-ext-oct-viewer</code> in the same environment as MedICS, then restart MedICS.</td>
+<td>Confirm <code>pip show medics-ext-oct-analyzer</code> in the same environment as MedICS, then restart MedICS.</td>
 </tr>
 </tbody>
 </table>
 <h2 id="vessel-skeleton-and-projection-defaults">Vessel skeleton and projection defaults</h2>
-<p><strong>Skeleton</strong> thresholds the selected OCTA slab projection, skeletonizes the vessel mask, and removes 2-D 8-connected skeleton components of five pixels or fewer. The remaining native-resolution skeleton is used for its pixel-count metric. Vessel Density and Skeleton default to <strong>Maximum</strong> projection; Fractal Dimension defaults to <strong>Mean</strong>. Projection choices are retained when a panel is hidden and reopened during the same viewer session.</p>
-<h2 id="etdrs-statistics-and-fractal-dimension">ETDRS statistics and fractal dimension</h2>
+<p><strong>Skeleton</strong> thresholds the selected OCTA slab projection, skeletonizes the vessel mask, and removes 2-D 8-connected skeleton components of five pixels or fewer. The remaining native-resolution skeleton is used for its pixel-count metric. Vessel Density and Skeleton default to <strong>Maximum</strong> projection; the currently hidden Fractal Dimension panel defaults to <strong>Mean</strong>. Projection choices are retained when a panel is hidden and reopened during the same viewer session.</p>
+<h2 id="etdrs-statistics-and-hidden-analyzers">ETDRS statistics and hidden analyzers</h2>
 <p>Each en-face context menu includes <strong>ETDRS gride</strong> with <strong>show gride</strong> and
 <strong>export metrics</strong>. The grid shows the nine 1/3/6 mm ETDRS sectors and their
 current values. Values update when the input, slab or projection changes.
@@ -539,12 +512,12 @@ before exporting physical areas. Temporal/nasal labels use the segmentation's
 </tr>
 </tbody>
 </table>
-<p><strong>Fractal Dimension</strong> in Analyzer displays a local dimension map using
+<p>The currently hidden <strong>Fractal Dimension</strong> analyzer displays a local dimension map using
 a sliding 32 x 32 pixel window. Vessels are selected by Otsu thresholding
 the current OCTA slab projection. Each sector's exported dimension is fitted
 independently from occupied box counts at power-of-two sizes; it is not the mean
 of the displayed local values. Empty masks and masks with fewer than three
-usable box scales report NaN. Fluid, drusen, GA and nonperfusion statistics require
+usable box scales report NaN. The hidden fluid, drusen, GA and nonperfusion analyzers require
 their corresponding labels; opening a panel does not create these segmentations.</p></article>
       <nav class="docs-pager"><a href="../extensions.html">← All extensions</a></nav>
     </main>

@@ -44,7 +44,7 @@ PAGES = [
     ("docs/image-processing.html", "Image Processing"),
     ("docs/image-registration.html", "Image Registration"),
     ("docs/oct-octa-enhancement.html", "OCT/OCTA Enhancement"),
-    ("docs/oct-viewer.html", "OCT Viewer"),
+    ("docs/oct-viewer.html", "OCTAnalyzer"),
     ("docs/volume-viewer.html", "Volume Viewer"),
 ]
 
