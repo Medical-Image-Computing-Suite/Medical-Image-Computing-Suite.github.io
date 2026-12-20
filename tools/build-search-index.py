@@ -25,6 +25,8 @@ from pathlib import Path
 
 from bs4 import BeautifulSoup, Tag
 
+SITE_ROOT = Path(__file__).resolve().parents[1]
+
 # Pages to index, in nav order. (path, label)
 PAGES = [
     ("index.html", "Introduction"),
@@ -37,6 +39,13 @@ PAGES = [
     ("docs/ai-assistant.html", "AI assistant"),
     ("docs/retinal-layer-segmentation.html", "Retinal Layer Segmentation"),
     ("docs/volume-labeler.html", "Volume Labeler"),
+    ("docs/graphicpy.html", "GraphicPy"),
+    ("docs/image-labeler.html", "Image Labeler"),
+    ("docs/image-processing.html", "Image Processing"),
+    ("docs/image-registration.html", "Image Registration"),
+    ("docs/oct-octa-enhancement.html", "OCT/OCTA Enhancement"),
+    ("docs/oct-viewer.html", "OCT Viewer"),
+    ("docs/volume-viewer.html", "Volume Viewer"),
 ]
 
 # Elements whose text is navigation or chrome, not documentation.
@@ -95,7 +104,7 @@ def content_root(soup: BeautifulSoup) -> Tag:
 def build() -> list[dict]:
     entries: list[dict] = []
     for path, label in PAGES:
-        html = Path(path).read_text(encoding="utf-8")
+        html = (SITE_ROOT / path).read_text(encoding="utf-8")
         soup = BeautifulSoup(html, "html.parser")
         for selector in DROP_SELECTORS:
             for node in soup.select(selector):
@@ -144,7 +153,7 @@ def build() -> list[dict]:
 
 def main() -> None:
     entries = build()
-    out = Path("search-index.json")
+    out = SITE_ROOT / "search-index.json"
     payload = {"generatedFrom": len(PAGES), "entries": entries}
     out.write_text(json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8")
 

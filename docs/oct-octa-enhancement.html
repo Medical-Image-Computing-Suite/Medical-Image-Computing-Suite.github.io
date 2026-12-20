@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OctOctaEnhancement — MedICS Documentation</title>
+  <meta name="description" content="OCT/OCTA restoration and B-frame interpolation for MedICS" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/docs.css" />
+  <link rel="icon" href="../icon/icon.ico" sizes="any" />
+  <link rel="icon" type="image/png" href="../icon/icon.png" />
+  <script src="../js/site.js" defer></script>
+</head>
+<body class="docs-body">
+  <header class="nav" id="site-nav"></header>
+  <div class="docs-shell container">
+    <aside class="docs-side"><div class="docs-side__title">Documentation</div>
+      <nav><div class="docs-side__group">Getting started</div><ul><li><a href="../document.html">Overview</a></li></ul><div class="docs-side__group">Basics</div><ul><li><a href="interface.html">Interface &amp; components</a></li><li><a href="settings.html">Settings &amp; preferences</a></li></ul><div class="docs-side__group">Features</div><ul><li><a href="toolboxes.html">Toolboxes</a></li><li><a href="ai-assistant.html">AI assistant</a></li></ul><div class="docs-side__group">Official Extensions</div><ul><li><a href="graphicpy.html">GraphicPy</a></li><li><a href="image-labeler.html">Image Labeler</a></li><li><a href="image-processing.html">Image Processing</a></li><li><a href="image-registration.html">Image Registration</a></li><li><a class=is-current href="oct-octa-enhancement.html">OctOctaEnhancement</a></li><li><a href="oct-viewer.html">OCT Viewer</a></li><li><a href="retinal-layer-segmentation.html">RetinalLayerSegmentation</a></li><li><a href="volume-labeler.html">Volume Labeler</a></li><li><a href="volume-viewer.html">Volume Viewer</a></li></ul></nav>
+    </aside>
+    <main class="docs-main">
+      <header class="docs-hero"><div class="tag">Documents · Official Extensions</div><h1>OctOctaEnhancement</h1><p>OCT/OCTA restoration and B-frame interpolation for MedICS</p></header>
+      <article class="docs-content"><h1 id="octocta-enhancement">OCT/OCTA Enhancement</h1>
+<h2 id="overview">Overview</h2>
+<p>OCT/OCTA Enhancement restores a volume or interpolates additional B-frames. <strong>OCT enhancement</strong> and <strong>OCTA enhancement</strong> use separate tabs and model paths. The two image panels allow comparison of the original and current result.</p>
+<p><img alt="OCT enhancement tab before loading a volume." src="../assets/img/extensions/oct-octa-enhancement/main-window-cua.png" /></p>
+<h2 id="open-and-load">Open and load</h2>
+<p>Install and load the extension using the MedICS extension manager, then open <strong>OctOctaEnhancement</strong> from the activity bar. Select the OCT or OCTA tab, choose a suitable volume with the <strong>...</strong> file button, and wait for it to load. Select <strong>Device</strong> as AUTO, GPU or CPU according to the available runtime and hardware.</p>
+<h2 id="interface-controls">Interface controls</h2>
+<p><img alt="Enhancement controls controls." src="../assets/img/extensions/oct-octa-enhancement/enhancement-controls-cua.png" /></p>
+<table>
+<thead>
+<tr>
+<th>Element</th>
+<th>Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>OCT enhancement / OCTA enhancement</strong></td>
+<td>Choose the data type and corresponding processing tab.</td>
+</tr>
+<tr>
+<td>File field and <strong>...</strong></td>
+<td>Specify or browse for the input volume.</td>
+</tr>
+<tr>
+<td><strong>Restoration</strong></td>
+<td>Run the restoration model on the volume selected by <strong>Input</strong>.</td>
+</tr>
+<tr>
+<td><strong>Interpolation</strong> and multiplier</td>
+<td>Densify the B-frame sequence, with factors from 2X to 8X.</td>
+</tr>
+<tr>
+<td><strong>Input</strong></td>
+<td><strong>Original</strong> uses the left-panel volume. <strong>Enhanced</strong> uses the current right-panel result, allowing operations to be chained.</td>
+</tr>
+<tr>
+<td><strong>Reset</strong> beside Input</td>
+<td>Clear the right-panel result and return Input to Original.</td>
+</tr>
+<tr>
+<td><strong>Save</strong></td>
+<td>Save a result to a file.</td>
+</tr>
+<tr>
+<td><strong>Send to workspace</strong></td>
+<td>Transfer the result to the MedICS workspace for another tool.</td>
+</tr>
+<tr>
+<td><strong>Frame</strong> slider</td>
+<td>Navigate the displayed B-frame.</td>
+</tr>
+<tr>
+<td><strong>Device</strong></td>
+<td>Choose AUTO, GPU or CPU for model execution.</td>
+</tr>
+<tr>
+<td>Left and right image panels</td>
+<td>Compare original and processed frames. Each panel has display range controls and a display reset.</td>
+</tr>
+<tr>
+<td>Status bar</td>
+<td>Reports data and processing status.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="example-restore-and-interpolate">Example: restore and interpolate</h2>
+<ol>
+<li>Select <strong>OCT enhancement</strong>, load an OCT volume, and select <strong>AUTO</strong> in Device.</li>
+<li>Click <strong>Restoration</strong>, wait for completion and scroll through several frames to compare the result with the original.</li>
+<li>Set <strong>Input</strong> to <strong>Enhanced</strong>, choose an interpolation factor such as <strong>2X</strong>, and click <strong>Interpolation</strong>. This applies interpolation to the restored right-panel result. Leaving Input set to <strong>Original</strong> starts from the original volume instead.</li>
+<li>Inspect several original and inserted frames. Save the result or send it to the workspace under a new name. Keep the original data and record the processing sequence and factor.</li>
+</ol>
+<p>Interpolation synthesizes frames; it does not acquire new scans. Verify dimensions and spatial calibration before using the output for quantitative analysis. First use may need the model files to be prepared or downloaded. If GPU execution fails, check the ONNX Runtime provider and compatible GPU libraries or select CPU.</p>
+<h2 id="choose-input-and-build-an-operation-chain">Choose input and build an operation chain</h2>
+<p><img alt="Input selector offering Original and Enhanced." src="../assets/img/extensions/oct-octa-enhancement/input-options-cua.png" /></p>
+<p>Each tab maintains its original input and its own enhanced result. Both <strong>Restoration</strong> and <strong>Interpolation</strong> use the choice in <strong>Input</strong>:</p>
+<ul>
+<li><strong>Original</strong> starts from the loaded left-panel volume and replaces the existing right-panel operation chain with the new result. Use it to compare alternative settings against the same input.</li>
+<li><strong>Enhanced</strong> uses the current right-panel result. Use this to apply interpolation after restoration, or restoration after interpolation. If no enhanced result exists, the original volume is used.</li>
+<li>The right-panel title lists the applied operations and interpolation factors. <strong>Reset</strong> next to Input clears the result and returns the selector to Original. The two <strong>Reset</strong> buttons above the image views instead reset the display intensity range.</li>
+</ul>
+<h2 id="interpolation-factor-and-frame-navigation">Interpolation factor and frame navigation</h2>
+<p>Choose a factor from 2X through 8X. For an input of Z frames and multiplier M, the interpolated result has <code>(Z - 1) * M + 1</code> frames. For example, 10 input B-scans at 2X produce 19 frames. The frame slider navigates the displayed positions; inspect both original and generated frames across the stack. Interpolated frames are model estimates, not newly acquired data.</p>
+<h2 id="save-and-transfer-results">Save and transfer results</h2>
+<p>After an operation completes, <strong>Save</strong> writes the enhanced result. The save dialog offers TIFF, MAT, MED, MedImage bundles, NumPy and PNG image sequences. Choose a format suited to the next step and inspect the written data and calibration. PNG output requires integer image encoding and may be scaled from floating-point data, so use an appropriate volume format when exact numerical values matter.</p>
+<p><strong>Send to workspace</strong> creates a workspace variable for the enhanced OCT or OCTA result. It is unavailable as a meaningful transfer until a result exists. The operation chain supplies the default variable name. Verify the variable in the MedICS Variables panel before using it elsewhere.</p>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A later operation appears to ignore the earlier result</td>
+<td>Set <strong>Input</strong> to <strong>Enhanced</strong> before running it. <strong>Original</strong> deliberately starts again from the loaded input.</td>
+</tr>
+<tr>
+<td>Save or Send reports no enhanced data</td>
+<td>Run Restoration or Interpolation successfully first.</td>
+</tr>
+<tr>
+<td>The image looks too dark or bright</td>
+<td>Adjust the histogram/display range or use the view's <strong>Reset</strong>. This changes display rather than rerunning the model.</td>
+</tr>
+<tr>
+<td>GPU is unavailable</td>
+<td>Inspect available devices and select CPU; ensure the ONNX runtime and GPU libraries are compatible when GPU execution is required.</td>
+</tr>
+<tr>
+<td>Output dimensions are unexpected</td>
+<td>Check the input axis order and interpolation factor; compare with the frame-count formula above.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="worked-example-interpolate-a-synthetic-stack">Worked example: interpolate a synthetic stack</h2>
+<p>Download the <a href="../assets/img/extensions/oct-octa-enhancement/example-volume.tif">synthetic TIFF stack</a>, containing 32 grayscale frames of 128 x 128 pixels. This geometric test object is not an OCT scan and is intended to demonstrate controls and output dimensions only.</p>
+<ol>
+<li>Open <strong>OCT enhancement</strong> and use <strong>...</strong> to load the stack. Both panes initially show the original frame; the frame indicator runs from 0 to 31.</li>
+<li>Set <strong>Input</strong> to <strong>Original</strong>, select <strong>2X</strong>, and click <strong>Interpolation</strong>. Wait for the status to report that interpolation has finished. The output pane is labeled <code>Interpolation[2X]</code>, and the frame indicator now runs from 0 to 62.</li>
+<li>Move the <strong>Frame</strong> slider near the middle to compare the original and interpolated views. The screenshot shows the result at index 31. The example is deliberately artificial; differences between the panes do not establish image quality or clinical validity.</li>
+</ol>
+<p><img alt="Original and 2X interpolated synthetic stack in the OCT enhancement tab. The file path is concealed." src="../assets/img/extensions/oct-octa-enhancement/example-interpolation-cua.png" /></p>
+<ol start="4">
+<li>Click <strong>Send to workspace</strong>. In the verified run the resulting <code>Interpolation_2X</code> variable had shape <code>(63, 128, 128)</code> and type <code>uint8</code>. For an input with 32 frames, the frame count is <code>(32 - 1) * 2 + 1 = 63</code>.</li>
+</ol>
+<p>This verifies loading, interpolation, display and workspace transfer. The example does not validate restoration, OCTA enhancement, or the model's performance on retinal images.</p></article>
+      <nav class="docs-pager"><a href="../extensions.html">← All extensions</a></nav>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Image Processing — MedICS Documentation</title>
+  <meta name="description" content="Fiji/ImageJ-style image processing: filtering, denoising, morphology, FFT, segmentation, detection and more." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/docs.css" />
+  <link rel="icon" href="../icon/icon.ico" sizes="any" />
+  <link rel="icon" type="image/png" href="../icon/icon.png" />
+  <script src="../js/site.js" defer></script>
+</head>
+<body class="docs-body">
+  <header class="nav" id="site-nav"></header>
+  <div class="docs-shell container">
+    <aside class="docs-side"><div class="docs-side__title">Documentation</div>
+      <nav><div class="docs-side__group">Getting started</div><ul><li><a href="../document.html">Overview</a></li></ul><div class="docs-side__group">Basics</div><ul><li><a href="interface.html">Interface &amp; components</a></li><li><a href="settings.html">Settings &amp; preferences</a></li></ul><div class="docs-side__group">Features</div><ul><li><a href="toolboxes.html">Toolboxes</a></li><li><a href="ai-assistant.html">AI assistant</a></li></ul><div class="docs-side__group">Official Extensions</div><ul><li><a href="graphicpy.html">GraphicPy</a></li><li><a href="image-labeler.html">Image Labeler</a></li><li><a class=is-current href="image-processing.html">Image Processing</a></li><li><a href="image-registration.html">Image Registration</a></li><li><a href="oct-octa-enhancement.html">OctOctaEnhancement</a></li><li><a href="oct-viewer.html">OCT Viewer</a></li><li><a href="retinal-layer-segmentation.html">RetinalLayerSegmentation</a></li><li><a href="volume-labeler.html">Volume Labeler</a></li><li><a href="volume-viewer.html">Volume Viewer</a></li></ul></nav>
+    </aside>
+    <main class="docs-main">
+      <header class="docs-hero"><div class="tag">Documents · Official Extensions</div><h1>Image Processing</h1><p>Fiji/ImageJ-style image processing: filtering, denoising, morphology, FFT, segmentation, detection and more.</p></header>
+      <article class="docs-content"><h1 id="image-processing">Image Processing</h1>
+<p><img alt="Image Processing workspace before loading an image." src="../assets/img/extensions/image-processing/main-window-cua.png" /></p>
+<h2 id="overview">Overview</h2>
+<p>Image Processing provides a collection of image processing and analysis operations in a MedICS tab. Load a 2-D image or a frame stack, choose an operation, inspect its preview, and save the result to a file or the MedICS workspace. The original image and processing history remain available during the session.</p>
+<h2 id="requirements-and-installation">Requirements and installation</h2>
+<p>Install MedICS and the extension in the same Python environment. In MedICS, use <strong>Extensions &gt; Manager</strong> to install and load Image Processing, then open it from the activity bar or the Extensions menu. Alternatively install <code>medics-ext-image-processing</code> in the MedICS environment and restart MedICS.</p>
+<h2 id="quick-start">Quick start</h2>
+<ol>
+<li>Open <strong>Image Processing</strong>, select <strong>File &gt; Load file</strong>, and choose a 2-D image. Alternatively select <strong>Load WS</strong> and choose a compatible workspace variable.</li>
+<li>Open <strong>Filtering &gt; Gaussian Blur</strong>, adjust its parameters, and inspect the preview. Select <strong>OK</strong> to apply or <strong>Cancel</strong> to restore the committed image.</li>
+<li>For a stack, select <strong>Current frame</strong> or <strong>All frames</strong> when asked. Navigate through the resulting frames to check the effect.</li>
+<li>Select a previous item in <strong>History</strong> to inspect it. Use <strong>File &gt; Save WS</strong> to send the current result to the workspace, or <strong>File &gt; Save to File</strong> to write it to disk.</li>
+</ol>
+<h2 id="worked-example-smooth-and-save-a-test-image">Worked example: smooth and save a test image</h2>
+<p>This example uses a synthetic <a href="../assets/img/extensions/image-processing/example-input.png">512 x 512 grayscale image</a> with a circle, a square, and a diagonal line. Download the image and save it locally before starting. It contains no patient data.</p>
+<ol>
+<li>Open <strong>Image Processing</strong> and choose <strong>File &gt; Load file</strong>. Select the downloaded image. The canvas displays the shapes and the status bar shows the image dimensions.</li>
+<li>In <strong>Search algorithms</strong>, type <code>Gaussian Blur</code> and activate the matching result. Alternatively, open <strong>Filtering &gt; Gaussian Blur</strong>.</li>
+<li>Set <strong>sigma</strong> to <code>1.0000</code>. The preview updates as you adjust the slider or numeric field. Inspect the softened edges, then choose <strong>OK</strong> to commit the operation. <strong>Cancel</strong> discards the preview.</li>
+</ol>
+<p><img alt="Gaussian Blur parameter dialog and preview on the example image." src="../assets/img/extensions/image-processing/gaussian-preview-cua.png" /></p>
+<ol start="4">
+<li>Check that <strong>History</strong> contains <code>Gaussian Blur... [512 x 512]</code>. Choose <strong>File &gt; Save to File</strong>, select TIFF, and give the result a new name. The status bar confirms the save.</li>
+<li>Reopen the saved file in an image reader and check its dimensions and contents. In the verified example the output remained 512 x 512, was stored as floating-point TIFF, and differed from the input around the shapes and line. Display contrast may make the extent of smoothing look different between viewers.</li>
+</ol>
+<p><img alt="Applied Gaussian Blur, history entry, and save confirmation." src="../assets/img/extensions/image-processing/gaussian-result-cua.png" /></p>
+<h2 id="window-and-controls">Window and controls</h2>
+<p>The top toolbar contains file actions, algorithm categories, ROI tools and other actions. The image is displayed in the central canvas. The right column contains <strong>Search algorithms</strong>, <strong>Results</strong> and <strong>History</strong>. A status bar reports the loaded data, operation and processing progress. Narrow windows place additional toolbar buttons under <strong>...</strong> (More tools).</p>
+<table>
+<thead>
+<tr>
+<th>Element</th>
+<th>Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>File &gt; Load file</strong></td>
+<td>Read a 2-D image or 3-D volume from disk.</td>
+</tr>
+<tr>
+<td><strong>File &gt; Load WS</strong></td>
+<td>Select an array-like variable from the MedICS workspace.</td>
+</tr>
+<tr>
+<td><strong>File &gt; Save WS</strong></td>
+<td>Send the current result to the workspace as a MedImage. Choose a meaningful variable name.</td>
+</tr>
+<tr>
+<td><strong>File &gt; Save to File</strong></td>
+<td>Write the current image or result to a file.</td>
+</tr>
+<tr>
+<td>Algorithm category buttons</td>
+<td>Open menus of processing and analysis operations. Hover an item for its description.</td>
+</tr>
+<tr>
+<td><strong>Search algorithms</strong></td>
+<td>Filter by name, category or keyword. Double-click a result or select it and press Enter.</td>
+</tr>
+<tr>
+<td><strong>ROI</strong></td>
+<td>Open the floating drawing palette for regions and measurements.</td>
+</tr>
+<tr>
+<td><strong>Custom</strong></td>
+<td>Open the editor for a Python <code>process(image, **params)</code> function.</td>
+</tr>
+<tr>
+<td><strong>Reset</strong></td>
+<td>Discard processing history and restore the originally loaded image.</td>
+</tr>
+<tr>
+<td>Frame controls</td>
+<td>On a stack, use the previous and next buttons or slider to select a frame. The counter shows the current frame and total.</td>
+</tr>
+<tr>
+<td><strong>Results</strong></td>
+<td>Show ROI, measurement, value and unit. Right-click to delete selected rows or export all rows as CSV.</td>
+</tr>
+<tr>
+<td><strong>History</strong></td>
+<td>Select a step to inspect its snapshot. Right-click for <strong>Send to WS</strong>, <strong>Save to File</strong>, or <strong>Remove</strong>. Remove deletes the selected step and all later operation results.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="algorithm-menus">Algorithm menus</h2>
+<p><img alt="Toolbar controls." src="../assets/img/extensions/image-processing/toolbar-cua.png" /></p>
+<table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Examples and purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Filtering</strong></td>
+<td>Gaussian, median, mean, bilateral and unsharp mask for smoothing or sharpening.</td>
+</tr>
+<tr>
+<td><strong>Denoising</strong></td>
+<td>Despeckle, non-local means, total variation, wavelet and noise operations.</td>
+</tr>
+<tr>
+<td><strong>Transforms</strong></td>
+<td>Flip, rotation, scale, padding, projection and frequency-domain transforms.</td>
+</tr>
+<tr>
+<td><strong>Morphology</strong></td>
+<td>Erode, dilate, open, close, fill holes, skeleton and distance operations.</td>
+</tr>
+<tr>
+<td><strong>Enhancement</strong></td>
+<td>Normalize, invert, gamma, histogram equalization, CLAHE and background subtraction.</td>
+</tr>
+<tr>
+<td><strong>Math</strong></td>
+<td>Arithmetic and pixel-wise functions, including logical mask operations.</td>
+</tr>
+<tr>
+<td><strong>Features</strong> and <strong>Edge</strong></td>
+<td>Feature filters and edge detectors such as Frangi, Sobel and Canny.</td>
+</tr>
+<tr>
+<td><strong>Segmentation</strong></td>
+<td>Thresholding and methods including connected components, random walker and active contours.</td>
+</tr>
+<tr>
+<td><strong>Classification</strong></td>
+<td>K-means, Felzenszwalb, SLIC and Gaussian mixture methods.</td>
+</tr>
+<tr>
+<td><strong>Detection</strong></td>
+<td>Find maxima, Hough lines and circles, contours and template matching.</td>
+</tr>
+<tr>
+<td><strong>Analysis</strong></td>
+<td>Particle analysis, measurements, profiles, histograms and other analysis tools.</td>
+</tr>
+</tbody>
+</table>
+<p>Available parameters and requirements depend on the selected operation. For a stack, operations that work frame by frame offer a scope choice; volume-native operations operate on the volume directly.</p>
+<h2 id="parameters-preview-and-frame-scope">Parameters, preview and frame scope</h2>
+<p>An operation with parameters opens a dialog containing the relevant numeric controls, choices or checkboxes. Changing a parameter updates the preview where supported. The dialog reports preview progress or failure. <strong>OK</strong> accepts the parameters; <strong>Cancel</strong> restores the previously committed image. On a stack, this preview shows the selected frame. For frame-by-frame operations, after accepting the parameters choose <strong>Current frame</strong>, <strong>All frames</strong>, or <strong>Cancel</strong>. Processing all frames may take longer; watch the status bar.</p>
+<p>To compare smoothing strengths, load an image, choose <strong>Filtering &gt; Gaussian Blur</strong>, adjust the parameter while watching fine structures, then select <strong>OK</strong>. If detail is lost, inspect the earlier History entry or use <strong>Reset</strong> and try a smaller setting. Display contrast can affect visual comparison, so inspect numerical results when quantitative fidelity matters.</p>
+<h2 id="display-and-navigation">Display and navigation</h2>
+<p>Use the frame controls below a stack to inspect individual slices. Under <strong>Analysis</strong>, <strong>Histogram</strong> shows or hides the colormap and intensity histogram. <strong>Right profile</strong> displays the sum of each image row; <strong>Bottom profile</strong> displays the sum of each image column. These are display aids, so record processing parameters and inspect the saved data separately when comparing images.</p>
+<h2 id="draw-and-measure-an-roi">Draw and measure an ROI</h2>
+<ol>
+<li>Load an image and click <strong>ROI</strong>. Select a tool in the floating palette.</li>
+<li>Place a <strong>Point</strong> with a click. Drag to draw a <strong>Line</strong>, <strong>Rectangle</strong>, <strong>Rotated rectangle</strong> or <strong>Ellipse</strong>. For <strong>Points</strong>, <strong>Polyline</strong> and <strong>Polygon</strong>, click successive positions and finish with Enter or a double-click. The rotated rectangle's rotation handle is not interactive in this version.</li>
+<li>Right-click the completed ROI and choose an available measurement. Options depend on the ROI geometry and include area, perimeter, distance and intensity statistics.</li>
+<li>Review the value and unit in <strong>Results</strong>. Right-click the table and choose <strong>Export all</strong> to save a CSV. The ROI menu also offers <strong>Delete</strong> and <strong>Clear Measurements</strong>.</li>
+</ol>
+<p>For example, draw a rectangle over a homogeneous region, choose its mean intensity, and export the table. If the image has spatial calibration, verify the displayed units before interpreting area or distance. Closing the palette ends drawing mode while keeping existing ROIs.</p>
+<h2 id="history-and-outputs">History and outputs</h2>
+<p><img alt="Results history controls." src="../assets/img/extensions/image-processing/results-history-cua.png" /></p>
+<p>Each applied operation adds a history snapshot. Click a step to review that state. Its context menu can send the snapshot to the workspace or save it to a file. <strong>Remove</strong> removes that step and all following results, so save any result you need first. <strong>Reset</strong> restores the original input and clears processing history. Results exported to the workspace or disk are separate from this in-session history.</p>
+<h2 id="custom-processing">Custom processing</h2>
+<p>Choose <strong>Custom</strong> to open the Python editor. Give the operation a name and define <code>process(image, **params)</code> returning an ndarray or MedImage. <strong>Test</strong> executes the function on the current test image and reports the output shape or an error; <strong>OK</strong> accepts the code and <strong>Cancel</strong> closes the dialog. Custom code executes locally, so use code you trust. Verify the shape, type and calibration of its output before further analysis.</p>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>What to check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No image appears</td>
+<td>Load a supported image or workspace variable first; check the status message.</td>
+</tr>
+<tr>
+<td>An operation or preview fails</td>
+<td>Read the displayed error, check that the operation supports the input and parameters, and try a simpler image or setting.</td>
+</tr>
+<tr>
+<td>Only one slice changes</td>
+<td>For a frame-by-frame operation, choose <strong>All frames</strong> in the scope dialog. Preview itself shows the current frame.</td>
+</tr>
+<tr>
+<td>A toolbar button is missing</td>
+<td>Widen the window or open <strong>...</strong>.</td>
+</tr>
+<tr>
+<td>Measurement units are unexpected</td>
+<td>Check the input image's spatial calibration and the unit shown in Results.</td>
+</tr>
+<tr>
+<td>Earlier results disappear after Remove</td>
+<td>Remove also removes subsequent history steps. Save desired snapshots before removing steps.</td>
+</tr>
+</tbody>
+</table></article>
+      <nav class="docs-pager"><a href="../extensions.html">← All extensions</a></nav>
+    </main>
+  </div>
+</body>
+</html>

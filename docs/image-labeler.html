@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Image Labeler — MedICS Documentation</title>
+  <meta name="description" content="A toolbox for labeling and annotating 2D images with support for multiple label types and annotation workflows." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/docs.css" />
+  <link rel="icon" href="../icon/icon.ico" sizes="any" />
+  <link rel="icon" type="image/png" href="../icon/icon.png" />
+  <script src="../js/site.js" defer></script>
+</head>
+<body class="docs-body">
+  <header class="nav" id="site-nav"></header>
+  <div class="docs-shell container">
+    <aside class="docs-side"><div class="docs-side__title">Documentation</div>
+      <nav><div class="docs-side__group">Getting started</div><ul><li><a href="../document.html">Overview</a></li></ul><div class="docs-side__group">Basics</div><ul><li><a href="interface.html">Interface &amp; components</a></li><li><a href="settings.html">Settings &amp; preferences</a></li></ul><div class="docs-side__group">Features</div><ul><li><a href="toolboxes.html">Toolboxes</a></li><li><a href="ai-assistant.html">AI assistant</a></li></ul><div class="docs-side__group">Official Extensions</div><ul><li><a href="graphicpy.html">GraphicPy</a></li><li><a class=is-current href="image-labeler.html">Image Labeler</a></li><li><a href="image-processing.html">Image Processing</a></li><li><a href="image-registration.html">Image Registration</a></li><li><a href="oct-octa-enhancement.html">OctOctaEnhancement</a></li><li><a href="oct-viewer.html">OCT Viewer</a></li><li><a href="retinal-layer-segmentation.html">RetinalLayerSegmentation</a></li><li><a href="volume-labeler.html">Volume Labeler</a></li><li><a href="volume-viewer.html">Volume Viewer</a></li></ul></nav>
+    </aside>
+    <main class="docs-main">
+      <header class="docs-hero"><div class="tag">Documents · Official Extensions</div><h1>Image Labeler</h1><p>A toolbox for labeling and annotating 2D images with support for multiple label types and annotation workflows.</p></header>
+      <article class="docs-content"><h1 id="medics-image-labeler">MedICS Image Labeler</h1>
+<p><img alt="The extension workspace before loading data." src="../assets/img/extensions/image-labeler/main-window-cua.png" /></p>
+<p>A 2D image annotation extension for <a href="https://Medical-Image-Computing-Suite.github.io">MedICS</a>. Paint pixel-level semantic labels on medical images, manage multiple label maps per case, and export results in standard formats.</p>
+<hr />
+<h2 id="installation">Installation</h2>
+<h3 id="as-a-medics-extension-recommended">As a MedICS extension (recommended)</h3>
+<p>Install the package into the same Python environment as MedICS:</p>
+<pre><code class="language-bash">pip install medics-ext-image-labeler
+</code></pre>
+<p>Or with <a href="https://docs.astral.sh/uv/">uv</a>:</p>
+<pre><code class="language-bash">uv pip install medics-ext-image-labeler
+</code></pre>
+<p><strong>Requirements:</strong> Python 3.11+, MedICS (<code>medics</code> package).</p>
+<p>After installation, restart MedICS. The extension appears as <strong>Image Labeler</strong> in the extensions list.</p>
+<h3 id="standalone-mode-without-the-full-medics-ui">Standalone mode (without the full MedICS UI)</h3>
+<p>You can run the labeler as a standalone window for local testing:</p>
+<pre><code class="language-bash">git clone &lt;this-repo&gt;
+cd medics-ext-image-labeler
+uv sync
+uv run python main.py
+</code></pre>
+<p>Standalone mode supports file-based loading and annotation. MedICS workspace drag-and-drop requires running inside MedICS.</p>
+<hr />
+<h2 id="opening-the-extension">Opening the Extension</h2>
+<ol>
+<li>Launch MedICS.</li>
+<li>Open the <strong>Extensions</strong> panel or menu.</li>
+<li>Select <strong>Image Labeler</strong>.</li>
+</ol>
+<p>The main window opens with dockable panels. You can rearrange, float, or resize docks to fit your screen.</p>
+<hr />
+<h2 id="interface-overview">Interface Overview</h2>
+<pre><code>┌─────────────────────────────────────────────────────────────────────────────┐
+│  Toolbox (annotation tools, filters, notes)                                 │
+├──────────────┬──────────────────────────────────────────────────────────────┤
+│ Left panel   │  Image panel(s) — main image + optional reference views      │
+│              │                                                              │
+│ Load / nav   │  Each panel: windowing, colormap, link, label transparency   │
+│ Save         │                                                              │
+│ Label maps   │                                                              │
+│ Labels       │                                                              │
+├──────────────┴──────────────────────────────────────────────────────────────┤
+│ Status bar — cursor position, pixel value, label stats, image size          │
+└─────────────────────────────────────────────────────────────────────────────┘
+</code></pre>
+<h3 id="left-panel">Left panel</h3>
+<p><img alt="Label panel controls." src="../assets/img/extensions/image-labeler/label-panel-cua.png" /></p>
+<table>
+<thead>
+<tr>
+<th>Section</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Settings...</strong></td>
+<td>Configure custom Python data and label-map loaders</td>
+</tr>
+<tr>
+<td><strong>Load Images...</strong></td>
+<td>Open the load dialog (files, folders, lists, references, label maps)</td>
+</tr>
+<tr>
+<td><strong>Navigation</strong></td>
+<td>Previous / Next, index spinbox, filename dropdown</td>
+</tr>
+<tr>
+<td><strong>Save path</strong></td>
+<td>Output folder for label files (<code>Save path</code> button to change)</td>
+</tr>
+<tr>
+<td><strong>AutoSave</strong></td>
+<td>Save automatically when you move to another image</td>
+</tr>
+<tr>
+<td><strong>Export format</strong></td>
+<td><code>.tiff</code>, <code>.med</code>, or <code>.medimage</code></td>
+</tr>
+<tr>
+<td><strong>Label maps</strong></td>
+<td>Load, add, delete, and switch between maps for the current image</td>
+</tr>
+<tr>
+<td><strong>Labels</strong></td>
+<td>Select the active label, edit colors, edit label metadata</td>
+</tr>
+</tbody>
+</table>
+<h3 id="image-panels">Image panels</h3>
+<p>Up to <strong>four</strong> panels can be shown:</p>
+<table>
+<thead>
+<tr>
+<th>Panel</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Image</strong></td>
+<td>Main image you annotate</td>
+</tr>
+<tr>
+<td><strong>Reference 1–3</strong></td>
+<td>Optional side-by-side views (same index as main image)</td>
+</tr>
+</tbody>
+</table>
+<p>Each panel toolbar includes:</p>
+<ul>
+<li><strong>Windowing</strong> — low/high spinboxes and colorbar (right-click colorbar to change colormap)</li>
+<li><strong>Link</strong> — sync zoom and pan with other linked panels</li>
+<li><strong>Show label</strong> — toggle label overlay</li>
+<li><strong>Transparency</strong> — label overlay opacity (0.0–1.0)</li>
+</ul>
+<h3 id="toolbox-top-bar">Toolbox (top bar)</h3>
+<p><img alt="Annotation tools controls." src="../assets/img/extensions/image-labeler/annotation-tools-cua.png" /></p>
+<table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Controls</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Brush settings</strong></td>
+<td>Size, shape (disk / square / rod), angle</td>
+</tr>
+<tr>
+<td><strong>Post-processing</strong></td>
+<td>Fill holes, region filter (minimum region size)</td>
+</tr>
+<tr>
+<td><strong>Tools</strong></td>
+<td>Brush, Change Label, T-Min, T-Max, T-Range</td>
+</tr>
+<tr>
+<td><strong>Notes</strong></td>
+<td>Free-text notes stored with the current label map</td>
+</tr>
+</tbody>
+</table>
+<h3 id="status-bar">Status bar</h3>
+<p>Shows mouse coordinates, pixel value under cursor, label coverage for the first two labels, and current image dimensions.</p>
+<hr />
+<h2 id="quick-start-workflow">Quick Start Workflow</h2>
+<ol>
+<li><strong>Load images</strong> — click <strong>Load Images...</strong> or drag files onto the window.</li>
+<li><strong>Choose a label</strong> — click a row in the label list on the left.</li>
+<li><strong>Pick a tool</strong> — click <strong>Brush</strong> in the toolbox.</li>
+<li><strong>Paint</strong> — click and drag on the main image panel (focus the image first).</li>
+<li><strong>Save</strong> — set <strong>Save path</strong>, enable <strong>AutoSave</strong>, then use <strong>Next</strong> to save and advance.</li>
+<li><strong>Export</strong> — label files are written to the selected save folder (see <a href="#saving-your-work">Saving Your Work</a>).</li>
+</ol>
+<hr />
+<h2 id="worked-example-paint-and-save-a-label-map">Worked example: paint and save a label map</h2>
+<p>Download the <a href="../assets/img/extensions/image-labeler/example-input.png">synthetic image</a>. It is a 512 x 512 grayscale image with simple shapes and contains no patient data.</p>
+<ol>
+<li>Open <strong>Image Labeler</strong> and select <strong>Load Images...</strong>. Choose <strong>file explorer selection</strong>, click <strong>Select files</strong>, select the downloaded PNG, and confirm with <strong>OK</strong>. The image appears in the canvas and the default label map is selected.</li>
+<li>In the label list, select label <strong>1</strong>. Set <strong>Tool size</strong> to <code>25</code>, <strong>Shape</strong> to <code>disk</code>, and click <strong>Brush</strong>. Drag over part of the gray circle. The cyan overlay indicates pixels assigned to label 1; the status bar reports the image size and label coverage.</li>
+</ol>
+<p><img alt="A brush stroke on the synthetic image with label 1 selected. The save path is concealed." src="../assets/img/extensions/image-labeler/example-brush-cua.png" /></p>
+<ol start="3">
+<li>Click <strong>Save path</strong> and choose an output folder. Select <strong>.tiff</strong> and make sure <strong>AutoSave</strong> is checked. Click <strong>Next</strong> to save the current map. In this example the single image stays selected because there is no next image, but the save still occurs. Check the status message and output folder.</li>
+<li>Open <code>example-input_lmp.tiff</code> in a TIFF reader and inspect the label values. In the verified run it was 512 x 512, with background value 0 and painted label value 1. The exact number of painted pixels depends on the stroke.</li>
+</ol>
+<p>The overlay color and transparency control display, while the saved label map records label values. Keep the source image and output together when reviewing the annotation.</p>
+<h2 id="loading-images">Loading Images</h2>
+<h3 id="drag-and-drop">Drag and drop</h3>
+<p>Drop any of the following onto the main window or an image panel:</p>
+<ul>
+<li>One or more image files</li>
+<li>A folder (all supported images inside are collected)</li>
+<li>A text file with one image path per line</li>
+<li>A MedICS workspace variable (when running inside MedICS)</li>
+</ul>
+<p>Supported image extensions: <code>.jpg</code>, <code>.jpeg</code>, <code>.png</code>, <code>.bmp</code>, <code>.tif</code>, <code>.tiff</code>, <code>.gif</code>, <code>.webp</code></p>
+<h3 id="load-images-dialog">Load Images... dialog</h3>
+<p>Click <strong>Load Images...</strong> to open a structured load dialog.</p>
+<h4 id="main-images">Main images</h4>
+<p>Choose one of three source modes:</p>
+<table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>Use when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>File list</strong></td>
+<td>You have a <code>.txt</code> file listing image paths</td>
+</tr>
+<tr>
+<td><strong>Folder</strong></td>
+<td>You want to scan a directory (optional pattern filter, optional recursive search)</td>
+</tr>
+<tr>
+<td><strong>Explorer</strong></td>
+<td>You want to pick files manually in a file browser</td>
+</tr>
+</tbody>
+</table>
+<h4 id="reference-images-optional">Reference images (optional)</h4>
+<p>Enable <strong>Reference images</strong> to load up to three aligned reference series. Each reference set uses the same three modes (list / folder / explorer). Reference paths should correspond index-by-index with the main image list.</p>
+<h4 id="label-maps-optional">Label maps (optional)</h4>
+<p>Enable <strong>Label maps</strong> to attach existing annotation files when loading. If you skip this, the labeler tries to find existing maps automatically (see <a href="#auto-discovery-of-existing-label-maps">Auto-discovery</a>).</p>
+<p>Click <strong>OK</strong> to start loading. The first image appears immediately; remaining images load in the background.</p>
+<hr />
+<h2 id="working-with-labels">Working with Labels</h2>
+<p>The label list shows every label class you can paint with.</p>
+<h3 id="select-a-label">Select a label</h3>
+<p>Click a label row. The selected row is highlighted. All painting tools use this label value.</p>
+<h3 id="change-label-color">Change label color</h3>
+<p>Use the color button in the <strong>Color</strong> column.</p>
+<h3 id="edit-label-name-and-description">Edit label name and description</h3>
+<p>Click the <strong>Edit</strong> (pencil) button on a row. The edit dialog lets you change name, color, and description.</p>
+<h3 id="label-values">Label values</h3>
+<p>Labels use numeric IDs internally (shown in the default label set). When you paint, pixels are set to the selected label’s ID.</p>
+<hr />
+<h2 id="annotation-tools">Annotation Tools</h2>
+<p>Select a tool in the toolbox, then interact with the <strong>main image panel</strong>. Make sure the image view has focus (click it once) so keyboard shortcuts work.</p>
+<h3 id="brush">Brush</h3>
+<p>Freehand painting.</p>
+<ul>
+<li><strong>Size</strong> — spinbox or scroll wheel over the image</li>
+<li><strong>Shape</strong> — disk, square, or rod</li>
+<li><strong>Angle</strong> — rotation for rod-shaped brush</li>
+</ul>
+<h3 id="change-label">Change Label</h3>
+<p>Click an already-labeled region to reassign it to the currently selected label.</p>
+<h3 id="t-min-threshold-low">T-Min (threshold low)</h3>
+<p>Click a pixel. Connected pixels with intensity <strong>below</strong> <code>clicked value + offset</code> are filled with the current label. Adjust the offset in the toolbox spinbox.</p>
+<h3 id="t-max-threshold-high">T-Max (threshold high)</h3>
+<p>Same as T-Min, but selects connected pixels <strong>above</strong> the threshold.</p>
+<h3 id="t-range-threshold-range">T-Range (threshold range)</h3>
+<p>Click a pixel. Connected pixels within a symmetric intensity range around the clicked value are filled.</p>
+<h3 id="post-processing-fill-holes-region-filter">Post-processing (Fill Holes / Region Filter)</h3>
+<p>Applied after each stroke:</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Fill Holes</strong></td>
+<td>Fills small holes inside painted regions</td>
+</tr>
+<tr>
+<td><strong>Region Filter</strong></td>
+<td>Removes regions smaller than the given pixel count</td>
+</tr>
+</tbody>
+</table>
+<p>Increase <strong>Region Filter</strong> to remove speckle; increase <strong>Fill Holes</strong> to close gaps in irregular shapes.</p>
+<hr />
+<h2 id="label-maps">Label Maps</h2>
+<p>Each image can have <strong>multiple independent label maps</strong> — useful for multi-rater studies, drafts vs. final labels, or different annotation tasks on the same image.</p>
+<h3 id="switch-maps">Switch maps</h3>
+<p>Click a map name in the <strong>Label maps</strong> list. The overlay updates to that map.</p>
+<h3 id="add-a-map">Add a map</h3>
+<ol>
+<li>Load an image first.</li>
+<li>Click <strong>Add...</strong></li>
+<li>Enter a unique map name.</li>
+</ol>
+<p>A new empty map (same size as the image) is created.</p>
+<h3 id="load-a-map-from-file">Load a map from file</h3>
+<p>Click <strong>Load Label Map...</strong> and select a file (<code>.tiff</code>, <code>.png</code>, or <code>.med</code>). Maps are merged into the current image’s map collection. Spatial dimensions must match the image.</p>
+<h3 id="delete-a-map">Delete a map</h3>
+<p>Select a map and click the <strong>Delete</strong> button in its row. At least one map must remain.</p>
+<h3 id="auto-discovery-of-existing-label-maps">Auto-discovery of existing label maps</h3>
+<p>When you load images without specifying label files, the labeler looks next to each image for:</p>
+<ol>
+<li><code>{image_basename}_lmp.tiff</code></li>
+<li><code>{image_basename}_lmp.med</code></li>
+<li><code>{image_basename}_ungradable.json</code></li>
+</ol>
+<p>If several exist, the most recently modified file is used.</p>
+<hr />
+<h2 id="saving-your-work">Saving Your Work</h2>
+<h3 id="save-path">Save path</h3>
+<p>The <strong>Save path</strong> field shows where label files are written. Click <strong>Save path</strong> to choose a different folder. By default it is set to the common parent directory of your loaded images.</p>
+<h3 id="autosave">AutoSave</h3>
+<p>Enable <strong>AutoSave</strong> to write the current image’s label map when you go to the <strong>Previous</strong> or <strong>Next</strong> image.</p>
+<h3 id="export-format">Export format</h3>
+<table>
+<thead>
+<tr>
+<th>Format</th>
+<th>What is saved</th>
+<th>Output filename</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>.tiff</strong> (default)</td>
+<td>All label maps for the current image as a multi-layer TIFF stack, with colormap and metadata</td>
+<td><code>{basename}_lmp.tiff</code></td>
+</tr>
+<tr>
+<td><strong>.med</strong></td>
+<td>Current map, full label definitions, and notes</td>
+<td><code>{basename}_lmp.med</code></td>
+</tr>
+<tr>
+<td><strong>.medimage</strong></td>
+<td>All label maps in a MedImage bundle</td>
+<td><code>{basename}_lmp.medimage</code></td>
+</tr>
+</tbody>
+</table>
+<p>The <code>.tiff</code> stack stores map names and notes in image metadata. The <code>.med</code> format preserves label colors and definitions for reloading in MedICS tools.</p>
+<h3 id="notes">Notes</h3>
+<p>Use the <strong>Notes</strong> text field in the toolbox to attach free-text notes to the current label map. Notes are included in exported <code>.tiff</code> and <code>.med</code> files.</p>
+<hr />
+<h2 id="navigating-a-dataset">Navigating a Dataset</h2>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>How</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Next image</td>
+<td><strong>Next</strong> button, or <code>→</code>, <code>↓</code>, <code>Page Down</code> (with image panel focused)</td>
+</tr>
+<tr>
+<td>Previous image</td>
+<td><strong>Previous</strong> button, or <code>←</code>, <code>↑</code>, <code>Page Up</code></td>
+</tr>
+<tr>
+<td>Jump by index</td>
+<td>Spinbox showing <code>current / total</code></td>
+</tr>
+<tr>
+<td>Jump by filename</td>
+<td>Dropdown below the spinbox</td>
+</tr>
+</tbody>
+</table>
+<p>When <strong>AutoSave</strong> is on, changing images saves the map you were working on.</p>
+<p>Background loading continues while you annotate early images. Watch the status bar for progress messages.</p>
+<hr />
+<h2 id="custom-data-loaders">Custom Data Loaders</h2>
+<p>Use custom loaders when your images or label maps are stored in a proprietary format not supported by the built-in readers.</p>
+<p>Open <strong>Settings...</strong> in the left panel to manage loaders.</p>
+<h3 id="loader-storage">Loader storage</h3>
+<p>Custom loader scripts live in:</p>
+<pre><code class="language-text">~/.medics/customDataLoader/
+├── my_loader.py
+├── another_loader.py
+└── ...
+</code></pre>
+<p>Each <code>.py</code> file is one module. Functions defined at the top level become available in the settings dialog.</p>
+<h3 id="settings-dialog-layout">Settings dialog layout</h3>
+<pre><code>┌─────────────────────────────────────────────────────────────────────────┐
+│ Load Data Settings                                                      │
+├──────────────────┬──────────────────────────────────────────────────────┤
+│ [function list]  │ [Data &gt;&gt;]      [read-only assignment field]  [Clear] │
+│ module.function  │ [Label Map &gt;&gt;] [read-only assignment field]  [Clear] │
+│ ...              │ [syntax-highlighted source preview]                  │
+│ [Remove]         │                                                      │
+│ [Add from file]  │                                                      │
+│ [Add from code]  │                                                      │
+├──────────────────┴──────────────────────────────────────────────────────┤
+│                                              [OK]  [Cancel]             │
+└─────────────────────────────────────────────────────────────────────────┘
+</code></pre>
+<h3 id="assign-loaders">Assign loaders</h3>
+<ol>
+<li>Select a function in the list on the left.</li>
+<li>Click <strong>Data &gt;&gt;</strong> to assign it as the <strong>image loader</strong>, or <strong>Label Map &gt;&gt;</strong> for the <strong>label-map loader</strong>.</li>
+<li>Click <strong>OK</strong>.</li>
+</ol>
+<p>Leave an assignment empty (or click <strong>Clear</strong>) to use the built-in default loader for that role.</p>
+<h3 id="add-from-code">Add from code</h3>
+<p>Opens a Python editor with a starter template:</p>
+<pre><code class="language-python">def load_image(file_path):
+    &quot;&quot;&quot;Load a 2D image. Return a numpy array (H, W) or (H, W, C).&quot;&quot;&quot;
+    ...
+
+def load_label_map(file_path, app_name=&quot;imagelabeler&quot;):
+    &quot;&quot;&quot;Load label maps. Return (maps_dict, notes) or a maps dict.&quot;&quot;&quot;
+    ...
+</code></pre>
+<p>Steps:</p>
+<ol>
+<li>Click <strong>Add from code</strong>.</li>
+<li>Edit the template (implement the functions you need).</li>
+<li>Set <strong>Save name</strong> (file name without <code>.py</code>).</li>
+<li>Click <strong>Test</strong> to verify the script loads without errors.</li>
+<li>Click <strong>OK</strong> to save into <code>~/.medics/customDataLoader/</code>.</li>
+<li>Back in the settings dialog, select functions and assign them with <strong>Data &gt;&gt;</strong> / <strong>Label Map &gt;&gt;</strong>.</li>
+</ol>
+<h3 id="add-from-file">Add from file</h3>
+<p>Copy an existing <code>.py</code> loader script into <code>~/.medics/customDataLoader/</code>. The function list refreshes automatically.</p>
+<h3 id="remove-a-function">Remove a function</h3>
+<p>Select a function and click <strong>Remove</strong>. The function is marked <code>#deleted</code> in the source file (soft delete) and hidden from the list. If every function in a file is deleted, the file is removed.</p>
+<h3 id="loader-function-contracts">Loader function contracts</h3>
+<p><strong>Image loader</strong> — called as <code>loader(image_path)</code>:</p>
+<ul>
+<li>Must return a NumPy array, shape <code>(H, W)</code> or <code>(H, W, C)</code>.</li>
+</ul>
+<p><strong>Label-map loader</strong> — called as <code>loader(label_path, app_name="imagelabeler")</code>:</p>
+<ul>
+<li>Must return <code>(maps_dict, notes)</code> where <code>maps_dict</code> maps map names to 2D <code>uint8</code> arrays, <strong>or</strong> a dict that the built-in reader can interpret.</li>
+</ul>
+<p>Recognized data-loader function names (first match is preferred after import): <code>load_image_data</code>, <code>load_data</code>, <code>load_image</code>.</p>
+<hr />
+<h2 id="medics-workspace-integration">MedICS Workspace Integration</h2>
+<p>When running inside MedICS, you can load data without exporting files first.</p>
+<h3 id="drag-workspace-variables">Drag workspace variables</h3>
+<p>Drag a workspace variable from the MedICS workspace panel onto the Image Labeler window. The extension resolves paths like <code>ws.images['slice']</code> and loads compatible NumPy arrays or lists of arrays.</p>
+<p>Supported data:</p>
+<ul>
+<li>2D NumPy arrays</li>
+<li>Lists of 2D arrays (loaded as an image series)</li>
+<li>Nested structures that resolve to the above</li>
+</ul>
+<p>If the dropped variable cannot be converted to images, a message appears in the status bar.</p>
+<h3 id="workflow-tip">Workflow tip</h3>
+<p>Process data in another MedICS extension, keep results in the workspace, then drag them directly into the labeler for annotation.</p>
+<hr />
+<h2 id="keyboard-shortcuts">Keyboard Shortcuts</h2>
+<p>Shortcuts apply when an <strong>image panel</strong> has focus (click the image first).</p>
+<table>
+<thead>
+<tr>
+<th>Shortcut</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Page Down</code>, <code>→</code>, <code>↓</code></td>
+<td>Next image</td>
+</tr>
+<tr>
+<td><code>Page Up</code>, <code>←</code>, <code>↑</code></td>
+<td>Previous image</td>
+</tr>
+<tr>
+<td>Scroll wheel (over image)</td>
+<td>Adjust brush size</td>
+</tr>
+</tbody>
+</table>
+<hr /></article>
+      <nav class="docs-pager"><a href="../extensions.html">← All extensions</a></nav>
+    </main>
+  </div>
+</body>
+</html>

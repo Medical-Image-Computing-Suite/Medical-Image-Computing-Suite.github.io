@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Volume Viewer — MedICS Documentation</title>
+  <meta name="description" content="3D/2D medical volume visualization with GPU-accelerated rendering and multi-planar reconstruction" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/docs.css" />
+  <link rel="icon" href="../icon/icon.ico" sizes="any" />
+  <link rel="icon" type="image/png" href="../icon/icon.png" />
+  <script src="../js/site.js" defer></script>
+</head>
+<body class="docs-body">
+  <header class="nav" id="site-nav"></header>
+  <div class="docs-shell container">
+    <aside class="docs-side"><div class="docs-side__title">Documentation</div>
+      <nav><div class="docs-side__group">Getting started</div><ul><li><a href="../document.html">Overview</a></li></ul><div class="docs-side__group">Basics</div><ul><li><a href="interface.html">Interface &amp; components</a></li><li><a href="settings.html">Settings &amp; preferences</a></li></ul><div class="docs-side__group">Features</div><ul><li><a href="toolboxes.html">Toolboxes</a></li><li><a href="ai-assistant.html">AI assistant</a></li></ul><div class="docs-side__group">Official Extensions</div><ul><li><a href="graphicpy.html">GraphicPy</a></li><li><a href="image-labeler.html">Image Labeler</a></li><li><a href="image-processing.html">Image Processing</a></li><li><a href="image-registration.html">Image Registration</a></li><li><a href="oct-octa-enhancement.html">OctOctaEnhancement</a></li><li><a href="oct-viewer.html">OCT Viewer</a></li><li><a href="retinal-layer-segmentation.html">RetinalLayerSegmentation</a></li><li><a href="volume-labeler.html">Volume Labeler</a></li><li><a class=is-current href="volume-viewer.html">Volume Viewer</a></li></ul></nav>
+    </aside>
+    <main class="docs-main">
+      <header class="docs-hero"><div class="tag">Documents · Official Extensions</div><h1>Volume Viewer</h1><p>3D/2D medical volume visualization with GPU-accelerated rendering and multi-planar reconstruction</p></header>
+      <article class="docs-content"><h1 id="volume-viewer-for-medics">Volume Viewer for MedICS</h1>
+<p><img alt="The extension workspace before loading data." src="../assets/img/extensions/volume-viewer/main-window-cua.png" /></p>
+<p>GPU-accelerated 3D visualization of medical volumes inside <a href="https://Medical-Image-Computing-Suite.github.io">MedICS</a>. Overlay several datasets, switch among volume / surface / mesh / slice rendering, crop with interactive clip widgets, and export snapshots or camera-path movies.</p>
+<p>Category: <strong>Visualization</strong></p>
+<hr />
+<h2 id="requirements">Requirements</h2>
+<ul>
+<li>MedICS (host application)</li>
+<li>Python 3.11, 3.12, or 3.13</li>
+<li>A GPU is recommended. CPU rendering works but is slower on large volumes.</li>
+</ul>
+<p>Install the extension from PyPI into the same environment as MedICS:</p>
+<pre><code class="language-bash">pip install medics-ext-volume-viewer
+</code></pre>
+<p>Then start MedICS and open <strong>Volume Viewer</strong> from the extensions menu (Visualization).</p>
+<hr />
+<h2 id="window-layout">Window layout</h2>
+<pre><code>┌───────────────────────────────────────────┬─────────────────────┐
+│ File | Display | Settings                 │ Volume Items        │
+│ Load / snapshot / movie                   │ search, sort, show  │
+├───────────────────────────────────────────┼─────────────────────┤
+│                                           │                     │
+│              3D View                      │  Volume list        │
+│         (VTK GPU renderer)                │  (one card per      │
+│                                           │   loaded volume)    │
+│                                           │                     │
+└───────────────────────────────────────────┴─────────────────────┘
+ Status bar
+</code></pre>
+<ul>
+<li><strong>Toolbar (left)</strong> — File, Display, and Settings tabs.</li>
+<li><strong>Volume Items (right of the toolbar)</strong> — search, expand/collapse, sort, and show/hide all volumes.</li>
+<li><strong>3D View</strong> — interactive GPU rendering of every loaded volume.</li>
+<li><strong>Volume list</strong> — independent appearance, clipping, and transform controls for each volume.</li>
+</ul>
+<hr />
+<h2 id="load-data">Load data</h2>
+<p><img alt="Volume toolbar controls." src="../assets/img/extensions/volume-viewer/volume-toolbar-cua.png" /></p>
+<h3 id="from-a-file">From a file</h3>
+<p><strong>File → Load Volume…</strong> opens a file dialog. Supported formats:</p>
+<table>
+<thead>
+<tr>
+<th>Format</th>
+<th>Extensions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NIfTI</td>
+<td><code>.nii</code>, <code>.nii.gz</code></td>
+</tr>
+<tr>
+<td>NRRD</td>
+<td><code>.nrrd</code></td>
+</tr>
+<tr>
+<td>MetaImage</td>
+<td><code>.mhd</code>, <code>.mha</code></td>
+</tr>
+<tr>
+<td>DICOM</td>
+<td><code>.dcm</code></td>
+</tr>
+<tr>
+<td>TIFF stack</td>
+<td><code>.tif</code>, <code>.tiff</code></td>
+</tr>
+<tr>
+<td>MATLAB</td>
+<td><code>.mat</code></td>
+</tr>
+<tr>
+<td>MedICS HDF5</td>
+<td><code>.med</code></td>
+</tr>
+<tr>
+<td>OCT / angiography</td>
+<td><code>.foct</code>, <code>.octa</code>, <code>.ssada</code></td>
+</tr>
+</tbody>
+</table>
+<p>A progress bar appears in the status bar while the file is read. The new volume is added to the list; existing volumes stay loaded.</p>
+<h3 id="from-an-image-sequence">From an image sequence</h3>
+<p><strong>File → Load Image Sequence…</strong> builds one volume from many 2D files.</p>
+<ul>
+<li>Select PNG, JPEG, TIFF, BMP, GIF, WebP, PPM, or DICOM frames.</li>
+<li>Files are stacked in natural filename order (<code>slice_2</code> before <code>slice_10</code>).</li>
+<li>Multi-page TIFF / GIF files contribute every frame.</li>
+<li>A DICOM series is read with spacing and origin preserved when possible.</li>
+</ul>
+<h3 id="drag-and-drop">Drag and drop</h3>
+<p>Drop onto the Volume Viewer window:</p>
+<ul>
+<li><strong>Files or folders</strong> from the desktop or file manager. The first loadable file in a folder is used.</li>
+<li><strong>Workspace variables</strong> from the MedICS variable tree (<code>ws.&lt;name&gt;</code>). 3-D NumPy arrays become volumes.</li>
+</ul>
+<h3 id="from-the-workspace">From the workspace</h3>
+<p>You can also save a volume <strong>back</strong> to the workspace with the 📥 button on that volume’s card (see <a href="#volume-list">Volume list</a>).</p>
+<hr />
+<h2 id="worked-example-inspect-a-synthetic-volume">Worked example: inspect a synthetic volume</h2>
+<p>Download the <a href="../assets/img/extensions/volume-viewer/example-volume.tif">synthetic TIFF stack</a>. It contains 32 grayscale frames of 128 x 128 pixels with a simple ellipsoid-like object and no patient information.</p>
+<ol>
+<li>Open <strong>Volume Viewer</strong>, choose <strong>File &gt; Load Volume...</strong>, and select the TIFF. The volume appears in the 3D view and a card named <code>example-volume.tif</code> appears on the right. The status bar confirms that it was loaded.</li>
+<li>On the card, open <strong>Mode</strong> and select <strong>Surface</strong>. Leave the threshold at 180 for this example. Left-drag in the 3D view to rotate the object. The stepped surface reflects the discrete input slices; the appearance depends on the viewing angle and rendering settings.</li>
+<li>To pass the original voxel array into the MedICS workspace, click the card's <strong>Save to Workspace</strong> button and enter <code>synthetic_volume</code>. The status bar confirms the name. In the Variables panel, the verified output has shape <code>(32, 128, 128)</code> and type <code>uint8</code>.</li>
+</ol>
+<p><img alt="Synthetic volume in Surface mode after rotation, with its volume controls." src="../assets/img/extensions/volume-viewer/example-surface-cua.png" /></p>
+<p>The workspace output is the loaded raw volume, not a screenshot or an exported surface mesh. Rendering mode, threshold, and camera orientation change the display; check spacing and calibration separately when using real data.</p>
+<hr />
+<h2 id="navigate-the-3d-view">Navigate the 3D view</h2>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Control</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rotate</td>
+<td>Left-drag</td>
+</tr>
+<tr>
+<td>Pan</td>
+<td>Right-drag</td>
+</tr>
+<tr>
+<td>Zoom</td>
+<td>Mouse wheel</td>
+</tr>
+<tr>
+<td>Context menu</td>
+<td>Right-click without dragging</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Right-click menu</strong></p>
+<ul>
+<li><strong>Default View</strong> — reset the camera so all volumes fit in the window.</li>
+<li><strong>Trackball</strong> — show or hide the camera-orientation widget in the corner of the 3D view.</li>
+<li><strong>Bounding Box</strong> — show or hide the scene bounding box.</li>
+<li><strong>Save Snapshot</strong> — same as <strong>File → Save Snapshot…</strong>.</li>
+</ul>
+<p>A camera-orientation widget is on by default so you can tell which way the volume is facing.</p>
+<hr />
+<h2 id="volume-list">Volume list</h2>
+<p>Each loaded volume has a card on the right.</p>
+<p><strong>Header (always visible)</strong></p>
+<table>
+<thead>
+<tr>
+<th>Control</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>⋮⋮</td>
+<td>Drag to reorder. Order is the rendering order (later items draw on top).</td>
+</tr>
+<tr>
+<td>▼ / ▶</td>
+<td>Expand or collapse appearance controls.</td>
+</tr>
+<tr>
+<td>Name</td>
+<td>File or variable name.</td>
+</tr>
+<tr>
+<td>◉</td>
+<td>Show / hide this volume in the 3D view.</td>
+</tr>
+<tr>
+<td>📥</td>
+<td>Save the current voxel data as a MedICS workspace variable.</td>
+</tr>
+<tr>
+<td>❌</td>
+<td>Remove the volume from the viewer.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>List toolbar (above the list)</strong></p>
+<ul>
+<li><strong>Search</strong> — filter cards by name.</li>
+<li><strong>Expand all / Collapse all</strong> — fold every card at once.</li>
+<li><strong>Sort</strong> — load order, name A→Z, name Z→A, or visible first.</li>
+<li><strong>Show all / Hide all</strong> — toggle visibility of every volume.</li>
+</ul>
+<p>The summary line reports how many volumes are loaded and how many are visible.</p>
+<hr />
+<h2 id="appearance-per-volume">Appearance (per volume)</h2>
+<p>Expand a card to edit rendering for that volume only.</p>
+<h3 id="threshold-and-opacity">Threshold and opacity</h3>
+<ul>
+<li><strong>Threshold</strong> — intensities below this value are treated as transparent. The slider and spin box share a 0–255 scalar range (data is mapped to 8-bit for rendering).</li>
+<li><strong>Opacity</strong> — overall translucency (<code>0.01</code>–<code>1.0</code>). Useful when overlaying several volumes.</li>
+</ul>
+<h3 id="display-range">Display range</h3>
+<p>Maps original intensities onto the colormap.</p>
+<ul>
+<li>Set <strong>min</strong> and <strong>max</strong> in physical units (for example Hounsfield units).</li>
+<li><strong>⚡ Auto</strong> — pick a range from data percentiles so dim anatomy is visible without saturating bright voxels.</li>
+<li><strong>↺ Reset</strong> — restore the full data range.</li>
+</ul>
+<p>8-bit masks and label volumes keep their original integer values; they are not stretched to 0–255.</p>
+<h3 id="colormap">Colormap</h3>
+<ul>
+<li>Click the <strong>colorbar</strong> to open the colormap menu (grayscale, CET, and other pyqtgraph maps).</li>
+<li>Use the <strong>color swatch</strong> for a single solid color (typical for surfaces and meshes).</li>
+<li><strong>🎨 Label colormap</strong> — discrete colors for segmentation:</li>
+<li>presets for 2, 4, 8, or 16 labels</li>
+<li><strong>Custom…</strong> to set the number of labels and pick each color</li>
+<li>label <code>0</code> is background (black / transparent)</li>
+</ul>
+<h3 id="lighting">Lighting</h3>
+<p><strong>Light</strong> presets:</p>
+<table>
+<thead>
+<tr>
+<th>Preset</th>
+<th>Typical use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>flat</code></td>
+<td>No shading; fastest preview</td>
+</tr>
+<tr>
+<td><code>phong</code></td>
+<td>Generic shaded surfaces</td>
+</tr>
+<tr>
+<td><code>ct_bone</code>, <code>ct_soft_tissue</code>, <code>ct_lung</code>, <code>ct_abdomen</code></td>
+<td>CT</td>
+</tr>
+<tr>
+<td><code>mr_t1</code>, <code>mr_t2</code></td>
+<td>MRI</td>
+</tr>
+<tr>
+<td><code>angiography</code>, <code>vessel</code></td>
+<td>Vessels</td>
+</tr>
+<tr>
+<td><code>ultrasound</code>, <code>pet</code></td>
+<td>US / PET</td>
+</tr>
+<tr>
+<td><code>scattering</code>, <code>retina</code>, <code>bone</code></td>
+<td>Specialized looks</td>
+</tr>
+</tbody>
+</table>
+<p>Click <strong>☰</strong> for Ambient, Diffuse, Specular, Specular Power, back-face culling, and edge/shadow options. Fine-tune after picking a preset.</p>
+<h3 id="render-mode">Render mode</h3>
+<table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Volume</strong></td>
+<td>GPU ray casting through the voxels (default).</td>
+</tr>
+<tr>
+<td><strong>Binary</strong></td>
+<td>Hard threshold as a solid mask.</td>
+</tr>
+<tr>
+<td><strong>Slice</strong></td>
+<td>A single cutting plane through the volume.</td>
+</tr>
+<tr>
+<td><strong>Surface</strong></td>
+<td>Semi-transparent isosurface (ChimeraX-style compositing).</td>
+</tr>
+<tr>
+<td><strong>Mesh</strong></td>
+<td>Extracted mesh with lighting.</td>
+</tr>
+<tr>
+<td><strong>Surface (Opaque)</strong> / <strong>Mesh (Opaque)</strong></td>
+<td>Same geometry, fully opaque.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Step</strong> (<code>1</code>–<code>64</code>) downsamples before isosurface / mesh / binary extraction. Higher steps are faster and coarser. Default is <code>2</code>.</p>
+<h3 id="blend-mode">Blend mode</h3>
+<p>Applies mainly to <strong>Volume</strong> mode:</p>
+<table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>composite</code></td>
+<td>Standard alpha compositing (default).</td>
+</tr>
+<tr>
+<td><code>mip</code></td>
+<td>Maximum intensity projection.</td>
+</tr>
+<tr>
+<td><code>minip</code></td>
+<td>Minimum intensity projection.</td>
+</tr>
+<tr>
+<td><code>average</code></td>
+<td>Mean intensity along the ray.</td>
+</tr>
+<tr>
+<td><code>additive</code></td>
+<td>Intensities add (bright overlays).</td>
+</tr>
+<tr>
+<td><code>opaque</code></td>
+<td>Treat samples as opaque.</td>
+</tr>
+<tr>
+<td><code>alpha</code></td>
+<td>Alpha blending.</td>
+</tr>
+</tbody>
+</table>
+<p>When several volumes share a multi-volume pipeline, some blend modes may fall back to composite.</p>
+<hr />
+<h2 id="clipping">Clipping</h2>
+<p>Each volume has independent clip widgets. Enable one or more, then drag in the 3D view.</p>
+<table>
+<thead>
+<tr>
+<th>Widget</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Plane</strong></td>
+<td>One cutting plane. Drag the plane to move it; rotate the handles to change orientation.</td>
+</tr>
+<tr>
+<td><strong>Box</strong></td>
+<td>Axis-aligned crop. Drag each face along its own axis.</td>
+</tr>
+<tr>
+<td><strong>Cube</strong></td>
+<td>Freely rotatable crop box. Drag handles to rotate, translate, or scale.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>↺</strong> next to each option resets that widget to the full volume. <strong>◉</strong> hides the widget geometry while keeping the clip in effect (useful for snapshots and movies).</p>
+<p>Clip state is stored per camera-path anchor, so movies can animate crops.</p>
+<hr />
+<h2 id="axis-transforms">Axis transforms</h2>
+<p>Flip or swap voxel axes without reloading:</p>
+<ul>
+<li><strong>Flip X / Y / Z</strong> — reverse that dimension.</li>
+<li><strong>Swap XY / XZ / YZ</strong> — exchange two axes (reorient to RAS / LPS, etc.).</li>
+</ul>
+<p>Transforms apply to the data currently in the viewer. Save to the workspace (📥) if you want the reoriented array elsewhere in MedICS.</p>
+<hr />
+<h2 id="overlay-several-volumes">Overlay several volumes</h2>
+<p>Typical workflow:</p>
+<ol>
+<li>Load anatomy (CT / OCT) as <strong>Volume</strong>.</li>
+<li>Load a segmentation and switch it to <strong>Surface</strong> or <strong>Mesh</strong>, or apply a <strong>label colormap</strong>.</li>
+<li>Lower <strong>Opacity</strong> on the anatomy so the overlay shows through.</li>
+<li>Drag cards so the overlay is <strong>below</strong> anatomy in the list if you need it composited first (order affects multi-volume compositing).</li>
+</ol>
+<p>Visibility, colormap, clip, and lighting stay independent per volume.</p>
+<hr />
+<h2 id="snapshots-and-movies">Snapshots and movies</h2>
+<h3 id="snapshot">Snapshot</h3>
+<p><strong>File → Save Snapshot…</strong> (or the 3D context menu) captures the current 3D view.</p>
+<ul>
+<li>Formats: PNG, JPEG, TIFF.</li>
+<li>Default name is <code>snapshot.png</code> (then <code>snapshot(1).png</code>, …).</li>
+</ul>
+<h3 id="preset-movies">Preset movies</h3>
+<p><strong>File → Export Movie…</strong> records an MP4 (30 fps, H.264) of a canned camera move around the <strong>current</strong> view. Click the button for a 360° spin, or open the menu:</p>
+<table>
+<thead>
+<tr>
+<th>Preset</th>
+<th>Motion</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Spin (360° horizontal)</td>
+<td>Full orbit about the vertical axis</td>
+</tr>
+<tr>
+<td>Rock Left–Right</td>
+<td>Swing left and right, return to center</td>
+</tr>
+<tr>
+<td>Tilt Up–Down</td>
+<td>Nod up and down, return to center</td>
+</tr>
+<tr>
+<td>Up–Down–Left–Right Tour</td>
+<td>Pan right, left, up, down, then return</td>
+</tr>
+<tr>
+<td>Vertical Spin (360°)</td>
+<td>Orbit about the horizontal axis</td>
+</tr>
+</tbody>
+</table>
+<p>You pick an output folder. The file is named <code>movie_&lt;preset&gt;_&lt;timestamp&gt;.mp4</code>. The camera is restored when recording finishes.</p>
+<h3 id="advanced-camera-path-movie">Advanced camera-path movie</h3>
+<p><strong>File → Create Advanced Movie…</strong> opens the camera-path editor.</p>
+<ol>
+<li>Set the 3D view (and any volume clips / opacities) the way you want.</li>
+<li>Click <strong>Add Anchor</strong> to store camera <strong>and</strong> per-volume state (opacity, threshold, clip plane / box).</li>
+<li>Move the camera (or change appearance) and add more anchors.</li>
+<li>Optionally <strong>Insert Preset Movie</strong> to drop a spin / rock / tour as a group of anchors.</li>
+<li>For each anchor, set:
+   - <strong>Dwell</strong> — hold time before moving on (seconds).
+   - <strong>Duration</strong> — time to the next anchor.
+   - <strong>Easing</strong> — Linear, EaseIn, EaseOut, EaseInOut.</li>
+<li>Use <strong>Quick Camera Controls</strong> to rotate about world X/Y/Z, change distance, or jump to Top / Bottom / Front / Back / Left / Right.</li>
+<li><strong>Re-capture Camera</strong> / <strong>Re-capture All Volumes</strong> overwrite an anchor from the live view.</li>
+<li><strong>Preview</strong> plays the path in the 3D view; <strong>Stop Preview</strong> cancels.</li>
+<li><strong>Generate Video</strong> writes an MP4 of the interpolated path.</li>
+<li><strong>Save Path</strong> / <strong>Load Path</strong> store the path as JSON so you can reuse it.</li>
+</ol>
+<p>Per-parameter interpolation can be turned off in the Volumes tab (for example keep opacity fixed while the camera moves). Enable <strong>Loop</strong> to connect the last anchor back to the first.</p>
+<p>Delete or reorder anchors in the list (Delete / Backspace, Up / Down, drag).</p>
+<hr />
+<h2 id="display-and-settings-tabs">Display and Settings tabs</h2>
+<p><strong>Display</strong></p>
+<ul>
+<li><strong>Background</strong> — Black, White, or Gray.</li>
+</ul>
+<p><strong>Settings</strong></p>
+<ul>
+<li><strong>Quality</strong> — Low, Medium, High, Ultra. Higher quality uses more GPU time. Default is Medium.</li>
+<li><strong>Enable GPU Acceleration</strong> — on by default. Turn off only for troubleshooting.</li>
+<li><strong>Cache Size</strong> — 100–2000 MB for volume caching. Default 512 MB.</li>
+</ul>
+<p>Some quality / GPU / cache changes apply the next time volumes are loaded.</p>
+<hr />
+<h2 id="suggested-workflows">Suggested workflows</h2>
+<p><strong>CT bone vs soft tissue</strong><br />
+Load the CT, set Light to <code>ct_bone</code> or <code>ct_soft_tissue</code>, raise Threshold until noise disappears, then Auto-adjust the display range.</p>
+<p><strong>Segmentation overlay</strong><br />
+Load the image, then the label volume. On the label card: 🎨 colormap (or Surface mode), lower anatomy Opacity, enable a <strong>Plane</strong> clip to inspect interiors.</p>
+<p><strong>OCT / angiography</strong><br />
+Load <code>.foct</code> / <code>.octa</code> / <code>.ssada</code>, try Light <code>retina</code> or <code>angiography</code>, Blend <code>mip</code> for vessels.</p>
+<p><strong>Talk or paper figure</strong><br />
+Black or white background, hide clip widgets (◉), Default View, Save Snapshot at the window size you want.</p>
+<p><strong>Turntable video</strong><br />
+Frame the volume, then Export Movie → Spin. For a custom fly-through, use Create Advanced Movie.</p>
+<hr />
+<h2 id="tips">Tips</h2>
+<ul>
+<li>Scroll-wheel on sliders and combos is ignored so you do not change values while scrolling the volume list.</li>
+<li>Threshold updates are throttled while you drag; the final value applies on release.</li>
+<li>If a volume looks washed out, Auto-adjust display range, then set Threshold just above background.</li>
+<li>If surfaces look blocky, lower <strong>Step</strong> (try <code>1</code>). If extraction is slow, raise Step.</li>
+<li>If rendering is slow, hide unused volumes, drop Quality, or raise Step on meshes.</li>
+<li>Reordering cards changes compositing order for overlapping volumes.</li>
+<li>Dropping a folder loads the first supported file inside it, not every file.</li>
+</ul>
+<hr />
+<h2 id="troubleshooting">Troubleshooting</h2>
+<table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>What to try</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Extension does not appear</td>
+<td>Confirm <code>pip show medics-ext-volume-viewer</code> in the MedICS environment and restart MedICS.</td>
+</tr>
+<tr>
+<td>File will not load</td>
+<td>Check the format table above. For <code>.mat</code> / <code>.med</code>, the file must contain a 3-D array (keys such as <code>oct</code>, <code>octa</code>, <code>volume</code>, <code>data</code>, or <code>image</code> are tried).</td>
+</tr>
+<tr>
+<td>Volume is invisible</td>
+<td>Lower Threshold, raise Opacity, click ◉, and Reset display range.</td>
+</tr>
+<tr>
+<td>Labels look continuous</td>
+<td>Apply a <strong>label colormap</strong>, not a smooth colorbar.</td>
+</tr>
+<tr>
+<td>Movie export fails</td>
+<td><code>imageio</code> with ffmpeg is required. Install ffmpeg or use snapshots instead.</td>
+</tr>
+<tr>
+<td>GPU errors / black view</td>
+<td>Uncheck GPU Acceleration in Settings, or lower Quality.</td>
+</tr>
+<tr>
+<td>Clip widget in the way of a figure</td>
+<td>Toggle ◉ to hide widgets; the crop stays.</td>
+</tr>
+</tbody>
+</table>
+<hr /></article>
+      <nav class="docs-pager"><a href="../extensions.html">← All extensions</a></nav>
+    </main>
+  </div>
+</body>
+</html>

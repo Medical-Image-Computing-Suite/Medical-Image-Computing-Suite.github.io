@@ -1,5 +1,5 @@
 {
- "generatedFrom": 10,
+ "generatedFrom": 17,
  "entries": [
   {
    "page": "index.html",
@@ -135,7 +135,15 @@
    "section": "GraphicPy",
    "id": "official",
    "url": "extensions.html#official",
-   "text": "GraphicPy Visual Programming Node-based visual programming for building and running computational graphs. pip Copy pip install medics-ext-graphicpy More official extensions are in development. Browse all published packages on PyPI , or see the wiki for the full catalogue. Update one later with pip install --upgrade medics-ext-volume-viewer ."
+   "text": "GraphicPy Visual Programming Node-based visual programming for building and running computational graphs. pip Copy pip install medics-ext-graphicpy"
+  },
+  {
+   "page": "extensions.html",
+   "pageTitle": "Extending abilities of MedICS",
+   "section": "Extension user guides",
+   "id": "official",
+   "url": "extensions.html#official",
+   "text": "Extension user guides Each guide is maintained as Markdown in its extension repository and rendered for this site: Volume Viewer ? GraphicPy ? Image Labeler Retinal Layer Segmentation ? Volume Labeler ? OCT Viewer Image Registration ? Image Processing ? OCT/OCTA Enhancement Browse all published packages on PyPI , or see the wiki for the full catalogue. Update one later with pip install --upgrade medics-ext-volume-viewer ."
   },
   {
    "page": "extensions.html",
@@ -191,7 +199,7 @@
    "section": "Key features",
    "id": "key-features",
    "url": "document.html#key-features",
-   "text": "Key features Area What you get Image I/O Open DICOM (including JPEG 2000 and OCT series), TIFF stacks, NIfTI, HDF5, MATLAB .mat , PNG/JPEG, video and more. Preview Inspect images, volumes, tables, Markdown and code — with slice navigation and window/level, without changing the file. Import Load image sequences, single files and whole DICOM folders, with drag-and-drop and background progress. Python An interactive console and the PyEditor IDE share one live workspace. Workspace Keep every result in a named workspace and save it to a .med file. Toolboxes FilePreview, ImportData, PyEditor and Jup"
+   "text": "Key features Area What you get Image I/O Open DICOM (including JPEG 2000 and OCT series), TIFF stacks, NIfTI, HDF5, MATLAB .mat , PNG/JPEG, video and more. Preview Inspect images, volumes, tables, Markdown and code â€” with slice navigation and window/level, without changing the file. Import Load image sequences, single files and whole DICOM folders, with drag-and-drop and background progress. Python An interactive console and the PyEditor IDE share one live workspace. Workspace Keep every result in a named workspace and save it to a .med file. Toolboxes FilePreview, ImportData, PyEditor and J"
   },
   {
    "page": "document.html",
@@ -215,7 +223,7 @@
    "section": "The toolboxes",
    "id": "the-toolboxes",
    "url": "document.html#the-toolboxes",
-   "text": "The toolboxes Built-in tools that open as tabs. Toolboxes → ImportData — load images and volumes. FilePreview — preview images and volumes. PyEditor — the Python editor. JupyterLab — notebooks in a tab."
+   "text": "The toolboxes Built-in tools that open as tabs. Toolboxes → ImportData â€” load images and volumes. FilePreview â€” preview images and volumes. PyEditor â€” the Python editor. JupyterLab â€” notebooks in a tab."
   },
   {
    "page": "document.html",
@@ -319,7 +327,7 @@
    "section": "Agent chat",
    "id": "agent-chat",
    "url": "docs/interface.html#agent-chat",
-   "text": "Agent chat The AI assistant docks on the right as the Chat panel, and also opens in its own window. Ask questions about your data, or hand off a task and it will use the tools it needs — actions that change data ask for your approval first. Agent chat. The assistant docked beside your work — ask a question, or hand off a task and watch each step. See AI assistant for the full guide."
+   "text": "Agent chat The AI assistant docks on the right as the Chat panel, and also opens in its own window. Ask questions about your data, or hand off a task and it will use the tools it needs — actions that change data ask for your approval first. Agent chat. The assistant docked beside your work — ask a question, or hand off a task and watch each step. Chat history loads recent sessions first. To browse older sessions, scroll to the bottom of the session list and select Load older chats . This also applies in Agents Window. Starting a new conversation while history is loading keeps the new draft. Se"
   },
   {
    "page": "docs/settings.html",
@@ -488,6 +496,14 @@
    "id": "filepreview-viewer",
    "url": "docs/toolboxes.html#filepreview-viewer",
    "text": "The image & volume viewer Control What it does ◀ / ▶ and the slice slider Page through the volume; the counter reads current / total . Play / Pause Run the frames as a cine loop (disabled when there is only one slice). fps spin box Playback speed, in frames per second. W: and L: Window and level — the brightness and contrast of the display. These are display-only and are not saved into the data. Histogram A grayscale bar on the right; drag its handles for the same effect as the W/L spin boxes. Auto Levels Reset the window and level to the automatic range. Properties Open the File Properties di"
+  },
+  {
+   "page": "docs/toolboxes.html",
+   "pageTitle": "Toolboxes",
+   "section": "Export a video from open images and volumes",
+   "id": "filepreview-export-video",
+   "url": "docs/toolboxes.html#filepreview-export-video",
+   "text": "Export a video from open images and volumes Open one or more image or volume tabs, then choose Export Video in the FilePreview toolbar. The action becomes available when an exportable image or volume is open. In the dialog, check the inputs to include and choose their viewing axes. Each still image contributes one frame. Control Purpose Open volumes & images / Axis Select inputs and choose the plane used for each volume. Cube layout / Reset Drag cubes to arrange them; Reset returns to the side-by-side layout. Wheel zooms the layout; arrow keys move the selected cube by one pixel. Frame preview"
   },
   {
    "page": "docs/toolboxes.html",
@@ -687,7 +703,7 @@
    "section": "Sessions & history",
    "id": "sessions",
    "url": "docs/ai-assistant.html#sessions",
-   "text": "Sessions & history Every chat belongs to a repository — a folder you opened in MedICS — so the list in the Agents Window is grouped by folder. Use the Search box to filter by title or content, and the right-click menu on any chat to Open , Rename… , Duplicate or Delete it. Several chats can be deleted at once. A folder's menu lets you start a chat there, pin it to the top, or remove it from the list. Two extras use the same assistant: Scheduled tasks (the calendar in the Agents Window) run a prompt in the background on a schedule — you give each task a name and a prompt, and choose how often i"
+   "text": "Sessions & history In the native Agents Window, History (Ctrl+B) shows or hides the session sidebar. New session starts a chat, Search (Ctrl+F) filters chats by title or content, and Customize opens agent configuration. Chats are grouped by folder; use Load older chats when offered to fetch more history. The right workspace panel is toggled with Ctrl+Alt+B. The Chat Panel also has a Session history button. Third-party chat surfaces can have different controls. Every chat belongs to a repository — a folder you opened in MedICS — so the list in the Agents Window is grouped by folder. Use the Sea"
   },
   {
    "page": "docs/ai-assistant.html",
@@ -706,8 +722,16 @@
    "text": "Configuration Choose the provider and model and enter your API key in Settings → Chat / Agent . The assistant is optional — MedICS works fully without it. Chat settings. Pick the provider and model, enter your API key, and set the temperature and maximum tokens the assistant may use. The Chat / Agent tab holds the Active provider and its key and model, the Temperature and Max tokens , and the System Prompt — the instructions sent with every request. The same tab also chooses the Agent Harness and shows or hides the assistant chrome. See Settings & preferences for each control. The assistant's "
   },
   {
+   "page": "docs/ai-assistant.html",
+   "pageTitle": "AI assistant",
+   "section": "Use MedICS from another agent",
+   "id": "other-agents",
+   "url": "docs/ai-assistant.html#other-agents",
+   "text": "Use MedICS from another agent Other coding and research agents can use MedICS through its installable Agent Skill and the medics command-line interface. The Skill teaches an agent how to discover and call MedICS tools; it does not install the MedICS desktop application or its Python dependencies. Install MedICS and make sure the medics command is available in the agent's terminal. Install the Skill from the MedICS repository: npx skills add Medical-Image-Computing-Suite/MedICS --skill medics On Windows PowerShell, use npx.cmd if the shell blocks the npx script. After the agent loads the Skill,"
+  },
+  {
    "page": "docs/retinal-layer-segmentation.html",
-   "pageTitle": "Retinal Layer Segmentation",
+   "pageTitle": "RetinalLayerSegmentation",
    "section": "Overview",
    "id": "overview",
    "url": "docs/retinal-layer-segmentation.html#overview",
@@ -715,7 +739,7 @@
   },
   {
    "page": "docs/retinal-layer-segmentation.html",
-   "pageTitle": "Retinal Layer Segmentation",
+   "pageTitle": "RetinalLayerSegmentation",
    "section": "What you can do",
    "id": "what-you-can-do",
    "url": "docs/retinal-layer-segmentation.html#what-you-can-do",
@@ -723,15 +747,15 @@
   },
   {
    "page": "docs/retinal-layer-segmentation.html",
-   "pageTitle": "Retinal Layer Segmentation",
+   "pageTitle": "RetinalLayerSegmentation",
    "section": "Requirements",
    "id": "requirements",
    "url": "docs/retinal-layer-segmentation.html#requirements",
-   "text": "Requirements MedICS, installed and running. GPU is required for accelate AI retinal layer segmentation."
+   "text": "Requirements MedICS, installed and running. A compatible GPU is recommended for faster AI segmentation; CPU execution is also available."
   },
   {
    "page": "docs/retinal-layer-segmentation.html",
-   "pageTitle": "Retinal Layer Segmentation",
+   "pageTitle": "RetinalLayerSegmentation",
    "section": "Install",
    "id": "install",
    "url": "docs/retinal-layer-segmentation.html#install",
@@ -739,47 +763,47 @@
   },
   {
    "page": "docs/retinal-layer-segmentation.html",
-   "pageTitle": "Retinal Layer Segmentation",
+   "pageTitle": "RetinalLayerSegmentation",
    "section": "Open the Extension Manager",
-   "id": "install-open-manager",
-   "url": "docs/retinal-layer-segmentation.html#install-open-manager",
+   "id": "open-the-extension-manager",
+   "url": "docs/retinal-layer-segmentation.html#open-the-extension-manager",
    "text": "Open the Extension Manager In MedICS, open Extensions → Manager… from the menu bar."
   },
   {
    "page": "docs/retinal-layer-segmentation.html",
-   "pageTitle": "Retinal Layer Segmentation",
+   "pageTitle": "RetinalLayerSegmentation",
    "section": "Find the extension",
-   "id": "install-find",
-   "url": "docs/retinal-layer-segmentation.html#install-find",
+   "id": "find-the-extension",
+   "url": "docs/retinal-layer-segmentation.html#find-the-extension",
    "text": "Find the extension Scroll the list to Retinal Layer Segmentation ."
   },
   {
    "page": "docs/retinal-layer-segmentation.html",
-   "pageTitle": "Retinal Layer Segmentation",
+   "pageTitle": "RetinalLayerSegmentation",
    "section": "Install it",
-   "id": "install-click",
-   "url": "docs/retinal-layer-segmentation.html#install-click",
+   "id": "install-it",
+   "url": "docs/retinal-layer-segmentation.html#install-it",
    "text": "Install it Select the extension and click Install , then wait for the download to finish."
   },
   {
    "page": "docs/retinal-layer-segmentation.html",
-   "pageTitle": "Retinal Layer Segmentation",
+   "pageTitle": "RetinalLayerSegmentation",
    "section": "Enable it",
-   "id": "install-enable",
-   "url": "docs/retinal-layer-segmentation.html#install-enable",
+   "id": "enable-it",
+   "url": "docs/retinal-layer-segmentation.html#enable-it",
    "text": "Enable it If it is not already enabled, click Load . The extension then appears under the Extensions menu, and show on the Activity Bar ."
   },
   {
    "page": "docs/retinal-layer-segmentation.html",
-   "pageTitle": "Retinal Layer Segmentation",
+   "pageTitle": "RetinalLayerSegmentation",
    "section": "First run",
-   "id": "install-first-run",
-   "url": "docs/retinal-layer-segmentation.html#install-first-run",
+   "id": "first-run",
+   "url": "docs/retinal-layer-segmentation.html#first-run",
    "text": "First run Open Retinal Layer Segmentation . Click the icon shown on the Activity Bar ."
   },
   {
    "page": "docs/retinal-layer-segmentation.html",
-   "pageTitle": "Retinal Layer Segmentation",
+   "pageTitle": "RetinalLayerSegmentation",
    "section": "Quick start",
    "id": "quick-start",
    "url": "docs/retinal-layer-segmentation.html#quick-start",
@@ -787,55 +811,55 @@
   },
   {
    "page": "docs/retinal-layer-segmentation.html",
-   "pageTitle": "Retinal Layer Segmentation",
+   "pageTitle": "RetinalLayerSegmentation",
    "section": "Open the extension",
-   "id": "step-open-the-extension",
-   "url": "docs/retinal-layer-segmentation.html#step-open-the-extension",
+   "id": "open-the-extension",
+   "url": "docs/retinal-layer-segmentation.html#open-the-extension",
    "text": "Open the extension From the Extensions menu or Activity Bar , open Retinal Layer Segmentation . The RetinalLayerSegmentation opens."
   },
   {
    "page": "docs/retinal-layer-segmentation.html",
-   "pageTitle": "Retinal Layer Segmentation",
+   "pageTitle": "RetinalLayerSegmentation",
    "section": "Load data",
-   "id": "step-load-data",
-   "url": "docs/retinal-layer-segmentation.html#step-load-data",
+   "id": "load-data",
+   "url": "docs/retinal-layer-segmentation.html#load-data",
    "text": "Load data Option 1: On the File tab pick your OCT volume (and optionally OCTA), then click Load Data — or drag files onto the window. Option 2: Drag the file from System File Explorer to extension window. Option 3: Drag the loaded variable in Workspace (ws) to extension window"
   },
   {
    "page": "docs/retinal-layer-segmentation.html",
-   "pageTitle": "Retinal Layer Segmentation",
+   "pageTitle": "RetinalLayerSegmentation",
    "section": "Segment",
-   "id": "step-segment",
-   "url": "docs/retinal-layer-segmentation.html#step-segment",
+   "id": "segment",
+   "url": "docs/retinal-layer-segmentation.html#segment",
    "text": "Segment Click Run AI Segmentation . Adjust ROI to make sure retinal tissue is included inside the ROI . Choose the compute device if you want to run on a different device."
   },
   {
    "page": "docs/retinal-layer-segmentation.html",
-   "pageTitle": "Retinal Layer Segmentation",
+   "pageTitle": "RetinalLayerSegmentation",
    "section": "Review & correction",
-   "id": "step-review-and-refine",
-   "url": "docs/retinal-layer-segmentation.html#step-review-and-refine",
+   "id": "review-correction",
+   "url": "docs/retinal-layer-segmentation.html#review-correction",
    "text": "Review & correction Hide or show layers, and use the corrector to fix any boundary."
   },
   {
    "page": "docs/retinal-layer-segmentation.html",
-   "pageTitle": "Retinal Layer Segmentation",
+   "pageTitle": "RetinalLayerSegmentation",
    "section": "Save",
-   "id": "step-save",
-   "url": "docs/retinal-layer-segmentation.html#step-save",
+   "id": "save",
+   "url": "docs/retinal-layer-segmentation.html#save",
    "text": "Save Use Save to WS to send results to the MedICS workspace, or Save to write files."
   },
   {
    "page": "docs/retinal-layer-segmentation.html",
-   "pageTitle": "Retinal Layer Segmentation",
+   "pageTitle": "RetinalLayerSegmentation",
    "section": "The Retinal Layer Segmentation window",
-   "id": "window",
-   "url": "docs/retinal-layer-segmentation.html#window",
+   "id": "the-retinal-layer-segmentation-window",
+   "url": "docs/retinal-layer-segmentation.html#the-retinal-layer-segmentation-window",
    "text": "The Retinal Layer Segmentation window The window has two areas. The left panel holds everything you operate; the right side shows four linked views of the data. Loaded volume. An OCT volume loaded and segmented; the four views show the corresponding frames."
   },
   {
    "page": "docs/retinal-layer-segmentation.html",
-   "pageTitle": "Retinal Layer Segmentation",
+   "pageTitle": "RetinalLayerSegmentation",
    "section": "Data source",
    "id": "data-source",
    "url": "docs/retinal-layer-segmentation.html#data-source",
@@ -843,15 +867,15 @@
   },
   {
    "page": "docs/retinal-layer-segmentation.html",
-   "pageTitle": "Retinal Layer Segmentation",
+   "pageTitle": "RetinalLayerSegmentation",
    "section": "File tab",
    "id": "file-tab",
    "url": "docs/retinal-layer-segmentation.html#file-tab",
-   "text": "File tab Choose a file for each input with its folder button, or type the path, then click Load Data to read them together. Field What it loads Formats OCT The OCT volume (B-scans) .foct , .oct , .dcm , .mat , .tif / .tiff OCTA An optional OCTA (angiography) volume, co-registered with the OCT .ssada , .octa , .dcm , .mat , .tif / .tiff Segment A previous segmentation (layer curves) .json , .dcm , .mat , .med Array orientation matters. When a .mat file is loaded, its volume must be stored as nframe × nrow × ncol — B-frames along the first axis, rows (depth) second, and A-scans (columns) last. T"
+   "text": "File tab Choose a file for each input with its folder button, or type the path, then click Load Data to read them together. Field What it loads Formats OCT The OCT volume (B-scans) .foct , .oct , .dcm , .mat , .tif / .tiff OCTA An optional OCTA (angiography) volume, co-registered with the OCT .ssada , .octa , .dcm , .mat , .tif / .tiff Segment A previous segmentation (layer curves) .json , .dcm , .mat , .med Single B-scan images. A single supported image, including PNG, can be loaded as OCT. The model handles a single frame or a two-frame stack by extending it internally for inference and retu"
   },
   {
    "page": "docs/retinal-layer-segmentation.html",
-   "pageTitle": "Retinal Layer Segmentation",
+   "pageTitle": "RetinalLayerSegmentation",
    "section": "Load Data Settings",
    "id": "load-data-settings",
    "url": "docs/retinal-layer-segmentation.html#load-data-settings",
@@ -859,7 +883,7 @@
   },
   {
    "page": "docs/retinal-layer-segmentation.html",
-   "pageTitle": "Retinal Layer Segmentation",
+   "pageTitle": "RetinalLayerSegmentation",
    "section": "Save to WS tab",
    "id": "save-to-ws-tab",
    "url": "docs/retinal-layer-segmentation.html#save-to-ws-tab",
@@ -867,23 +891,23 @@
   },
   {
    "page": "docs/retinal-layer-segmentation.html",
-   "pageTitle": "Retinal Layer Segmentation",
+   "pageTitle": "RetinalLayerSegmentation",
    "section": "Drag and drop",
-   "id": "dragdrop",
-   "url": "docs/retinal-layer-segmentation.html#dragdrop",
+   "id": "drag-and-drop",
+   "url": "docs/retinal-layer-segmentation.html#drag-and-drop",
    "text": "Drag and drop Drop supported OCT, OCTA or segmentation files anywhere on the window. Files are matched by their name and routed to the right input automatically; you can also drag a variable out of the MedICS Workspace Variables panel and drop it on the window to load it. This extension also support drop a image sequence (same image type) as OCT / OCTA volume data."
   },
   {
    "page": "docs/retinal-layer-segmentation.html",
-   "pageTitle": "Retinal Layer Segmentation",
+   "pageTitle": "RetinalLayerSegmentation",
    "section": "Frame & resolution",
-   "id": "frame",
-   "url": "docs/retinal-layer-segmentation.html#frame",
+   "id": "frame-resolution",
+   "url": "docs/retinal-layer-segmentation.html#frame-resolution",
    "text": "Frame & resolution Control What it does Frame The B-scan currently shown. Use mouse wheel or use the arrows to move through the volume; every view follows. total Read-only total number of frames in the loaded volume. Upate data resolution Opens a helper to set or correct the physical resolution (pixel size, scan width/height/depth) so measurements and the 3-D view are to scale. Useful when combining volumes acquired at different scales."
   },
   {
    "page": "docs/retinal-layer-segmentation.html",
-   "pageTitle": "Retinal Layer Segmentation",
+   "pageTitle": "RetinalLayerSegmentation",
    "section": "Scan Resolution",
    "id": "scan-resolution",
    "url": "docs/retinal-layer-segmentation.html#scan-resolution",
@@ -891,31 +915,39 @@
   },
   {
    "page": "docs/retinal-layer-segmentation.html",
-   "pageTitle": "Retinal Layer Segmentation",
+   "pageTitle": "RetinalLayerSegmentation",
    "section": "Region of interest",
-   "id": "roi",
-   "url": "docs/retinal-layer-segmentation.html#roi",
+   "id": "region-of-interest",
+   "url": "docs/retinal-layer-segmentation.html#region-of-interest",
    "text": "Region of interest Restrict processing to a vertical band of each B-scan — this speeds segmentation up and avoids the empty space above and below the retina. Control What it does ROI top / bottom The first and last row (in pixels) that the segmentation will use. Auto Estimates the retinal band automatically from the loaded OCT and fills in the values."
   },
   {
    "page": "docs/retinal-layer-segmentation.html",
-   "pageTitle": "Retinal Layer Segmentation",
+   "pageTitle": "RetinalLayerSegmentation",
    "section": "Segmentation controls",
-   "id": "segmentation",
-   "url": "docs/retinal-layer-segmentation.html#segmentation",
-   "text": "Segmentation controls These controls drive the AI model and the manual refinement. They sit below the data and preprocessing groups. Segmentation controls. Run AI Segmentation, sparse mode, device, corrector, interpolation and save."
+   "id": "segmentation-controls",
+   "url": "docs/retinal-layer-segmentation.html#segmentation-controls",
+   "text": "Segmentation controls These controls drive the AI model and the manual refinement. They sit below the data and preprocessing groups. Segmentation controls. Run AI Segmentation, scan options, device, corrector, interpolation and save."
   },
   {
    "page": "docs/retinal-layer-segmentation.html",
-   "pageTitle": "Retinal Layer Segmentation",
+   "pageTitle": "RetinalLayerSegmentation",
    "section": "Run AI Segmentation",
-   "id": "run-ai",
-   "url": "docs/retinal-layer-segmentation.html#run-ai",
+   "id": "run-ai-segmentation",
+   "url": "docs/retinal-layer-segmentation.html#run-ai-segmentation",
    "text": "Run AI Segmentation Runs the deep-learning model on every B-scan and fills in the layer boundaries. If a GPU device is available you are asked which one to use; otherwise it runs on the CPU. Progress and any errors are reported in the status bar ."
   },
   {
    "page": "docs/retinal-layer-segmentation.html",
-   "pageTitle": "Retinal Layer Segmentation",
+   "pageTitle": "RetinalLayerSegmentation",
+   "section": "Segmentation options",
+   "id": "segmentation-options",
+   "url": "docs/retinal-layer-segmentation.html#segmentation-options",
+   "text": "Segmentation options These checkboxes are off by default. Hover over a control for its tooltip. Single scan mode processes each B-scan independently, without averaging or smoothing across frames. It is useful when axial jitter between frames is strong. Rodent Eye compresses the selected OCT depth to 40% for inference, then restores the label map to the original depth before generating curves. It can be combined with Single scan mode. Smooth RPE&Choroid applies cross-B-scan surface smoothing to the RPE and choroid curves. Turning it off restores the saved unsmoothed curves. With Single scan mod"
+  },
+  {
+   "page": "docs/retinal-layer-segmentation.html",
+   "pageTitle": "RetinalLayerSegmentation",
    "section": "Device",
    "id": "device",
    "url": "docs/retinal-layer-segmentation.html#device",
@@ -923,7 +955,7 @@
   },
   {
    "page": "docs/retinal-layer-segmentation.html",
-   "pageTitle": "Retinal Layer Segmentation",
+   "pageTitle": "RetinalLayerSegmentation",
    "section": "Corrector",
    "id": "corrector",
    "url": "docs/retinal-layer-segmentation.html#corrector",
@@ -931,63 +963,63 @@
   },
   {
    "page": "docs/retinal-layer-segmentation.html",
-   "pageTitle": "Retinal Layer Segmentation",
+   "pageTitle": "RetinalLayerSegmentation",
    "section": "Liner",
-   "id": "corrector-liner",
-   "url": "docs/retinal-layer-segmentation.html#corrector-liner",
+   "id": "liner",
+   "url": "docs/retinal-layer-segmentation.html#liner",
    "text": "Liner Draws a straight segment over the boundary — the quickest way to correct a short span. Hover over the boundary to focus it; it thickens while the other boundaries dim. Click the left mouse button at the start of the segment, then drag to the end point. A straight line follows the pointer and replaces the curve between the two points. During correction, click left mouse button to reset the start point of the segment. Double click left mouse botton to stop and apply correction. Only the dragged span changes; the rest of the boundary stays as it was."
   },
   {
    "page": "docs/retinal-layer-segmentation.html",
-   "pageTitle": "Retinal Layer Segmentation",
+   "pageTitle": "RetinalLayerSegmentation",
    "section": "LiveWire",
-   "id": "corrector-livewire",
-   "url": "docs/retinal-layer-segmentation.html#corrector-livewire",
+   "id": "livewire",
+   "url": "docs/retinal-layer-segmentation.html#livewire",
    "text": "LiveWire Traces the strongest image edge between two points — best when the boundary is clearly visible in the image but awkward to draw by hand. Hover over the boundary to focus it. Click the left mouse button at the start point, then move the pointer along the boundary. The tool keeps computing the lowest-cost path along the image edges and redraws the curve as you move. During correction, click left mouse button to reset the start point. Double click left mouse botton to stop and apply correction. Because it follows image edges, LiveWire can be pulled off-course by speckle or fluid; re-trac"
   },
   {
    "page": "docs/retinal-layer-segmentation.html",
-   "pageTitle": "Retinal Layer Segmentation",
+   "pageTitle": "RetinalLayerSegmentation",
    "section": "Anchors",
-   "id": "corrector-anchors",
-   "url": "docs/retinal-layer-segmentation.html#corrector-anchors",
-   "text": "Anchors Edits the boundary point by point, by dragging its control points (the small square markers). Use it for precise, local adjustments. Hover over the boundary to focus it — its control points appear. Move mouse to a control point to select it; the cursor marker snaps to it. Hold the left button and drag to move the point. The curve refits through the anchors as you drag. While dragging, scroll the mouse wheel up to add the neighbouring points on each side to the selection (they move together), and scroll down to drop them again. Right-click the panel while Anchors is active for these ent"
+   "id": "anchors",
+   "url": "docs/retinal-layer-segmentation.html#anchors",
+   "text": "Anchors Edits the boundary point by point, by dragging its control points (the small square markers). Use it for precise, local adjustments. Hover over the boundary to focus it — its control points appear. Move mouse to a control pointto select it; the cursor marker snaps to it. Hold the left button and drag to move the point. The curve refits through the anchors as you drag. While dragging, scroll the mouse wheel up to add the neighbouring points on each side to the selection (they move together), and scroll down to drop them again. Right-click the panel while Anchors is active for these entr"
   },
   {
    "page": "docs/retinal-layer-segmentation.html",
-   "pageTitle": "Retinal Layer Segmentation",
+   "pageTitle": "RetinalLayerSegmentation",
    "section": "Interpolation",
-   "id": "interp",
-   "url": "docs/retinal-layer-segmentation.html#interp",
+   "id": "interpolation",
+   "url": "docs/retinal-layer-segmentation.html#interpolation",
    "text": "Interpolation Control What it does Interpolation Step How far apart the segmented key frames are (minimum 2). Used when filling a sparse volume. Interpolation Turns interpolation on or off. Restart Interplation Clears the interpolation and recomputes it from the current boundaries. mask when recomputing, instead of discarding it."
   },
   {
    "page": "docs/retinal-layer-segmentation.html",
-   "pageTitle": "Retinal Layer Segmentation",
+   "pageTitle": "RetinalLayerSegmentation",
    "section": "Save",
-   "id": "save-btn",
-   "url": "docs/retinal-layer-segmentation.html#save-btn",
+   "id": "save_1",
+   "url": "docs/retinal-layer-segmentation.html#save_1",
    "text": "Save Saves the current segmentation to a file (curves and, optionally, the fluid mask). To send the result to the MedICS workspace instead, use the Save to WS tab."
   },
   {
    "page": "docs/retinal-layer-segmentation.html",
-   "pageTitle": "Retinal Layer Segmentation",
+   "pageTitle": "RetinalLayerSegmentation",
    "section": "Layer boundaries",
-   "id": "layers",
-   "url": "docs/retinal-layer-segmentation.html#layers",
+   "id": "layer-boundaries",
+   "url": "docs/retinal-layer-segmentation.html#layer-boundaries",
    "text": "Layer boundaries The Layer boundaries group lists every boundary the model can detect. Tick a box to show and export that boundary; use the small dropdown next to it to choose how it is drawn (dashed or solid line). Select All toggles every boundary at once. Layer boundaries. Each boundary has a visibility checkbox and a line-style dropdown; Select All is at the bottom. Only the boundaries that default to On are produced by the AI model. The entries that default to Off — PVD, GCL/IPL, ELM, IZ/RPE and SAT/HAL — are listed for completeness but are not implemented in the auto-segmentation model ."
   },
   {
    "page": "docs/retinal-layer-segmentation.html",
-   "pageTitle": "Retinal Layer Segmentation",
+   "pageTitle": "RetinalLayerSegmentation",
    "section": "The views",
-   "id": "views",
-   "url": "docs/retinal-layer-segmentation.html#views",
+   "id": "the-views",
+   "url": "docs/retinal-layer-segmentation.html#the-views",
    "text": "The views The right side is split into four linked views. Moving the frame — or picking a point — keeps them in sync. Left B-Frame and Right B-Frame. The same B-scan shown with the layer curves overlaid; Right B-Frame is the editable one. En-face and 3-D. An en-face projection of the layers, and an interactive 3-D surface of the segmented volume. View Shows Left B-Frame A single B-scan with all visible layer curves drawn over it. Right B-Frame The editable B-scan — the corrector tools work here. En-face A top-down projection. The Layer / OCT / OCTA button cycles the projection, and the neighbo"
   },
   {
    "page": "docs/retinal-layer-segmentation.html",
-   "pageTitle": "Retinal Layer Segmentation",
+   "pageTitle": "RetinalLayerSegmentation",
    "section": "View toolbar",
    "id": "view-toolbar",
    "url": "docs/retinal-layer-segmentation.html#view-toolbar",
@@ -995,15 +1027,15 @@
   },
   {
    "page": "docs/retinal-layer-segmentation.html",
-   "pageTitle": "Retinal Layer Segmentation",
+   "pageTitle": "RetinalLayerSegmentation",
    "section": "B-Frame context menus",
-   "id": "panel-context-menus",
-   "url": "docs/retinal-layer-segmentation.html#panel-context-menus",
+   "id": "b-frame-context-menus",
+   "url": "docs/retinal-layer-segmentation.html#b-frame-context-menus",
    "text": "B-Frame context menus Right-click inside a B-Frame panel to open its context menu. The two panels differ: the Left B-Frame (OCT / OCTA overlay) focuses on display and export, while the Right B-Frame (the editable OCT panel) also offers the corrector tools. Left B-Frame (OCT / OCTA overlay). Display, export and workspace actions. Right B-Frame (OCT). Adds the corrector tools and correction modes. Left B-Frame (OCT / OCTA overlay) Item Action View All Fits the image back into the panel — resets any pan and zoom. Line weight ▸ Curve thickness submenu — pick 1 px to 8 px . Save image... Saves the "
   },
   {
    "page": "docs/retinal-layer-segmentation.html",
-   "pageTitle": "Retinal Layer Segmentation",
+   "pageTitle": "RetinalLayerSegmentation",
    "section": "Status bar",
    "id": "status-bar",
    "url": "docs/retinal-layer-segmentation.html#status-bar",
@@ -1011,50 +1043,50 @@
   },
   {
    "page": "docs/retinal-layer-segmentation.html",
-   "pageTitle": "Retinal Layer Segmentation",
+   "pageTitle": "RetinalLayerSegmentation",
    "section": "Keyboard shortcuts",
-   "id": "keyboard",
-   "url": "docs/retinal-layer-segmentation.html#keyboard",
+   "id": "keyboard-shortcuts",
+   "url": "docs/retinal-layer-segmentation.html#keyboard-shortcuts",
    "text": "Keyboard shortcuts The window has no menu bar; these are the keys you can use while working. Keys Action ↑ / ↓ Previous / next B-scan. ← / → Jump ten frames back / forward in the main window; in the layer view, jump by the current Interpolation Step. Ctrl (hold) With the pointer over a view in Slow Scan view, moving the pointer scrubs through the volume (see below)."
   },
   {
    "page": "docs/retinal-layer-segmentation.html",
-   "pageTitle": "Retinal Layer Segmentation",
+   "pageTitle": "RetinalLayerSegmentation",
    "section": "Mouse & interaction",
-   "id": "mouse",
-   "url": "docs/retinal-layer-segmentation.html#mouse",
+   "id": "mouse-interaction",
+   "url": "docs/retinal-layer-segmentation.html#mouse-interaction",
    "text": "Mouse & interaction Action Result Move over a B-frame or en-face view Updates the pointer readouts in the status bar. Ctrl + move in a B-frame (Slow Scan view) Scrub through the volume: the horizontal position selects the corresponding slice/frame in the other views. Click in the 3-D view Picks the surface point under the pointer and moves the B-frames and en-face indicator there. Drag in an image view Pans the image (use the mouse wheel to zoom). Click a boundary in Right B-Frame Selects that boundary for editing with the chosen corrector . Drag / rotate in the 3-D view Orbit, zoom and pan th"
   },
   {
    "page": "docs/retinal-layer-segmentation.html",
-   "pageTitle": "Retinal Layer Segmentation",
+   "pageTitle": "RetinalLayerSegmentation",
    "section": "Menus & context menus",
-   "id": "menus",
-   "url": "docs/retinal-layer-segmentation.html#menus",
+   "id": "menus-context-menus",
+   "url": "docs/retinal-layer-segmentation.html#menus-context-menus",
    "text": "Menus & context menus Menu Where Contains Extensions menu In the MedICS main window Opens the Retinal Layer Segmentation window. B-Frame context menu Right-click inside a B-Frame panel Display, export, corrector and workspace actions — see B-Frame context menus . En-face context menu Right-click over the en-face view The plot's own menu; MedICS hides its default entries, so it exposes no actions — use the view toolbar instead. Loader context menu Right-click an entry in Load Data Settings Delete — marks the loader function as deleted so it is no longer offered. The window itself has no menu ba"
   },
   {
    "page": "docs/retinal-layer-segmentation.html",
-   "pageTitle": "Retinal Layer Segmentation",
+   "pageTitle": "RetinalLayerSegmentation",
    "section": "Saving & exporting",
-   "id": "save",
-   "url": "docs/retinal-layer-segmentation.html#save",
+   "id": "saving-exporting",
+   "url": "docs/retinal-layer-segmentation.html#saving-exporting",
    "text": "Saving & exporting Goal How Use the result in other MedICS tools Save to WS tab → send oct_data , octa_data and seg_data . Write the segmentation to disk Save in the control panel. Keep the fluid mask Tick Keep Fluid volume before saving/recomputing."
   },
   {
    "page": "docs/retinal-layer-segmentation.html",
-   "pageTitle": "Retinal Layer Segmentation",
+   "pageTitle": "RetinalLayerSegmentation",
    "section": "GPU acceleration & troubleshooting",
-   "id": "gpu",
-   "url": "docs/retinal-layer-segmentation.html#gpu",
+   "id": "gpu-acceleration-troubleshooting",
+   "url": "docs/retinal-layer-segmentation.html#gpu-acceleration-troubleshooting",
    "text": "GPU acceleration & troubleshooting Segmentation is far faster on a supported GPU. It uses an ONNX Runtime model with an optional NVIDIA CUDA provider. GPU acceleration needs the driver, the ONNX Runtime build and the CUDA/cuDNN libraries to match each other. Symptom What to do Log says CUDA is unavailable; runs on CPU A CPU-only ONNX Runtime is installed. Install onnxruntime-gpu (and remove plain onnxruntime ) on Linux/Windows with an NVIDIA GPU. Crashes on a Conv node ( CUDNN_* errors) The CUDA stack is loaded but the cuDNN kernels do not support this GPU, or the cuDNN version does not match "
   },
   {
    "page": "docs/retinal-layer-segmentation.html",
-   "pageTitle": "Retinal Layer Segmentation",
+   "pageTitle": "RetinalLayerSegmentation",
    "section": "Notes & limitations",
-   "id": "limits",
-   "url": "docs/retinal-layer-segmentation.html#limits",
+   "id": "notes-limitations",
+   "url": "docs/retinal-layer-segmentation.html#notes-limitations",
    "text": "Notes & limitations Only boundaries produced by the model are drawn; a few listed boundaries are placeholders. Automatic CPU fallback means a too-old GPU still yields a result, just more slowly. Sparse volumes must be interpolated to obtain a dense segmentation. The segmentation is computed locally; no image data is uploaded."
   },
   {
@@ -1063,7 +1095,7 @@
    "section": "Overview",
    "id": "overview",
    "url": "docs/volume-labeler.html#overview",
-   "text": "Overview Volume Labeler annotates 3-D medical volumes. Paint labels directly on the cross-sections or on the top-down projection, keep the work inside a layer slab so you never mark the wrong tissue, measure how much of each label you have drawn, and save the result as a label map for later use. Everything runs locally — your data never leave the machine. Volume Labeler. The load and label panel on the left, the painting toolbox along the top, and the B-frame, en-face and 3-D views filling the rest of the window."
+   "text": "Overview Volume Labeler annotates 3D volume data. Paint labels directly on the cross-sections or on the top-down projection, keep the work inside a layer slab so you never mark the wrong tissue, measure how much of each label you have drawn, and save the result as a label map for later use. Everything runs locally, your data never leave the machine. Volume Labeler. The load and label panel on the left, the painting toolbox along the top, and the B-frame, en face and 3D views filling the rest of the window."
   },
   {
    "page": "docs/volume-labeler.html",
@@ -1071,7 +1103,7 @@
    "section": "What you can do",
    "id": "what-you-can-do",
    "url": "docs/volume-labeler.html#what-you-can-do",
-   "text": "What you can do Load a volume, an optional second volume, boundary curves, and a previously saved label map. Paint labels freely with a brush, or let a threshold tool pick the voxels for you. Limit painting to a retinal slab defined by an upper and a lower boundary curve. Paint on the en-face projection to label whole columns through the volume at once. Keep several named label maps and a palette of label classes, each with its own colour. Read the volume and area of every label as you work, and keep free-text notes. Inspect the labels as a 3-D rendering, then save the maps to a file or the wo"
+   "text": "What you can do Load a volume, an optional second volume, boundary curves, and a previously saved label map. Paint labels freely with a brush, or let a threshold tool pick the voxels for you. Limit painting to a slab defined by an upper and a lower boundary curve. Paint on the en face projection to label whole columns through the volume at once. Keep several named label maps and a palette of label classes, each with its own color. Read the volume and area of every label as you work, and keep free-text notes. Inspect the labels as a 3D rendering, then save the maps to a file or the workspace."
   },
   {
    "page": "docs/volume-labeler.html",
@@ -1079,7 +1111,7 @@
    "section": "Requirements",
    "id": "requirements",
    "url": "docs/volume-labeler.html#requirements",
-   "text": "Requirements MedICS, installed and running. Python 3.11 or newer."
+   "text": "Requirements MedICS, installed and running."
   },
   {
    "page": "docs/volume-labeler.html",
@@ -1093,40 +1125,40 @@
    "page": "docs/volume-labeler.html",
    "pageTitle": "Volume Labeler",
    "section": "Open the Extension Manager",
-   "id": "install-open-manager",
-   "url": "docs/volume-labeler.html#install-open-manager",
+   "id": "open-the-extension-manager",
+   "url": "docs/volume-labeler.html#open-the-extension-manager",
    "text": "Open the Extension Manager In MedICS, open Extensions → Open Extension Manager… from the menu bar."
   },
   {
    "page": "docs/volume-labeler.html",
    "pageTitle": "Volume Labeler",
    "section": "Find the extension",
-   "id": "install-find",
-   "url": "docs/volume-labeler.html#install-find",
+   "id": "find-the-extension",
+   "url": "docs/volume-labeler.html#find-the-extension",
    "text": "Find the extension Scroll the list to Volume Labeler ."
   },
   {
    "page": "docs/volume-labeler.html",
    "pageTitle": "Volume Labeler",
    "section": "Install it",
-   "id": "install-click",
-   "url": "docs/volume-labeler.html#install-click",
+   "id": "install-it",
+   "url": "docs/volume-labeler.html#install-it",
    "text": "Install it Select the extension and click Install , then wait for the download to finish."
   },
   {
    "page": "docs/volume-labeler.html",
    "pageTitle": "Volume Labeler",
    "section": "Enable it",
-   "id": "install-enable",
-   "url": "docs/volume-labeler.html#install-enable",
+   "id": "enable-it",
+   "url": "docs/volume-labeler.html#enable-it",
    "text": "Enable it If it is not already enabled, click Load . The extension then appears under the Extensions menu and on the Activity Bar ."
   },
   {
    "page": "docs/volume-labeler.html",
    "pageTitle": "Volume Labeler",
    "section": "First run",
-   "id": "install-first-run",
-   "url": "docs/volume-labeler.html#install-first-run",
+   "id": "first-run",
+   "url": "docs/volume-labeler.html#first-run",
    "text": "First run Click the Volume Labeler icon on the Activity Bar to open it."
   },
   {
@@ -1141,81 +1173,81 @@
    "page": "docs/volume-labeler.html",
    "pageTitle": "Volume Labeler",
    "section": "Load a volume",
-   "id": "qs-load",
-   "url": "docs/volume-labeler.html#qs-load",
+   "id": "load-a-volume",
+   "url": "docs/volume-labeler.html#load-a-volume",
    "text": "Load a volume Click Load Data… and choose a volume, or drag a file onto the window. If a volume is already open you are asked whether to Replace it or Overlay the new one."
   },
   {
    "page": "docs/volume-labeler.html",
    "pageTitle": "Volume Labeler",
    "section": "Add boundaries (optional)",
-   "id": "qs-boundaries",
-   "url": "docs/volume-labeler.html#qs-boundaries",
+   "id": "add-boundaries-optional",
+   "url": "docs/volume-labeler.html#add-boundaries-optional",
    "text": "Add boundaries (optional) Click Load Boundaries… to load layer curves, then pick the Upper and Lower layers. This limits painting to a slab."
   },
   {
    "page": "docs/volume-labeler.html",
    "pageTitle": "Volume Labeler",
    "section": "Choose a map and a label",
-   "id": "qs-maps",
-   "url": "docs/volume-labeler.html#qs-maps",
+   "id": "choose-a-map-and-a-label",
+   "url": "docs/volume-labeler.html#choose-a-map-and-a-label",
    "text": "Choose a map and a label In the left panel select a label map and a label class (its colour)."
   },
   {
    "page": "docs/volume-labeler.html",
    "pageTitle": "Volume Labeler",
    "section": "Paint",
-   "id": "qs-paint",
-   "url": "docs/volume-labeler.html#qs-paint",
-   "text": "Paint Pick Brush (or another tool) in the toolbox and paint on B-frame A , B-frame B , or the en-face view."
+   "id": "paint",
+   "url": "docs/volume-labeler.html#paint",
+   "text": "Paint Pick Brush (or another tool) in the toolbox and paint on Left B-frame , Right B-frame , or the en face view."
   },
   {
    "page": "docs/volume-labeler.html",
    "pageTitle": "Volume Labeler",
    "section": "Review",
-   "id": "qs-review",
-   "url": "docs/volume-labeler.html#qs-review",
-   "text": "Review Step through frames and check the Value tab and the 3-D viewer as you go."
+   "id": "review",
+   "url": "docs/volume-labeler.html#review",
+   "text": "Review Step through frames and check the Value tab and the 3D viewer as you go."
   },
   {
    "page": "docs/volume-labeler.html",
    "pageTitle": "Volume Labeler",
    "section": "Save",
-   "id": "qs-save",
-   "url": "docs/volume-labeler.html#qs-save",
+   "id": "save",
+   "url": "docs/volume-labeler.html#save",
    "text": "Save Click Save… to write the maps to a file, or Save to WS to send them to the MedICS workspace."
   },
   {
    "page": "docs/volume-labeler.html",
    "pageTitle": "Volume Labeler",
    "section": "The Volume Labeler window",
-   "id": "window",
-   "url": "docs/volume-labeler.html#window",
-   "text": "The Volume Labeler window The window is a set of panels around the volume. The left panel loads data and manages maps and labels; the toolbox across the top holds the painting tools; the rest shows the volume. Area What it is for Left panel Load the volume, boundaries and label maps; manage the label maps and label classes. Toolbox The painting tools, their size and shape, the cleanup steps, and the measurement / note tabs. B-frame A The left cross-section — the volume as an underlay, with an optional second volume and the labels on top. B-frame B The centre cross-section — the primary volume "
+   "id": "the-volume-labeler-window",
+   "url": "docs/volume-labeler.html#the-volume-labeler-window",
+   "text": "The Volume Labeler window The window is a set of panels around the volume. The left panel loads data and manages maps and labels; the toolbox across the top holds the painting tools; the rest shows the volume. Area What it is for Left panel Load the volume, boundaries and label maps; manage the label maps and label classes. Toolbox The painting tools, their size and shape, the cleanup steps, and the measurement / note tabs. Left B-frame The left cross-section — the volume as an underlay, with an optional second volume and the labels on top. Right B-frame The centre cross-section — the primary "
   },
   {
    "page": "docs/volume-labeler.html",
    "pageTitle": "Volume Labeler",
    "section": "Loading data",
-   "id": "data-source",
-   "url": "docs/volume-labeler.html#data-source",
+   "id": "loading-data",
+   "url": "docs/volume-labeler.html#loading-data",
    "text": "Loading data The left panel. Loading controls at the top, the label maps below, and the label classes at the bottom."
   },
   {
    "page": "docs/volume-labeler.html",
    "pageTitle": "Volume Labeler",
    "section": "Loading a volume",
-   "id": "load-volume",
-   "url": "docs/volume-labeler.html#load-volume",
+   "id": "loading-a-volume",
+   "url": "docs/volume-labeler.html#loading-a-volume",
    "text": "Loading a volume Click Load Data… to choose a file, or drag files and folders onto the window. If a volume is already open, MedICS asks what to do with the new one. Choice Effect Replace Clears the current labels and loads the new volume in their place. Overlay Keeps the current volume and layers the new data on top of it as a second (overlay) volume. Cancel Does nothing. Supported volume formats include .med , .tif / .tiff , .mat , .oct , .foct , .dcm and .img . A file whose type is not obvious opens the Select Data Type dialog, where you say whether it is Volume Data , an Overlay , Label Dat"
   },
   {
    "page": "docs/volume-labeler.html",
    "pageTitle": "Volume Labeler",
    "section": "Companions loaded automatically",
-   "id": "companions",
-   "url": "docs/volume-labeler.html#companions",
-   "text": "Companions loaded automatically When a volume loads, the extension looks next to it for related files and loads them too: File What it is <name>_lmp.tiff or <name>_lmp.med A saved label map (the newest is preferred when both exist). Boundary files — seg.mat , _seg.mat , segmentation.mat and their .med forms Layer curves for the upper and lower boundaries. <name>.ssada and other second-volume siblings A second volume drawn as an overlay on B-frame A."
+   "id": "companions-loaded-automatically",
+   "url": "docs/volume-labeler.html#companions-loaded-automatically",
+   "text": "Companions loaded automatically When a volume loads, the extension looks next to it for related files and loads them too: File What it is <name>_lmp.tiff or <name>_lmp.med A saved label map (the newest is preferred when both exist). Boundary files — seg.mat , _seg.mat , segmentation.mat and their .med forms Layer curves for the upper and lower boundaries. <name>.ssada and other second-volume siblings A second volume drawn as an overlay on Left B-frame."
   },
   {
    "page": "docs/volume-labeler.html",
@@ -1223,14 +1255,14 @@
    "section": "Boundaries",
    "id": "boundaries",
    "url": "docs/volume-labeler.html#boundaries",
-   "text": "Boundaries Click Load Boundaries… to load layer curves ( .json , .mat , .med , .dcm ). Then choose the Upper and Lower layers and, if needed, nudge each one with its offset. The slab between them drives the en-face projection and shades the B-frames, so painting stays inside the tissue you care about. See Frames & the slab ."
+   "text": "Boundaries Click Load Boundaries… to load layer curves ( .json , .mat , .med , .dcm ). Then choose the Upper and Lower layers and, if needed, nudge each one with its offset. The slab between them drives the en face projection and shades the B-frames, so painting stays inside the tissue you care about. See Frames & the slab ."
   },
   {
    "page": "docs/volume-labeler.html",
    "pageTitle": "Volume Labeler",
    "section": "Label maps",
-   "id": "label-maps-load",
-   "url": "docs/volume-labeler.html#label-maps-load",
+   "id": "label-maps",
+   "url": "docs/volume-labeler.html#label-maps",
    "text": "Label maps Click Load Label Map… to bring back a saved map ( .tiff , .med , .mat , .png ). Maps written by this extension store their data under a label tag, so they reload without any extra questions. You can also drop a label file onto the window, or load a labelled array from the workspace."
   },
   {
@@ -1245,40 +1277,40 @@
    "page": "docs/volume-labeler.html",
    "pageTitle": "Volume Labeler",
    "section": "Label maps & label classes",
-   "id": "maps-and-labels",
-   "url": "docs/volume-labeler.html#maps-and-labels",
+   "id": "label-maps-label-classes",
+   "url": "docs/volume-labeler.html#label-maps-label-classes",
    "text": "Label maps & label classes"
   },
   {
    "page": "docs/volume-labeler.html",
    "pageTitle": "Volume Labeler",
    "section": "Label maps",
-   "id": "maps",
-   "url": "docs/volume-labeler.html#maps",
-   "text": "Label maps A label map is one full 3-D labelling of the volume. You start with a single map called Default , and you can keep several — for example one per structure, or one per annotator. Column / button What it does Name The map's name. The selected map is the one you paint into and the one the 3-D viewer shows. Edit (pencil) Opens Edit Label Map to change the name and description. Delete (trash) Removes the map after a confirmation. At least one map must always remain. Add… Opens Add Label Map to create a new, empty map — or a copy of an existing one. Load Label Map… Loads maps from a file."
+   "id": "label-maps_1",
+   "url": "docs/volume-labeler.html#label-maps_1",
+   "text": "Label maps A label map is one full 3D labelling of the volume. You start with a single map called Default , and you can keep several — for example one per structure, or one per annotator. Column / button What it does Name The map's name. The selected map is the one you paint into and the one the 3D viewer shows. Edit (pencil) Opens Edit Label Map to change the name and description. Delete (trash) Removes the map after a confirmation. At least one map must always remain. Add… Opens Add Label Map to create a new, empty map — or a copy of an existing one. Load Label Map… Loads maps from a file. S"
   },
   {
    "page": "docs/volume-labeler.html",
    "pageTitle": "Volume Labeler",
    "section": "Label classes",
-   "id": "labels",
-   "url": "docs/volume-labeler.html#labels",
+   "id": "label-classes",
+   "url": "docs/volume-labeler.html#label-classes",
    "text": "Label classes The Label list holds your paint classes. The extension starts with 32 ready-made labels, each with its own colour; the first six are the classic primaries (cyan, yellow, green, red, blue, magenta). The active label — marked with a dot — is the value every tool writes. Column / button What it does Label The class name. Click a row to make it the active paint label. Color The class colour swatch; click it to change the colour. Edit (pencil) Opens Modify Label to change the name, colour and description. Add Label… Adds a new class. Add Label. Name the class, choose its colour, and d"
   },
   {
    "page": "docs/volume-labeler.html",
    "pageTitle": "Volume Labeler",
    "section": "The toolbox",
-   "id": "toolbox",
-   "url": "docs/volume-labeler.html#toolbox",
+   "id": "the-toolbox",
+   "url": "docs/volume-labeler.html#the-toolbox",
    "text": "The toolbox The toolbox runs along the top of the window. It holds the tool size and shape, the cleanup steps that tidy a stroke, the painting tools themselves, and two tabs — Value and Note . The toolbox. Size and shape, the cleanup steps, the painting tools, and the Value / Note tabs."
   },
   {
    "page": "docs/volume-labeler.html",
    "pageTitle": "Volume Labeler",
    "section": "Size & shape",
-   "id": "tool-settings",
-   "url": "docs/volume-labeler.html#tool-settings",
+   "id": "size-shape",
+   "url": "docs/volume-labeler.html#size-shape",
    "text": "Size & shape Control What it does Tool size The brush diameter, in pixels (1–500; default 25). Shape The brush outline — disk , square , rod or ellipse . Angle The orientation of the rod and ellipse shapes, in degrees (0–359). You can change the size and angle without leaving the image: scroll the wheel to resize, and hold Alt while scrolling to rotate."
   },
   {
@@ -1293,8 +1325,8 @@
    "page": "docs/volume-labeler.html",
    "pageTitle": "Volume Labeler",
    "section": "Painting tools",
-   "id": "tools",
-   "url": "docs/volume-labeler.html#tools",
+   "id": "painting-tools",
+   "url": "docs/volume-labeler.html#painting-tools",
    "text": "Painting tools Exactly one tool is active at a time. Click a tool to turn it on; click it again (or press its key) to turn it off. Tool Key What it does Brush Q Paints the active label under the pointer as you drag. ChangeLabel W Repaints pixels that already carry a label to the active label — handy for fixing a wrong class. T-Min E Labels pixels darker than the value you click, plus the “v +” offset. T-Max R Labels pixels brighter than the value you click, plus the “v +” offset. T-Range T Labels pixels within a value window around the value you click (a low and a high offset). The three thres"
   },
   {
@@ -1303,70 +1335,70 @@
    "section": "Painting",
    "id": "painting",
    "url": "docs/volume-labeler.html#painting",
-   "text": "Painting Choose a tool in the toolbox, make sure the right label and map are selected, then paint on B-frame A , B-frame B or the en-face view. Painting with the brush. Drag the left mouse button to draw the active label; the stroke is committed when you release. Mouse action Result Left-drag Applies the active tool — paints the current label (or runs the threshold / change-label tool). Right-drag Erases the label under the pointer. Middle-click Undoes the last stroke. Wheel Changes the tool size. Alt + wheel Rotates the tool angle. Ctrl + wheel Zooms the view. Ctrl + drag Moves the frame indi"
+   "text": "Painting Choose a tool in the toolbox, make sure the right label and map are selected, then paint on Left B-frame , Right B-frame or the en face view. Painting with the brush. Drag the left mouse button to draw the active label; the stroke is committed when you release. Mouse action Result Left-drag Applies the active tool — paints the current label (or runs the threshold / change-label tool). Right-drag Erases the label under the pointer. Middle-click Undoes the last stroke. Wheel Changes the tool size. Alt + wheel Rotates the tool angle. Ctrl + wheel Zooms the view. Ctrl + drag Moves the fra"
   },
   {
    "page": "docs/volume-labeler.html",
    "pageTitle": "Volume Labeler",
-   "section": "Painting on the en-face view",
-   "id": "enface-painting",
-   "url": "docs/volume-labeler.html#enface-painting",
-   "text": "Painting on the en-face view The en-face view is a top-down projection through the current slab. Painting there marks a whole column of the volume at once — the fastest way to label a vertical structure across many frames. The yellow line marks the frame currently shown in the B-frames; drag it to change frames. The en-face view. A projection through the slab; paint here to label whole columns, and drag the indicator to change the frame."
+   "section": "Painting on the en face view",
+   "id": "painting-on-the-en-face-view",
+   "url": "docs/volume-labeler.html#painting-on-the-en-face-view",
+   "text": "Painting on the en face view The en face view is a top-down projection through the current slab. Painting there marks a whole column of the volume at once — the fastest way to label a vertical structure across many frames. The yellow line marks the frame currently shown in the B-frames; drag it to change frames. The en face view. A projection through the slab; paint here to label whole columns, and drag the indicator to change the frame."
   },
   {
    "page": "docs/volume-labeler.html",
    "pageTitle": "Volume Labeler",
    "section": "Frames & the slab",
-   "id": "frame",
-   "url": "docs/volume-labeler.html#frame",
-   "text": "Frames & the slab The Boundaries bar sets the slab and the current frame. The boundaries bar. Choose the Upper and Lower layers, offset each one, and step through frames. Control What it does Upper The layer that bounds the slab from above, plus an offset in pixels. Lower The layer that bounds the slab from below, plus an offset in pixels. Frame The B-scan currently shown (1-based) and the total number of frames. Keys Action ↑ / ↓ Previous / next frame. ← / → Jump back / forward by the current Propagation step. Stepping through frames. Moving the frame updates the B-frames and the en-face indi"
+   "id": "frames-the-slab",
+   "url": "docs/volume-labeler.html#frames-the-slab",
+   "text": "Frames & the slab The Boundaries bar sets the slab and the current frame. The boundaries bar. Choose the Upper and Lower layers, offset each one, and step through frames. Control What it does Upper The layer that bounds the slab from above, plus an offset in pixels. Lower The layer that bounds the slab from below, plus an offset in pixels. Frame The B-scan currently shown (1-based) and the total number of frames. Keys Action ↑ / ↓ Previous / next frame. ← / → Jump back / forward by the current Propagation step. Stepping through frames. Moving the frame updates the B-frames and the en face indi"
   },
   {
    "page": "docs/volume-labeler.html",
    "pageTitle": "Volume Labeler",
    "section": "The views",
-   "id": "views",
-   "url": "docs/volume-labeler.html#views",
-   "text": "The views Two cross-sections, one en-face projection and one 3-D rendering. They stay in sync as you move through the volume. B-frame B (OCT). The primary cross-section with the labels on top — the main place to paint. B-frame A (OCTA). The same cross-section, with an optional second volume drawn as a colour overlay. View Shows B-frame B The primary volume and the label overlay. B-frame A The volume with an optional second volume drawn on top, and the label overlay. En-face A top-down projection through the slab, with the labels and the current-frame indicator. 3-D An interactive 3-D rendering"
+   "id": "the-views",
+   "url": "docs/volume-labeler.html#the-views",
+   "text": "The views Two cross-sections, one en face projection and one 3D rendering. They stay in sync as you move through the volume. Right B-frame (OCT). The primary cross-section with the labels on top — the main place to paint. Left B-frame (OCTA). The same cross-section, with an optional second volume drawn as a colour overlay. View Shows Right B-frame The primary volume and the label overlay. Left B-frame The volume with an optional second volume drawn on top, and the label overlay. en face A top-down projection through the slab, with the labels and the current-frame indicator. 3D An interactive 3"
   },
   {
    "page": "docs/volume-labeler.html",
    "pageTitle": "Volume Labeler",
    "section": "Per-view controls",
-   "id": "view-toolbar",
-   "url": "docs/volume-labeler.html#view-toolbar",
-   "text": "Per-view controls Each image view has a small toolbar above it. Control What it does Low / High The contrast window: the low and high values mapped to black and white. Colorbar The greyscale (or overlay) ramp; click it to choose a different colour map. Show/Hide label Turns the label overlay on or off. Transparency How strongly the labels show through the image (0 = invisible, 1 = fully opaque). Projection On the en-face view: Mean , Maximum , Minimun or Thickness . The mode replots the projection. Label transparency. Lower the value to see the image underneath the labels. En-face projection m"
+   "id": "per-view-controls",
+   "url": "docs/volume-labeler.html#per-view-controls",
+   "text": "Per-view controls Each image view has a small toolbar above it. Control What it does Low / High The contrast window: the low and high values mapped to black and white. Colorbar The greyscale (or overlay) ramp; click it to choose a different colour map. Show/Hide label Turns the label overlay on or off. Transparency How strongly the labels show through the image (0 = invisible, 1 = fully opaque). Projection On the en face view: Mean , Maximum , Minimun or Thickness . The mode replots the projection. Label transparency. Lower the value to see the image underneath the labels. en face projection m"
   },
   {
    "page": "docs/volume-labeler.html",
    "pageTitle": "Volume Labeler",
    "section": "B-frame context menu",
-   "id": "context-menu",
-   "url": "docs/volume-labeler.html#context-menu",
+   "id": "b-frame-context-menu",
+   "url": "docs/volume-labeler.html#b-frame-context-menu",
    "text": "B-frame context menu Right-click inside a B-frame for display and export actions. The B-frame context menu. Boundary visibility, image and label exports, and Save to ws . Item Action Show/Hide upper boundary Toggle the upper curve over the image. Show/Hide lower boundary Toggle the lower curve over the image. Save image… Save the current frame as an image. Save stack image… Save the whole stack as an image. Save label… Save the current frame's label overlay. Save stack label… Save the whole stack's label overlay. Save image with label… Save the current frame with the labels drawn on it. Save s"
   },
   {
    "page": "docs/volume-labeler.html",
    "pageTitle": "Volume Labeler",
-   "section": "The 3-D viewer",
-   "id": "viewer-3d",
-   "url": "docs/volume-labeler.html#viewer-3d",
-   "text": "The 3-D viewer The 3-D dock renders the active label map (not the raw volume), so you can orbit a shape and confirm a label is where you expect it. Its toolbar has a mode selector, a lighting preset and a camera reset. Control What it does 3D / Enface Switches the dock between the 3-D rendering and the overlay-volume en-face (enabled once a second volume is loaded). Lighting One of Headlight , Three Lights , Ambient or Studio . Reset Camera Returns the camera to its default view. Drag to orbit, scroll to zoom, and use the on-screen axis gizmo to re-orient the camera. If 3-D rendering is unavai"
+   "section": "The 3D viewer",
+   "id": "the-3d-viewer",
+   "url": "docs/volume-labeler.html#the-3d-viewer",
+   "text": "The 3D viewer The 3D dock renders the active label map (not the raw volume), so you can orbit a shape and confirm a label is where you expect it. Its toolbar has a mode selector, a lighting preset and a camera reset. Control What it does 3D / Enface Switches the dock between the 3D rendering and the overlay-volume en face (enabled once a second volume is loaded). Lighting One of Headlight , Three Lights , Ambient or Studio . Reset Camera Returns the camera to its default view. Drag to orbit, scroll to zoom, and use the on-screen axis gizmo to re-orient the camera. If 3D rendering is unavailabl"
   },
   {
    "page": "docs/volume-labeler.html",
    "pageTitle": "Volume Labeler",
    "section": "Measurements & notes",
-   "id": "measurements",
-   "url": "docs/volume-labeler.html#measurements",
+   "id": "measurements-notes",
+   "url": "docs/volume-labeler.html#measurements-notes",
    "text": "Measurements & notes The toolbox has two tabs next to the tools. Tab What it shows Value A table of measurements for the active map. Each label gets a column, with rows for Volume (voxels) and Area (pixels) , and each cell also shows the percentage of the total. Note A free-text box. What you type here is saved together with the label maps. The measurements update as you edit labels, in the background, so the window stays responsive while you paint."
   },
   {
    "page": "docs/volume-labeler.html",
    "pageTitle": "Volume Labeler",
    "section": "Saving & exporting",
-   "id": "save",
-   "url": "docs/volume-labeler.html#save",
+   "id": "saving-exporting",
+   "url": "docs/volume-labeler.html#saving-exporting",
    "text": "Saving & exporting Save… opens Save Label Map As with a default name of <volume>_lmp . Pick a format: Format What it stores TIFF ( .tiff / .tif ) All maps stacked along the frame axis, with the colour map and a description in the metadata. MAT ( .mat ) The maps, label definitions, notes and descriptions under a label tag. MED ( .med ) The same label payload in MedICS's own format. MedImage ( .medimage / .medimg / .mi ) A full image bundle of the session. Save to WS instead asks for a workspace variable name (defaulting to the current map's name) and stores the maps there, ready for other MedIC"
   },
   {
@@ -1381,25 +1413,1345 @@
    "page": "docs/volume-labeler.html",
    "pageTitle": "Volume Labeler",
    "section": "Keyboard shortcuts",
-   "id": "keyboard",
-   "url": "docs/volume-labeler.html#keyboard",
+   "id": "keyboard-shortcuts",
+   "url": "docs/volume-labeler.html#keyboard-shortcuts",
    "text": "Keyboard shortcuts Keys Action ↑ / ↓ Previous / next frame. ← / → Jump by the current Propagation step. Q Toggle the Brush tool. W Toggle the ChangeLabel tool. E Toggle the T-Min tool. R Toggle the T-Max tool. T Toggle the T-Range tool. Space (hold) Temporarily hide the label overlays. Ctrl (hold) Navigation mode — the pointer scrubs frames instead of painting."
   },
   {
    "page": "docs/volume-labeler.html",
    "pageTitle": "Volume Labeler",
    "section": "Mouse & interaction",
-   "id": "mouse",
-   "url": "docs/volume-labeler.html#mouse",
-   "text": "Mouse & interaction Action Result Left-drag in a view Applies the active tool (paints, or erases with the right button). Right-drag Erases labels under the pointer. Middle-click Undoes the last stroke. Wheel Changes the tool size. Alt + wheel Rotates the tool angle. Ctrl + wheel Zooms the view. Ctrl + drag Scrubs frames via the indicator. Drag in the 3-D view Orbits the rendering; scroll to zoom. Right-click a B-frame or en-face Opens that view's context menu."
+   "id": "mouse-interaction",
+   "url": "docs/volume-labeler.html#mouse-interaction",
+   "text": "Mouse & interaction Action Result Left-drag in a view Applies the active tool (paints, or erases with the right button). Right-drag Erases labels under the pointer. Middle-click Undoes the last stroke. Wheel Changes the tool size. Alt + wheel Rotates the tool angle. Ctrl + wheel Zooms the view. Ctrl + drag Scrubs frames via the indicator. Drag in the 3D view Orbits the rendering; scroll to zoom. Right-click a B-frame or en face Opens that view's context menu."
   },
   {
    "page": "docs/volume-labeler.html",
    "pageTitle": "Volume Labeler",
    "section": "Notes & limitations",
-   "id": "limits",
-   "url": "docs/volume-labeler.html#limits",
-   "text": "Notes & limitations A label map is a full 3-D volume, so large volumes use a lot of memory; the 3-D view is refreshed in the background to keep painting smooth. Painting on the en-face view updates the 3-D label volume in the background; the sync follows shortly after you release the mouse. Non-square volumes are shown square in the en-face view; painting maps back to the true size automatically. The 3-D viewer renders labels, not intensities — it is a way to check labels, not to review the image. Everything is computed locally; no image data is uploaded."
+   "id": "notes-limitations",
+   "url": "docs/volume-labeler.html#notes-limitations",
+   "text": "Notes & limitations A label map is a full 3D volume, so large volumes use a lot of memory; the 3D view is refreshed in the background to keep painting smooth. Painting on the en face view updates the 3D label volume in the background; the sync follows shortly after you release the mouse. Non-square volumes are shown square in the en face view; painting maps back to the true size automatically. The 3D viewer renders labels, not intensities — it is a way to check labels, not to review the image. Everything is computed locally; no image data is uploaded."
+  },
+  {
+   "page": "docs/graphicpy.html",
+   "pageTitle": "GraphicPy",
+   "section": "Open GraphicPy",
+   "id": "open-graphicpy",
+   "url": "docs/graphicpy.html#open-graphicpy",
+   "text": "Open GraphicPy Start MedICS . Open GraphicPy from the extensions / toolboxes list (category Visual Programming ). GraphicPy opens as a tab with three main areas: Nodes Explorer (left) — available node types Canvas (center) — the graph you build, one graph per tab Properties (right, hidden until you double-click a node) The top toolbar has Graph , Edit , and Show Code ; it is shared by every tab and always acts on the one you are looking at. GraphicPy follows the MedICS light and dark themes."
+  },
+  {
+   "page": "docs/graphicpy.html",
+   "pageTitle": "GraphicPy",
+   "section": "Build a graph",
+   "id": "build-a-graph",
+   "url": "docs/graphicpy.html#build-a-graph",
+   "text": "Build a graph"
+  },
+  {
+   "page": "docs/graphicpy.html",
+   "pageTitle": "GraphicPy",
+   "section": "Add nodes",
+   "id": "add-nodes",
+   "url": "docs/graphicpy.html#add-nodes",
+   "text": "Add nodes Use any of these: Action How Drag from the explorer Drag a node name from Nodes Explorer onto the canvas Double-click in the explorer Drops the node at the center of the view Search Press Shift+A , type a name, press Enter The explorer is grouped by package . Dotted package names nest, so cv2 is a top group with cv2.dnn and cv2.ml as subgroups inside it: 📦 cv2 (1200) 📦 cv2.dnn (80) 📦 cv2.ml (40) 🔹 threshold Extension packages are grouped under medics , and the built-in dialog nodes have their own dialog group: 📦 medics (23) 📦 ext (23) 📦 ext.measurement (13) 📦 medics.utils (2) 📦 basic"
+  },
+  {
+   "page": "docs/graphicpy.html",
+   "pageTitle": "GraphicPy",
+   "section": "Use a MedICS workspace variable",
+   "id": "use-a-medics-workspace-variable",
+   "url": "docs/graphicpy.html#use-a-medics-workspace-variable",
+   "text": "Use a MedICS workspace variable Drag a variable out of the MedICS Variables dock: Drop it on Result Empty canvas A VAR from WS node appears at the drop position, already bound to that variable A VAR node's value field The field is filled with ws.<name> and the node's output carries the variable's value VAR from WS reads the workspace and nothing else — no literals — and has two buttons: Button Effect Refresh Re-read the value now Auto-Refresh Re-read whenever that variable changes in the workspace There is no polling: the node subscribes to the workspace change events and filters them down to "
+  },
+  {
+   "page": "docs/graphicpy.html",
+   "pageTitle": "GraphicPy",
+   "section": "Connect nodes",
+   "id": "connect-nodes",
+   "url": "docs/graphicpy.html#connect-nodes",
+   "text": "Connect nodes Drag from an output port (right side of a node) to an input port (left side). Disconnect by dragging the pipe away, or use Edit → Clear Connections . Pipe style: right-click the canvas → Pipes → Curved / Straight / Angle."
+  },
+  {
+   "page": "docs/graphicpy.html",
+   "pageTitle": "GraphicPy",
+   "section": "Select, move, and pan",
+   "id": "select-move-and-pan",
+   "url": "docs/graphicpy.html#select-move-and-pan",
+   "text": "Select, move, and pan Gesture Result Left-click a node Select Left-drag a node Move Left-drag on empty canvas Pan Left-click empty canvas Clear selection Middle-drag, or Alt+left-drag Marquee-select / move Alt+middle-drag Zoom Alt+Shift+left-drag Cut pipes (slicer) Mouse wheel Zoom"
+  },
+  {
+   "page": "docs/graphicpy.html",
+   "pageTitle": "GraphicPy",
+   "section": "Layout and view",
+   "id": "layout-and-view",
+   "url": "docs/graphicpy.html#layout-and-view",
+   "text": "Layout and view Ctrl+L — auto-layout (top to bottom) L — auto-layout (bottom to top) F — fit selection in view = / - — zoom in / out H — reset zoom"
+  },
+  {
+   "page": "docs/graphicpy.html",
+   "pageTitle": "GraphicPy",
+   "section": "Run a graph",
+   "id": "run-a-graph",
+   "url": "docs/graphicpy.html#run-a-graph",
+   "text": "Run a graph Most function nodes have Run and AutoRun on the node itself. Wire inputs (or type values in the node’s fields). Click Run on that node. Downstream nodes that need the result stay stale until you run them (or turn AutoRun on). AutoRun (on) re-runs the node when its inputs change. Use it for small, fast nodes; leave it off for slow image or ML calls. Status icons on a node show success, error, or stale output. Hover the info icon on a canvas node (or an explorer item) for documentation. Double-click a node to open Properties (values, ports, and Info)."
+  },
+  {
+   "page": "docs/graphicpy.html",
+   "pageTitle": "GraphicPy",
+   "section": "Typical first graph",
+   "id": "typical-first-graph",
+   "url": "docs/graphicpy.html#typical-first-graph",
+   "text": "Typical first graph Add a VAR node and set a value (number, string, or expression). Add a Print node and connect VAR’s output to Print’s input. Click Run on Print — the value appears in the MedICS console / status. For images, try Open File Dialog → an image-processing node (for example from cv2 or skimage ) → ImageDisplay ."
+  },
+  {
+   "page": "docs/graphicpy.html",
+   "pageTitle": "GraphicPy",
+   "section": "Built-in nodes",
+   "id": "built-in-nodes",
+   "url": "docs/graphicpy.html#built-in-nodes",
+   "text": "Built-in nodes These always appear under the basic package group: Node Role VAR Constant or typed value, or a live MedICS workspace variable ( ws.<name> ) VAR from WS A value read only from the MedICS workspace, with Refresh / Auto-Refresh and a green/amber in-sync indicator. Auto-Refresh reacts to that variable changing (no polling) Print Print a value If-Else / If-Else-End Branching For Loop / For Loop Collector Iteration Unpack Split a sequence into ports Kwargs Build a key = value dict for **kwargs ports IntSlider / FloatSlider Interactive numeric input Open / Save File or Folder Dialog Pa"
+  },
+  {
+   "page": "docs/graphicpy.html",
+   "pageTitle": "GraphicPy",
+   "section": "Worked examples",
+   "id": "worked-examples",
+   "url": "docs/graphicpy.html#worked-examples",
+   "text": "Worked examples If-Else / If-Else-End and For Loop / For Loop Collector are pairs whose behaviour lives in the wiring, so each offers an Add example entry: right-click the node in the Nodes Explorer and pick it to drop a small, ready-to-run subgraph on the canvas. Entry Example If-Else / If-Else-End VAR (1) → If-Else x == 1 , whose branches drive the switch of add ( 1 + 1 ) and multiply ( 2 * 2 ); both results merge into If-Else-End . With x = 1 the add path wins ( 2 ); change the VAR to anything else and the multiply path does ( 4 ) For Loop / For Loop Collector For Loop range(0, 3, 1) , whos"
+  },
+  {
+   "page": "docs/graphicpy.html",
+   "pageTitle": "GraphicPy",
+   "section": "Custom nodes",
+   "id": "custom-nodes",
+   "url": "docs/graphicpy.html#custom-nodes",
+   "text": "Custom nodes Turn a Python function into a node: In Nodes Explorer, click Create Node . Write one or more top-level functions (parameters become inputs , the return value becomes the output ). Click Test to check syntax. Create saves the file under ~/.medics/graphicpy/customnodes/ and refreshes the Custom Nodes list. Create && Add also drops the first new node on the canvas. Custom nodes are kept in your per-user MedICS folder rather than inside the extension, so updating or reinstalling GraphicPy does not remove them. Nodes created before this lived in the extension's customNodes/ folder; tha"
+  },
+  {
+   "page": "docs/graphicpy.html",
+   "pageTitle": "GraphicPy",
+   "section": "Package nodes (auto-wrapper)",
+   "id": "package-nodes-auto-wrapper",
+   "url": "docs/graphicpy.html#package-nodes-auto-wrapper",
+   "text": "Package nodes (auto-wrapper) GraphicPy can wrap functions from installed Python packages (NumPy, OpenCV, scikit-image, SciPy, pandas, and others) so they appear as nodes. Manage Packages in the explorer opens the package list. Enable only the packages you need, then Reload . Add Package installs a pip package and adds it to the wrapper config. Disabled packages are not registered, which keeps startup faster. If a package is not installed in the MedICS environment, its nodes will not load. Install the library first, then reload nodes."
+  },
+  {
+   "page": "docs/graphicpy.html",
+   "pageTitle": "GraphicPy",
+   "section": "Multiple graphs",
+   "id": "multiple-graphs",
+   "url": "docs/graphicpy.html#multiple-graphs",
+   "text": "Multiple graphs Each graph lives in its own tab. Use Graph → New Graph — or double-click the empty part of the tab bar — to add one, and the × on a tab (or Graph → Close Graph ) to close it; at least one graph always stays open. Middle-clicking a tab closes it too, and the tabs are drag-reorderable. A tab shows a * while its graph has unsaved changes. Closing such a tab asks first — Save , Don't Save , or Cancel — and closing GraphicPy asks about every graph that is still unsaved (answering Cancel aborts the close). An untouched graph never prompts. The toolbar, the Nodes Explorer and the code"
+  },
+  {
+   "page": "docs/graphicpy.html",
+   "pageTitle": "GraphicPy",
+   "section": "Generated Python code",
+   "id": "generated-python-code",
+   "url": "docs/graphicpy.html#generated-python-code",
+   "text": "Generated Python code The graph can be turned into a Python script. Where What it does Show Code (toolbar) Opens a code panel under the canvas (with line numbers) Refresh (in the code panel) Regenerates the script from the active graph Run (in the code panel) Sends the script to the MedICS Jupyter console (turns into a red Stop while it runs) Open in PyEditor (in the code panel) Opens the script in the PyEditor toolbox Copy (in the code panel) Copies the script to the clipboard The actions that operate on the code float over the code itself, in its top-right corner. From the Graph menu you can"
+  },
+  {
+   "page": "docs/graphicpy.html",
+   "pageTitle": "GraphicPy",
+   "section": "Save and load sessions",
+   "id": "save-and-load-sessions",
+   "url": "docs/graphicpy.html#save-and-load-sessions",
+   "text": "Save and load sessions Use the Graph menu (or shortcuts): Action Shortcut Open session Ctrl+O Save Ctrl+S Save As Ctrl+Shift+S Import session Graph → Import… Clear session Graph → Clear Session… Session files store node positions, connections, and property values so you can continue later."
+  },
+  {
+   "page": "docs/graphicpy.html",
+   "pageTitle": "GraphicPy",
+   "section": "Keyboard shortcuts",
+   "id": "keyboard-shortcuts",
+   "url": "docs/graphicpy.html#keyboard-shortcuts",
+   "text": "Keyboard shortcuts"
+  },
+  {
+   "page": "docs/graphicpy.html",
+   "pageTitle": "GraphicPy",
+   "section": "Canvas",
+   "id": "canvas",
+   "url": "docs/graphicpy.html#canvas",
+   "text": "Canvas Shortcut Action Shift+A Search and add a node Del Delete selected nodes / pipes Ctrl+C / X / V Copy / cut / paste Alt+C Duplicate Ctrl+A Select all Ctrl+Shift+A Unselect all D Enable / disable selected nodes Ctrl+D Clear connections on selection Ctrl+Shift+X Extract selected nodes Ctrl+L Auto-layout (down) F Fit to selection Ctrl+1 / 2 / 3 Curved / straight / angled pipes"
+  },
+  {
+   "page": "docs/graphicpy.html",
+   "pageTitle": "GraphicPy",
+   "section": "Graph and view",
+   "id": "graph-and-view",
+   "url": "docs/graphicpy.html#graph-and-view",
+   "text": "Graph and view Shortcut Action Ctrl+S / Ctrl+Shift+S / Ctrl+O Save / Save As / Open = / - / H Zoom in / out / reset Alt+1 / 2 / 3 Grid: none / lines / dots Shift+1 / 2 Horizontal / vertical layout mode"
+  },
+  {
+   "page": "docs/graphicpy.html",
+   "pageTitle": "GraphicPy",
+   "section": "Tips",
+   "id": "tips",
+   "url": "docs/graphicpy.html#tips",
+   "text": "Tips Filter the explorer instead of scrolling long package lists. Keep AutoRun off on expensive nodes; run them explicitly. Hover explorer items or the canvas info icon for docs without opening Properties. After changing custom node files or package settings, click Reload . Light and dark appearance follow MedICS Settings → Theme ."
+  },
+  {
+   "page": "docs/graphicpy.html",
+   "pageTitle": "GraphicPy",
+   "section": "Requirements",
+   "id": "requirements",
+   "url": "docs/graphicpy.html#requirements",
+   "text": "Requirements GraphicPy runs inside MedICS as an extension (Python 3.11+). It uses NodeGraphQt for the canvas. Package nodes need the corresponding libraries installed in the same environment as MedICS (for example numpy , opencv-python , scikit-image ). Install or update the extension with your usual MedICS extension workflow (or uv pip install / pip install from this repository when developing)."
+  },
+  {
+   "page": "docs/image-labeler.html",
+   "pageTitle": "MedICS Image Labeler",
+   "section": "Installation",
+   "id": "installation",
+   "url": "docs/image-labeler.html#installation",
+   "text": "Installation"
+  },
+  {
+   "page": "docs/image-labeler.html",
+   "pageTitle": "MedICS Image Labeler",
+   "section": "As a MedICS extension (recommended)",
+   "id": "as-a-medics-extension-recommended",
+   "url": "docs/image-labeler.html#as-a-medics-extension-recommended",
+   "text": "As a MedICS extension (recommended) Install the package into the same Python environment as MedICS: pip install medics-ext-image-labeler Or with uv : uv pip install medics-ext-image-labeler Requirements: Python 3.11+, MedICS ( medics package). After installation, restart MedICS. The extension appears as Image Labeler in the extensions list."
+  },
+  {
+   "page": "docs/image-labeler.html",
+   "pageTitle": "MedICS Image Labeler",
+   "section": "Standalone mode (without the full MedICS UI)",
+   "id": "standalone-mode-without-the-full-medics-ui",
+   "url": "docs/image-labeler.html#standalone-mode-without-the-full-medics-ui",
+   "text": "Standalone mode (without the full MedICS UI) You can run the labeler as a standalone window for local testing: git clone <this-repo> cd medics-ext-image-labeler uv sync uv run python main.py Standalone mode supports file-based loading and annotation. MedICS workspace drag-and-drop requires running inside MedICS."
+  },
+  {
+   "page": "docs/image-labeler.html",
+   "pageTitle": "MedICS Image Labeler",
+   "section": "Opening the Extension",
+   "id": "opening-the-extension",
+   "url": "docs/image-labeler.html#opening-the-extension",
+   "text": "Opening the Extension Launch MedICS. Open the Extensions panel or menu. Select Image Labeler . The main window opens with dockable panels. You can rearrange, float, or resize docks to fit your screen."
+  },
+  {
+   "page": "docs/image-labeler.html",
+   "pageTitle": "MedICS Image Labeler",
+   "section": "Interface Overview",
+   "id": "interface-overview",
+   "url": "docs/image-labeler.html#interface-overview",
+   "text": "Interface Overview ┌─────────────────────────────────────────────────────────────────────────────┐ │ Toolbox (annotation tools, filters, notes) │ ├──────────────┬──────────────────────────────────────────────────────────────┤ │ Left panel │ Image panel(s) — main image + optional reference views │ │ │ │ │ Load / nav │ Each panel: windowing, colormap, link, label transparency │ │ Save │ │ │ Label maps │ │ │ Labels │ │ ├──────────────┴──────────────────────────────────────────────────────────────┤ │ Status bar — cursor position, pixel value, label stats, image size │ └────────────────────────────"
+  },
+  {
+   "page": "docs/image-labeler.html",
+   "pageTitle": "MedICS Image Labeler",
+   "section": "Left panel",
+   "id": "left-panel",
+   "url": "docs/image-labeler.html#left-panel",
+   "text": "Left panel Section Purpose Settings... Configure custom Python data and label-map loaders Load Images... Open the load dialog (files, folders, lists, references, label maps) Navigation Previous / Next, index spinbox, filename dropdown Save path Output folder for label files ( Save path button to change) AutoSave Save automatically when you move to another image Export format .tiff , .med , or .medimage Label maps Load, add, delete, and switch between maps for the current image Labels Select the active label, edit colors, edit label metadata"
+  },
+  {
+   "page": "docs/image-labeler.html",
+   "pageTitle": "MedICS Image Labeler",
+   "section": "Image panels",
+   "id": "image-panels",
+   "url": "docs/image-labeler.html#image-panels",
+   "text": "Image panels Up to four panels can be shown: Panel Role Image Main image you annotate Reference 1–3 Optional side-by-side views (same index as main image) Each panel toolbar includes: Windowing — low/high spinboxes and colorbar (right-click colorbar to change colormap) Link — sync zoom and pan with other linked panels Show label — toggle label overlay Transparency — label overlay opacity (0.0–1.0)"
+  },
+  {
+   "page": "docs/image-labeler.html",
+   "pageTitle": "MedICS Image Labeler",
+   "section": "Toolbox (top bar)",
+   "id": "toolbox-top-bar",
+   "url": "docs/image-labeler.html#toolbox-top-bar",
+   "text": "Toolbox (top bar) Group Controls Brush settings Size, shape (disk / square / rod), angle Post-processing Fill holes, region filter (minimum region size) Tools Brush, Change Label, T-Min, T-Max, T-Range Notes Free-text notes stored with the current label map"
+  },
+  {
+   "page": "docs/image-labeler.html",
+   "pageTitle": "MedICS Image Labeler",
+   "section": "Status bar",
+   "id": "status-bar",
+   "url": "docs/image-labeler.html#status-bar",
+   "text": "Status bar Shows mouse coordinates, pixel value under cursor, label coverage for the first two labels, and current image dimensions."
+  },
+  {
+   "page": "docs/image-labeler.html",
+   "pageTitle": "MedICS Image Labeler",
+   "section": "Quick Start Workflow",
+   "id": "quick-start-workflow",
+   "url": "docs/image-labeler.html#quick-start-workflow",
+   "text": "Quick Start Workflow Load images — click Load Images... or drag files onto the window. Choose a label — click a row in the label list on the left. Pick a tool — click Brush in the toolbox. Paint — click and drag on the main image panel (focus the image first). Save — set Save path , enable AutoSave , then use Next to save and advance. Export — label files are written to the selected save folder (see Saving Your Work )."
+  },
+  {
+   "page": "docs/image-labeler.html",
+   "pageTitle": "MedICS Image Labeler",
+   "section": "Worked example: paint and save a label map",
+   "id": "worked-example-paint-and-save-a-label-map",
+   "url": "docs/image-labeler.html#worked-example-paint-and-save-a-label-map",
+   "text": "Worked example: paint and save a label map Download the synthetic image . It is a 512 x 512 grayscale image with simple shapes and contains no patient data. Open Image Labeler and select Load Images... . Choose file explorer selection , click Select files , select the downloaded PNG, and confirm with OK . The image appears in the canvas and the default label map is selected. In the label list, select label 1 . Set Tool size to 25 , Shape to disk , and click Brush . Drag over part of the gray circle. The cyan overlay indicates pixels assigned to label 1; the status bar reports the image size an"
+  },
+  {
+   "page": "docs/image-labeler.html",
+   "pageTitle": "MedICS Image Labeler",
+   "section": "Loading Images",
+   "id": "loading-images",
+   "url": "docs/image-labeler.html#loading-images",
+   "text": "Loading Images"
+  },
+  {
+   "page": "docs/image-labeler.html",
+   "pageTitle": "MedICS Image Labeler",
+   "section": "Drag and drop",
+   "id": "drag-and-drop",
+   "url": "docs/image-labeler.html#drag-and-drop",
+   "text": "Drag and drop Drop any of the following onto the main window or an image panel: One or more image files A folder (all supported images inside are collected) A text file with one image path per line A MedICS workspace variable (when running inside MedICS) Supported image extensions: .jpg , .jpeg , .png , .bmp , .tif , .tiff , .gif , .webp"
+  },
+  {
+   "page": "docs/image-labeler.html",
+   "pageTitle": "MedICS Image Labeler",
+   "section": "Load Images... dialog",
+   "id": "load-images-dialog",
+   "url": "docs/image-labeler.html#load-images-dialog",
+   "text": "Load Images... dialog Click Load Images... to open a structured load dialog."
+  },
+  {
+   "page": "docs/image-labeler.html",
+   "pageTitle": "MedICS Image Labeler",
+   "section": "Main images",
+   "id": "main-images",
+   "url": "docs/image-labeler.html#main-images",
+   "text": "Main images Choose one of three source modes: Mode Use when File list You have a .txt file listing image paths Folder You want to scan a directory (optional pattern filter, optional recursive search) Explorer You want to pick files manually in a file browser"
+  },
+  {
+   "page": "docs/image-labeler.html",
+   "pageTitle": "MedICS Image Labeler",
+   "section": "Reference images (optional)",
+   "id": "reference-images-optional",
+   "url": "docs/image-labeler.html#reference-images-optional",
+   "text": "Reference images (optional) Enable Reference images to load up to three aligned reference series. Each reference set uses the same three modes (list / folder / explorer). Reference paths should correspond index-by-index with the main image list."
+  },
+  {
+   "page": "docs/image-labeler.html",
+   "pageTitle": "MedICS Image Labeler",
+   "section": "Label maps (optional)",
+   "id": "label-maps-optional",
+   "url": "docs/image-labeler.html#label-maps-optional",
+   "text": "Label maps (optional) Enable Label maps to attach existing annotation files when loading. If you skip this, the labeler tries to find existing maps automatically (see Auto-discovery ). Click OK to start loading. The first image appears immediately; remaining images load in the background."
+  },
+  {
+   "page": "docs/image-labeler.html",
+   "pageTitle": "MedICS Image Labeler",
+   "section": "Working with Labels",
+   "id": "working-with-labels",
+   "url": "docs/image-labeler.html#working-with-labels",
+   "text": "Working with Labels The label list shows every label class you can paint with."
+  },
+  {
+   "page": "docs/image-labeler.html",
+   "pageTitle": "MedICS Image Labeler",
+   "section": "Select a label",
+   "id": "select-a-label",
+   "url": "docs/image-labeler.html#select-a-label",
+   "text": "Select a label Click a label row. The selected row is highlighted. All painting tools use this label value."
+  },
+  {
+   "page": "docs/image-labeler.html",
+   "pageTitle": "MedICS Image Labeler",
+   "section": "Change label color",
+   "id": "change-label-color",
+   "url": "docs/image-labeler.html#change-label-color",
+   "text": "Change label color Use the color button in the Color column."
+  },
+  {
+   "page": "docs/image-labeler.html",
+   "pageTitle": "MedICS Image Labeler",
+   "section": "Edit label name and description",
+   "id": "edit-label-name-and-description",
+   "url": "docs/image-labeler.html#edit-label-name-and-description",
+   "text": "Edit label name and description Click the Edit (pencil) button on a row. The edit dialog lets you change name, color, and description."
+  },
+  {
+   "page": "docs/image-labeler.html",
+   "pageTitle": "MedICS Image Labeler",
+   "section": "Label values",
+   "id": "label-values",
+   "url": "docs/image-labeler.html#label-values",
+   "text": "Label values Labels use numeric IDs internally (shown in the default label set). When you paint, pixels are set to the selected label’s ID."
+  },
+  {
+   "page": "docs/image-labeler.html",
+   "pageTitle": "MedICS Image Labeler",
+   "section": "Annotation Tools",
+   "id": "annotation-tools",
+   "url": "docs/image-labeler.html#annotation-tools",
+   "text": "Annotation Tools Select a tool in the toolbox, then interact with the main image panel . Make sure the image view has focus (click it once) so keyboard shortcuts work."
+  },
+  {
+   "page": "docs/image-labeler.html",
+   "pageTitle": "MedICS Image Labeler",
+   "section": "Brush",
+   "id": "brush",
+   "url": "docs/image-labeler.html#brush",
+   "text": "Brush Freehand painting. Size — spinbox or scroll wheel over the image Shape — disk, square, or rod Angle — rotation for rod-shaped brush"
+  },
+  {
+   "page": "docs/image-labeler.html",
+   "pageTitle": "MedICS Image Labeler",
+   "section": "Change Label",
+   "id": "change-label",
+   "url": "docs/image-labeler.html#change-label",
+   "text": "Change Label Click an already-labeled region to reassign it to the currently selected label."
+  },
+  {
+   "page": "docs/image-labeler.html",
+   "pageTitle": "MedICS Image Labeler",
+   "section": "T-Min (threshold low)",
+   "id": "t-min-threshold-low",
+   "url": "docs/image-labeler.html#t-min-threshold-low",
+   "text": "T-Min (threshold low) Click a pixel. Connected pixels with intensity below clicked value + offset are filled with the current label. Adjust the offset in the toolbox spinbox."
+  },
+  {
+   "page": "docs/image-labeler.html",
+   "pageTitle": "MedICS Image Labeler",
+   "section": "T-Max (threshold high)",
+   "id": "t-max-threshold-high",
+   "url": "docs/image-labeler.html#t-max-threshold-high",
+   "text": "T-Max (threshold high) Same as T-Min, but selects connected pixels above the threshold."
+  },
+  {
+   "page": "docs/image-labeler.html",
+   "pageTitle": "MedICS Image Labeler",
+   "section": "T-Range (threshold range)",
+   "id": "t-range-threshold-range",
+   "url": "docs/image-labeler.html#t-range-threshold-range",
+   "text": "T-Range (threshold range) Click a pixel. Connected pixels within a symmetric intensity range around the clicked value are filled."
+  },
+  {
+   "page": "docs/image-labeler.html",
+   "pageTitle": "MedICS Image Labeler",
+   "section": "Post-processing (Fill Holes / Region Filter)",
+   "id": "post-processing-fill-holes-region-filter",
+   "url": "docs/image-labeler.html#post-processing-fill-holes-region-filter",
+   "text": "Post-processing (Fill Holes / Region Filter) Applied after each stroke: Setting Effect Fill Holes Fills small holes inside painted regions Region Filter Removes regions smaller than the given pixel count Increase Region Filter to remove speckle; increase Fill Holes to close gaps in irregular shapes."
+  },
+  {
+   "page": "docs/image-labeler.html",
+   "pageTitle": "MedICS Image Labeler",
+   "section": "Label Maps",
+   "id": "label-maps",
+   "url": "docs/image-labeler.html#label-maps",
+   "text": "Label Maps Each image can have multiple independent label maps — useful for multi-rater studies, drafts vs. final labels, or different annotation tasks on the same image."
+  },
+  {
+   "page": "docs/image-labeler.html",
+   "pageTitle": "MedICS Image Labeler",
+   "section": "Switch maps",
+   "id": "switch-maps",
+   "url": "docs/image-labeler.html#switch-maps",
+   "text": "Switch maps Click a map name in the Label maps list. The overlay updates to that map."
+  },
+  {
+   "page": "docs/image-labeler.html",
+   "pageTitle": "MedICS Image Labeler",
+   "section": "Add a map",
+   "id": "add-a-map",
+   "url": "docs/image-labeler.html#add-a-map",
+   "text": "Add a map Load an image first. Click Add... Enter a unique map name. A new empty map (same size as the image) is created."
+  },
+  {
+   "page": "docs/image-labeler.html",
+   "pageTitle": "MedICS Image Labeler",
+   "section": "Load a map from file",
+   "id": "load-a-map-from-file",
+   "url": "docs/image-labeler.html#load-a-map-from-file",
+   "text": "Load a map from file Click Load Label Map... and select a file ( .tiff , .png , or .med ). Maps are merged into the current image’s map collection. Spatial dimensions must match the image."
+  },
+  {
+   "page": "docs/image-labeler.html",
+   "pageTitle": "MedICS Image Labeler",
+   "section": "Delete a map",
+   "id": "delete-a-map",
+   "url": "docs/image-labeler.html#delete-a-map",
+   "text": "Delete a map Select a map and click the Delete button in its row. At least one map must remain."
+  },
+  {
+   "page": "docs/image-labeler.html",
+   "pageTitle": "MedICS Image Labeler",
+   "section": "Auto-discovery of existing label maps",
+   "id": "auto-discovery-of-existing-label-maps",
+   "url": "docs/image-labeler.html#auto-discovery-of-existing-label-maps",
+   "text": "Auto-discovery of existing label maps When you load images without specifying label files, the labeler looks next to each image for: {image_basename}_lmp.tiff {image_basename}_lmp.med {image_basename}_ungradable.json If several exist, the most recently modified file is used."
+  },
+  {
+   "page": "docs/image-labeler.html",
+   "pageTitle": "MedICS Image Labeler",
+   "section": "Saving Your Work",
+   "id": "saving-your-work",
+   "url": "docs/image-labeler.html#saving-your-work",
+   "text": "Saving Your Work"
+  },
+  {
+   "page": "docs/image-labeler.html",
+   "pageTitle": "MedICS Image Labeler",
+   "section": "Save path",
+   "id": "save-path",
+   "url": "docs/image-labeler.html#save-path",
+   "text": "Save path The Save path field shows where label files are written. Click Save path to choose a different folder. By default it is set to the common parent directory of your loaded images."
+  },
+  {
+   "page": "docs/image-labeler.html",
+   "pageTitle": "MedICS Image Labeler",
+   "section": "AutoSave",
+   "id": "autosave",
+   "url": "docs/image-labeler.html#autosave",
+   "text": "AutoSave Enable AutoSave to write the current image’s label map when you go to the Previous or Next image."
+  },
+  {
+   "page": "docs/image-labeler.html",
+   "pageTitle": "MedICS Image Labeler",
+   "section": "Export format",
+   "id": "export-format",
+   "url": "docs/image-labeler.html#export-format",
+   "text": "Export format Format What is saved Output filename .tiff (default) All label maps for the current image as a multi-layer TIFF stack, with colormap and metadata {basename}_lmp.tiff .med Current map, full label definitions, and notes {basename}_lmp.med .medimage All label maps in a MedImage bundle {basename}_lmp.medimage The .tiff stack stores map names and notes in image metadata. The .med format preserves label colors and definitions for reloading in MedICS tools."
+  },
+  {
+   "page": "docs/image-labeler.html",
+   "pageTitle": "MedICS Image Labeler",
+   "section": "Notes",
+   "id": "notes",
+   "url": "docs/image-labeler.html#notes",
+   "text": "Notes Use the Notes text field in the toolbox to attach free-text notes to the current label map. Notes are included in exported .tiff and .med files."
+  },
+  {
+   "page": "docs/image-labeler.html",
+   "pageTitle": "MedICS Image Labeler",
+   "section": "Navigating a Dataset",
+   "id": "navigating-a-dataset",
+   "url": "docs/image-labeler.html#navigating-a-dataset",
+   "text": "Navigating a Dataset Action How Next image Next button, or → , ↓ , Page Down (with image panel focused) Previous image Previous button, or ← , ↑ , Page Up Jump by index Spinbox showing current / total Jump by filename Dropdown below the spinbox When AutoSave is on, changing images saves the map you were working on. Background loading continues while you annotate early images. Watch the status bar for progress messages."
+  },
+  {
+   "page": "docs/image-labeler.html",
+   "pageTitle": "MedICS Image Labeler",
+   "section": "Custom Data Loaders",
+   "id": "custom-data-loaders",
+   "url": "docs/image-labeler.html#custom-data-loaders",
+   "text": "Custom Data Loaders Use custom loaders when your images or label maps are stored in a proprietary format not supported by the built-in readers. Open Settings... in the left panel to manage loaders."
+  },
+  {
+   "page": "docs/image-labeler.html",
+   "pageTitle": "MedICS Image Labeler",
+   "section": "Loader storage",
+   "id": "loader-storage",
+   "url": "docs/image-labeler.html#loader-storage",
+   "text": "Loader storage Custom loader scripts live in: ~/.medics/customDataLoader/ ├── my_loader.py ├── another_loader.py └── ... Each .py file is one module. Functions defined at the top level become available in the settings dialog."
+  },
+  {
+   "page": "docs/image-labeler.html",
+   "pageTitle": "MedICS Image Labeler",
+   "section": "Settings dialog layout",
+   "id": "settings-dialog-layout",
+   "url": "docs/image-labeler.html#settings-dialog-layout",
+   "text": "Settings dialog layout ┌─────────────────────────────────────────────────────────────────────────┐ │ Load Data Settings │ ├──────────────────┬──────────────────────────────────────────────────────┤ │ [function list] │ [Data >>] [read-only assignment field] [Clear] │ │ module.function │ [Label Map >>] [read-only assignment field] [Clear] │ │ ... │ [syntax-highlighted source preview] │ │ [Remove] │ │ │ [Add from file] │ │ │ [Add from code] │ │ ├──────────────────┴──────────────────────────────────────────────────────┤ │ [OK] [Cancel] │ └───────────────────────────────────────────────────────────"
+  },
+  {
+   "page": "docs/image-labeler.html",
+   "pageTitle": "MedICS Image Labeler",
+   "section": "Assign loaders",
+   "id": "assign-loaders",
+   "url": "docs/image-labeler.html#assign-loaders",
+   "text": "Assign loaders Select a function in the list on the left. Click Data >> to assign it as the image loader , or Label Map >> for the label-map loader . Click OK . Leave an assignment empty (or click Clear ) to use the built-in default loader for that role."
+  },
+  {
+   "page": "docs/image-labeler.html",
+   "pageTitle": "MedICS Image Labeler",
+   "section": "Add from code",
+   "id": "add-from-code",
+   "url": "docs/image-labeler.html#add-from-code",
+   "text": "Add from code Opens a Python editor with a starter template: def load_image(file_path): \"\"\"Load a 2D image. Return a numpy array (H, W) or (H, W, C).\"\"\" ... def load_label_map(file_path, app_name=\"imagelabeler\"): \"\"\"Load label maps. Return (maps_dict, notes) or a maps dict.\"\"\" ... Steps: Click Add from code . Edit the template (implement the functions you need). Set Save name (file name without .py ). Click Test to verify the script loads without errors. Click OK to save into ~/.medics/customDataLoader/ . Back in the settings dialog, select functions and assign them with Data >> / Label Map >>"
+  },
+  {
+   "page": "docs/image-labeler.html",
+   "pageTitle": "MedICS Image Labeler",
+   "section": "Add from file",
+   "id": "add-from-file",
+   "url": "docs/image-labeler.html#add-from-file",
+   "text": "Add from file Copy an existing .py loader script into ~/.medics/customDataLoader/ . The function list refreshes automatically."
+  },
+  {
+   "page": "docs/image-labeler.html",
+   "pageTitle": "MedICS Image Labeler",
+   "section": "Remove a function",
+   "id": "remove-a-function",
+   "url": "docs/image-labeler.html#remove-a-function",
+   "text": "Remove a function Select a function and click Remove . The function is marked #deleted in the source file (soft delete) and hidden from the list. If every function in a file is deleted, the file is removed."
+  },
+  {
+   "page": "docs/image-labeler.html",
+   "pageTitle": "MedICS Image Labeler",
+   "section": "Loader function contracts",
+   "id": "loader-function-contracts",
+   "url": "docs/image-labeler.html#loader-function-contracts",
+   "text": "Loader function contracts Image loader — called as loader(image_path) : Must return a NumPy array, shape (H, W) or (H, W, C) . Label-map loader — called as loader(label_path, app_name=\"imagelabeler\") : Must return (maps_dict, notes) where maps_dict maps map names to 2D uint8 arrays, or a dict that the built-in reader can interpret. Recognized data-loader function names (first match is preferred after import): load_image_data , load_data , load_image ."
+  },
+  {
+   "page": "docs/image-labeler.html",
+   "pageTitle": "MedICS Image Labeler",
+   "section": "MedICS Workspace Integration",
+   "id": "medics-workspace-integration",
+   "url": "docs/image-labeler.html#medics-workspace-integration",
+   "text": "MedICS Workspace Integration When running inside MedICS, you can load data without exporting files first."
+  },
+  {
+   "page": "docs/image-labeler.html",
+   "pageTitle": "MedICS Image Labeler",
+   "section": "Drag workspace variables",
+   "id": "drag-workspace-variables",
+   "url": "docs/image-labeler.html#drag-workspace-variables",
+   "text": "Drag workspace variables Drag a workspace variable from the MedICS workspace panel onto the Image Labeler window. The extension resolves paths like ws.images['slice'] and loads compatible NumPy arrays or lists of arrays. Supported data: 2D NumPy arrays Lists of 2D arrays (loaded as an image series) Nested structures that resolve to the above If the dropped variable cannot be converted to images, a message appears in the status bar."
+  },
+  {
+   "page": "docs/image-labeler.html",
+   "pageTitle": "MedICS Image Labeler",
+   "section": "Workflow tip",
+   "id": "workflow-tip",
+   "url": "docs/image-labeler.html#workflow-tip",
+   "text": "Workflow tip Process data in another MedICS extension, keep results in the workspace, then drag them directly into the labeler for annotation."
+  },
+  {
+   "page": "docs/image-labeler.html",
+   "pageTitle": "MedICS Image Labeler",
+   "section": "Keyboard Shortcuts",
+   "id": "keyboard-shortcuts",
+   "url": "docs/image-labeler.html#keyboard-shortcuts",
+   "text": "Keyboard Shortcuts Shortcuts apply when an image panel has focus (click the image first). Shortcut Action Page Down , → , ↓ Next image Page Up , ← , ↑ Previous image Scroll wheel (over image) Adjust brush size"
+  },
+  {
+   "page": "docs/image-processing.html",
+   "pageTitle": "Image Processing",
+   "section": "Overview",
+   "id": "overview",
+   "url": "docs/image-processing.html#overview",
+   "text": "Overview Image Processing provides a collection of image processing and analysis operations in a MedICS tab. Load a 2-D image or a frame stack, choose an operation, inspect its preview, and save the result to a file or the MedICS workspace. The original image and processing history remain available during the session."
+  },
+  {
+   "page": "docs/image-processing.html",
+   "pageTitle": "Image Processing",
+   "section": "Requirements and installation",
+   "id": "requirements-and-installation",
+   "url": "docs/image-processing.html#requirements-and-installation",
+   "text": "Requirements and installation Install MedICS and the extension in the same Python environment. In MedICS, use Extensions > Manager to install and load Image Processing, then open it from the activity bar or the Extensions menu. Alternatively install medics-ext-image-processing in the MedICS environment and restart MedICS."
+  },
+  {
+   "page": "docs/image-processing.html",
+   "pageTitle": "Image Processing",
+   "section": "Quick start",
+   "id": "quick-start",
+   "url": "docs/image-processing.html#quick-start",
+   "text": "Quick start Open Image Processing , select File > Load file , and choose a 2-D image. Alternatively select Load WS and choose a compatible workspace variable. Open Filtering > Gaussian Blur , adjust its parameters, and inspect the preview. Select OK to apply or Cancel to restore the committed image. For a stack, select Current frame or All frames when asked. Navigate through the resulting frames to check the effect. Select a previous item in History to inspect it. Use File > Save WS to send the current result to the workspace, or File > Save to File to write it to disk."
+  },
+  {
+   "page": "docs/image-processing.html",
+   "pageTitle": "Image Processing",
+   "section": "Worked example: smooth and save a test image",
+   "id": "worked-example-smooth-and-save-a-test-image",
+   "url": "docs/image-processing.html#worked-example-smooth-and-save-a-test-image",
+   "text": "Worked example: smooth and save a test image This example uses a synthetic 512 x 512 grayscale image with a circle, a square, and a diagonal line. Download the image and save it locally before starting. It contains no patient data. Open Image Processing and choose File > Load file . Select the downloaded image. The canvas displays the shapes and the status bar shows the image dimensions. In Search algorithms , type Gaussian Blur and activate the matching result. Alternatively, open Filtering > Gaussian Blur . Set sigma to 1.0000 . The preview updates as you adjust the slider or numeric field. "
+  },
+  {
+   "page": "docs/image-processing.html",
+   "pageTitle": "Image Processing",
+   "section": "Window and controls",
+   "id": "window-and-controls",
+   "url": "docs/image-processing.html#window-and-controls",
+   "text": "Window and controls The top toolbar contains file actions, algorithm categories, ROI tools and other actions. The image is displayed in the central canvas. The right column contains Search algorithms , Results and History . A status bar reports the loaded data, operation and processing progress. Narrow windows place additional toolbar buttons under ... (More tools). Element Function File > Load file Read a 2-D image or 3-D volume from disk. File > Load WS Select an array-like variable from the MedICS workspace. File > Save WS Send the current result to the workspace as a MedImage. Choose a mea"
+  },
+  {
+   "page": "docs/image-processing.html",
+   "pageTitle": "Image Processing",
+   "section": "Algorithm menus",
+   "id": "algorithm-menus",
+   "url": "docs/image-processing.html#algorithm-menus",
+   "text": "Algorithm menus Category Examples and purpose Filtering Gaussian, median, mean, bilateral and unsharp mask for smoothing or sharpening. Denoising Despeckle, non-local means, total variation, wavelet and noise operations. Transforms Flip, rotation, scale, padding, projection and frequency-domain transforms. Morphology Erode, dilate, open, close, fill holes, skeleton and distance operations. Enhancement Normalize, invert, gamma, histogram equalization, CLAHE and background subtraction. Math Arithmetic and pixel-wise functions, including logical mask operations. Features and Edge Feature filters "
+  },
+  {
+   "page": "docs/image-processing.html",
+   "pageTitle": "Image Processing",
+   "section": "Parameters, preview and frame scope",
+   "id": "parameters-preview-and-frame-scope",
+   "url": "docs/image-processing.html#parameters-preview-and-frame-scope",
+   "text": "Parameters, preview and frame scope An operation with parameters opens a dialog containing the relevant numeric controls, choices or checkboxes. Changing a parameter updates the preview where supported. The dialog reports preview progress or failure. OK accepts the parameters; Cancel restores the previously committed image. On a stack, this preview shows the selected frame. For frame-by-frame operations, after accepting the parameters choose Current frame , All frames , or Cancel . Processing all frames may take longer; watch the status bar. To compare smoothing strengths, load an image, choos"
+  },
+  {
+   "page": "docs/image-processing.html",
+   "pageTitle": "Image Processing",
+   "section": "Display and navigation",
+   "id": "display-and-navigation",
+   "url": "docs/image-processing.html#display-and-navigation",
+   "text": "Display and navigation Use the frame controls below a stack to inspect individual slices. Under Analysis , Histogram shows or hides the colormap and intensity histogram. Right profile displays the sum of each image row; Bottom profile displays the sum of each image column. These are display aids, so record processing parameters and inspect the saved data separately when comparing images."
+  },
+  {
+   "page": "docs/image-processing.html",
+   "pageTitle": "Image Processing",
+   "section": "Draw and measure an ROI",
+   "id": "draw-and-measure-an-roi",
+   "url": "docs/image-processing.html#draw-and-measure-an-roi",
+   "text": "Draw and measure an ROI Load an image and click ROI . Select a tool in the floating palette. Place a Point with a click. Drag to draw a Line , Rectangle , Rotated rectangle or Ellipse . For Points , Polyline and Polygon , click successive positions and finish with Enter or a double-click. The rotated rectangle's rotation handle is not interactive in this version. Right-click the completed ROI and choose an available measurement. Options depend on the ROI geometry and include area, perimeter, distance and intensity statistics. Review the value and unit in Results . Right-click the table and cho"
+  },
+  {
+   "page": "docs/image-processing.html",
+   "pageTitle": "Image Processing",
+   "section": "History and outputs",
+   "id": "history-and-outputs",
+   "url": "docs/image-processing.html#history-and-outputs",
+   "text": "History and outputs Each applied operation adds a history snapshot. Click a step to review that state. Its context menu can send the snapshot to the workspace or save it to a file. Remove removes that step and all following results, so save any result you need first. Reset restores the original input and clears processing history. Results exported to the workspace or disk are separate from this in-session history."
+  },
+  {
+   "page": "docs/image-processing.html",
+   "pageTitle": "Image Processing",
+   "section": "Custom processing",
+   "id": "custom-processing",
+   "url": "docs/image-processing.html#custom-processing",
+   "text": "Custom processing Choose Custom to open the Python editor. Give the operation a name and define process(image, **params) returning an ndarray or MedImage. Test executes the function on the current test image and reports the output shape or an error; OK accepts the code and Cancel closes the dialog. Custom code executes locally, so use code you trust. Verify the shape, type and calibration of its output before further analysis."
+  },
+  {
+   "page": "docs/image-processing.html",
+   "pageTitle": "Image Processing",
+   "section": "Troubleshooting",
+   "id": "troubleshooting",
+   "url": "docs/image-processing.html#troubleshooting",
+   "text": "Troubleshooting Symptom What to check No image appears Load a supported image or workspace variable first; check the status message. An operation or preview fails Read the displayed error, check that the operation supports the input and parameters, and try a simpler image or setting. Only one slice changes For a frame-by-frame operation, choose All frames in the scope dialog. Preview itself shows the current frame. A toolbar button is missing Widen the window or open ... . Measurement units are unexpected Check the input image's spatial calibration and the unit shown in Results. Earlier result"
+  },
+  {
+   "page": "docs/image-registration.html",
+   "pageTitle": "Image Registration",
+   "section": "Overview",
+   "id": "overview",
+   "url": "docs/image-registration.html#overview",
+   "text": "Overview Image Registration aligns images on a shared canvas. Import images, inspect their overlap, estimate a transform from feature points or a deformation field, and export the result. Work can be saved as a project for later review."
+  },
+  {
+   "page": "docs/image-registration.html",
+   "pageTitle": "Image Registration",
+   "section": "Open and start a project",
+   "id": "open-and-start-a-project",
+   "url": "docs/image-registration.html#open-and-start-a-project",
+   "text": "Open and start a project Install and load Image Registration in the MedICS extension manager, then open it from the activity bar. The host must provide its registration and image engines. The workspace has a toolbar at the top, a project and image list on the left, a shared canvas in the center, and controls and log on the right. Control Purpose Import file Load input data into the current project. New project , Open project , Save project Create, reopen or retain a project and its state. Export Result Export the resulting image or composite. Review the destination and output geometry. Quick R"
+  },
+  {
+   "page": "docs/image-registration.html",
+   "pageTitle": "Image Registration",
+   "section": "Example: align two overlapping images",
+   "id": "example-align-two-overlapping-images",
+   "url": "docs/image-registration.html#example-align-two-overlapping-images",
+   "text": "Example: align two overlapping images Create a project and use Import file to load two images containing common features. Add them to the canvas and select the image to adjust. Select both images on the canvas, or leave fewer than two selected to use all loaded images. The first image in the chosen group is the reference. Choose a feature detector such as ORB , set the maximum number of points per detection pass, and click Detect . Enable Show points to inspect them. Click Pair points , inspect the proposed pairs, then choose Run registration in the feature-points section. Use Undo if the resu"
+  },
+  {
+   "page": "docs/image-registration.html",
+   "pageTitle": "Image Registration",
+   "section": "Worked example: register a translated image",
+   "id": "worked-example-register-a-translated-image",
+   "url": "docs/image-registration.html#worked-example-register-a-translated-image",
+   "text": "Worked example: register a translated image Download the synthetic fixed image and moving image . Both are 512 x 512 grayscale images with artificial features. The moving image was shifted 18 pixels right and 12 pixels down; these are test images, not clinical data. Open Image Registration and choose Import file once for each image. The imported datasets appear in the left list. Right-click the fixed image and select Add to workspace , then do the same for the moving image. The first item added is the fixed reference; the second is moving. The images initially appear side by side on the canvas"
+  },
+  {
+   "page": "docs/image-registration.html",
+   "pageTitle": "Image Registration",
+   "section": "Deformation and troubleshooting",
+   "id": "deformation-and-troubleshooting",
+   "url": "docs/image-registration.html#deformation-and-troubleshooting",
+   "text": "Deformation and troubleshooting The deformation-field section offers a separate registration step, including an optical-flow option. Run it after checking the input and review local distortions carefully. Undo restores the prior state for that operation. If detection yields few points, try another detector or input with better contrast and overlap. If registration is unavailable, check that the installed MedICS includes the required core engines and any selected optional backend. Save a project before experimenting with multiple alternatives."
+  },
+  {
+   "page": "docs/image-registration.html",
+   "pageTitle": "Image Registration",
+   "section": "Feature point controls",
+   "id": "feature-point-controls",
+   "url": "docs/image-registration.html#feature-point-controls",
+   "text": "Feature point controls Control Function Detector and max Select SIFT, FAST, ORB, SURF, Harris or BRISK and set the maximum points for one detection pass. Availability depends on the installed backend. Detect Detect features on the relevant images; previously stored detections can be reused. Clear Clear detected points. Use it before a fresh detection when changing the method. Show points / Points Show or hide detected features and inspect their count. Pair points / Pairs Match features between reference and moving images; the checkbox shows or hides pair lines and reports the count. Run regist"
+  },
+  {
+   "page": "docs/image-registration.html",
+   "pageTitle": "Image Registration",
+   "section": "Canvas and context menu",
+   "id": "canvas-and-context-menu",
+   "url": "docs/image-registration.html#canvas-and-context-menu",
+   "text": "Canvas and context menu Use the canvas to inspect the common coordinate system. Right-click the canvas for View All , Select all and Background... . Right-click an image for stacking order actions, Rotate , Resize and Deformation Field . These modes alter the selected item's placement or deformation. Review the image boundary and overlap after a manual edit, then save the project if you need to continue later."
+  },
+  {
+   "page": "docs/image-registration.html",
+   "pageTitle": "Image Registration",
+   "section": "Example: retry a feature fit",
+   "id": "example-retry-a-feature-fit",
+   "url": "docs/image-registration.html#example-retry-a-feature-fit",
+   "text": "Example: retry a feature fit Import two overlapping images and place both on the canvas. Select the two images and confirm which is treated as the reference. Choose ORB , click Detect , then Pair points . Check the point and pair counts and inspect the pair lines. Run registration. Compare alignment at several image locations. If the fit is poor, click Undo , clear points, change the detector or point limit, and repeat. Choose the fusion mode for the intended export. Save the project and export the result, checking the geometry and visual alignment."
+  },
+  {
+   "page": "docs/oct-octa-enhancement.html",
+   "pageTitle": "OCT/OCTA Enhancement",
+   "section": "Overview",
+   "id": "overview",
+   "url": "docs/oct-octa-enhancement.html#overview",
+   "text": "Overview OCT/OCTA Enhancement restores a volume or interpolates additional B-frames. OCT enhancement and OCTA enhancement use separate tabs and model paths. The two image panels allow comparison of the original and current result."
+  },
+  {
+   "page": "docs/oct-octa-enhancement.html",
+   "pageTitle": "OCT/OCTA Enhancement",
+   "section": "Open and load",
+   "id": "open-and-load",
+   "url": "docs/oct-octa-enhancement.html#open-and-load",
+   "text": "Open and load Install and load the extension using the MedICS extension manager, then open OctOctaEnhancement from the activity bar. Select the OCT or OCTA tab, choose a suitable volume with the ... file button, and wait for it to load. Select Device as AUTO, GPU or CPU according to the available runtime and hardware."
+  },
+  {
+   "page": "docs/oct-octa-enhancement.html",
+   "pageTitle": "OCT/OCTA Enhancement",
+   "section": "Interface controls",
+   "id": "interface-controls",
+   "url": "docs/oct-octa-enhancement.html#interface-controls",
+   "text": "Interface controls Element Function OCT enhancement / OCTA enhancement Choose the data type and corresponding processing tab. File field and ... Specify or browse for the input volume. Restoration Run the restoration model on the volume selected by Input . Interpolation and multiplier Densify the B-frame sequence, with factors from 2X to 8X. Input Original uses the left-panel volume. Enhanced uses the current right-panel result, allowing operations to be chained. Reset beside Input Clear the right-panel result and return Input to Original. Save Save a result to a file. Send to workspace Transf"
+  },
+  {
+   "page": "docs/oct-octa-enhancement.html",
+   "pageTitle": "OCT/OCTA Enhancement",
+   "section": "Example: restore and interpolate",
+   "id": "example-restore-and-interpolate",
+   "url": "docs/oct-octa-enhancement.html#example-restore-and-interpolate",
+   "text": "Example: restore and interpolate Select OCT enhancement , load an OCT volume, and select AUTO in Device. Click Restoration , wait for completion and scroll through several frames to compare the result with the original. Set Input to Enhanced , choose an interpolation factor such as 2X , and click Interpolation . This applies interpolation to the restored right-panel result. Leaving Input set to Original starts from the original volume instead. Inspect several original and inserted frames. Save the result or send it to the workspace under a new name. Keep the original data and record the proces"
+  },
+  {
+   "page": "docs/oct-octa-enhancement.html",
+   "pageTitle": "OCT/OCTA Enhancement",
+   "section": "Choose input and build an operation chain",
+   "id": "choose-input-and-build-an-operation-chain",
+   "url": "docs/oct-octa-enhancement.html#choose-input-and-build-an-operation-chain",
+   "text": "Choose input and build an operation chain Each tab maintains its original input and its own enhanced result. Both Restoration and Interpolation use the choice in Input : Original starts from the loaded left-panel volume and replaces the existing right-panel operation chain with the new result. Use it to compare alternative settings against the same input. Enhanced uses the current right-panel result. Use this to apply interpolation after restoration, or restoration after interpolation. If no enhanced result exists, the original volume is used. The right-panel title lists the applied operations"
+  },
+  {
+   "page": "docs/oct-octa-enhancement.html",
+   "pageTitle": "OCT/OCTA Enhancement",
+   "section": "Interpolation factor and frame navigation",
+   "id": "interpolation-factor-and-frame-navigation",
+   "url": "docs/oct-octa-enhancement.html#interpolation-factor-and-frame-navigation",
+   "text": "Interpolation factor and frame navigation Choose a factor from 2X through 8X. For an input of Z frames and multiplier M, the interpolated result has (Z - 1) * M + 1 frames. For example, 10 input B-scans at 2X produce 19 frames. The frame slider navigates the displayed positions; inspect both original and generated frames across the stack. Interpolated frames are model estimates, not newly acquired data."
+  },
+  {
+   "page": "docs/oct-octa-enhancement.html",
+   "pageTitle": "OCT/OCTA Enhancement",
+   "section": "Save and transfer results",
+   "id": "save-and-transfer-results",
+   "url": "docs/oct-octa-enhancement.html#save-and-transfer-results",
+   "text": "Save and transfer results After an operation completes, Save writes the enhanced result. The save dialog offers TIFF, MAT, MED, MedImage bundles, NumPy and PNG image sequences. Choose a format suited to the next step and inspect the written data and calibration. PNG output requires integer image encoding and may be scaled from floating-point data, so use an appropriate volume format when exact numerical values matter. Send to workspace creates a workspace variable for the enhanced OCT or OCTA result. It is unavailable as a meaningful transfer until a result exists. The operation chain supplies"
+  },
+  {
+   "page": "docs/oct-octa-enhancement.html",
+   "pageTitle": "OCT/OCTA Enhancement",
+   "section": "Troubleshooting",
+   "id": "troubleshooting",
+   "url": "docs/oct-octa-enhancement.html#troubleshooting",
+   "text": "Troubleshooting Symptom Check A later operation appears to ignore the earlier result Set Input to Enhanced before running it. Original deliberately starts again from the loaded input. Save or Send reports no enhanced data Run Restoration or Interpolation successfully first. The image looks too dark or bright Adjust the histogram/display range or use the view's Reset . This changes display rather than rerunning the model. GPU is unavailable Inspect available devices and select CPU; ensure the ONNX runtime and GPU libraries are compatible when GPU execution is required. Output dimensions are une"
+  },
+  {
+   "page": "docs/oct-octa-enhancement.html",
+   "pageTitle": "OCT/OCTA Enhancement",
+   "section": "Worked example: interpolate a synthetic stack",
+   "id": "worked-example-interpolate-a-synthetic-stack",
+   "url": "docs/oct-octa-enhancement.html#worked-example-interpolate-a-synthetic-stack",
+   "text": "Worked example: interpolate a synthetic stack Download the synthetic TIFF stack , containing 32 grayscale frames of 128 x 128 pixels. This geometric test object is not an OCT scan and is intended to demonstrate controls and output dimensions only. Open OCT enhancement and use ... to load the stack. Both panes initially show the original frame; the frame indicator runs from 0 to 31. Set Input to Original , select 2X , and click Interpolation . Wait for the status to report that interpolation has finished. The output pane is labeled Interpolation[2X] , and the frame indicator now runs from 0 to "
+  },
+  {
+   "page": "docs/oct-viewer.html",
+   "pageTitle": "MedICS Extension: OCT / OCTA Viewer",
+   "section": "Overview",
+   "id": "overview",
+   "url": "docs/oct-viewer.html#overview",
+   "text": "Overview The extension opens an OCTAnalyzer tab in MedICS with a side panel for data I/O and a linked multi-pane viewer: Pane What it shows Left B-scan Fast-scan (B-scan) OCT, with optional OCTA overlay and layer curves Right B-scan Orthogonal (slow-scan / C-scan direction) OCT and OCTA En-face OCT Projection of the current slab from the structural volume En-face OCTA Projection of the same slab from the flow volume Crosshairs stay synchronized: moving the indicator on an en-face map updates both B-scans, and moving the mouse on a B-scan reports the matching location on the en-face maps. Proce"
+  },
+  {
+   "page": "docs/oct-viewer.html",
+   "pageTitle": "MedICS Extension: OCT / OCTA Viewer",
+   "section": "Requirements",
+   "id": "requirements",
+   "url": "docs/oct-viewer.html#requirements",
+   "text": "Requirements Python 3.11 or later"
+  },
+  {
+   "page": "docs/oct-viewer.html",
+   "pageTitle": "MedICS Extension: OCT / OCTA Viewer",
+   "section": "Installation",
+   "id": "installation",
+   "url": "docs/oct-viewer.html#installation",
+   "text": "Installation pip install medics-ext-oct-viewer Then start MedICS: medics # or python -m medics Open OCTAnalyzer from the Extensions menu. The viewer appears in a MedICS tab."
+  },
+  {
+   "page": "docs/oct-viewer.html",
+   "pageTitle": "MedICS Extension: OCT / OCTA Viewer",
+   "section": "Supported files",
+   "id": "supported-files",
+   "url": "docs/oct-viewer.html#supported-files",
+   "text": "Supported files You can load OCT, OCTA, and segmentation independently. Matching pairs are detected by filename suffix (see Paired files ). Role Typical extensions OCT (structure) .foct , .oct , .dcm , .img , .mat , .med OCTA (flow) .ssada , .octa , .dcm , .img , .mat , .med Segmentation .json , .dcm , .mat , .med (names such as seg.mat , _seg.mat , segmentation.dcm ) Vendor-style names such as cube_z.img / FlowCube_z.img and structural.dcm / flow.dcm are recognized as OCT / OCTA pairs. A volume is expected as a 3-D array (frames, depth, width) . Segmentation is a set of per-B-scan layer curve"
+  },
+  {
+   "page": "docs/oct-viewer.html",
+   "pageTitle": "MedICS Extension: OCT / OCTA Viewer",
+   "section": "Window layout",
+   "id": "window-layout",
+   "url": "docs/oct-viewer.html#window-layout",
+   "text": "Window layout The left side panel has three data-source tabs, then frame / transform controls. The slab list sits below the transforms and drives the en-face maps. Workspace — pick arrays already in the MedICS workspace. File — browse or drop files from disk. Transfer — push loaded OCT, OCTA, or segmentation into the workspace under a name you choose. The Analyzer checkboxes below Flatten show or hide OCT, OCTA, Thickness, retinal fluid, Drusen, Geographic Atrophy, Vessel Density, Nonperfusion area, Skeleton, and Fractal Dimension panels. Only OCT and OCTA are enabled initially. Hover over the"
+  },
+  {
+   "page": "docs/oct-viewer.html",
+   "pageTitle": "MedICS Extension: OCT / OCTA Viewer",
+   "section": "Load data",
+   "id": "load-data",
+   "url": "docs/oct-viewer.html#load-data",
+   "text": "Load data"
+  },
+  {
+   "page": "docs/oct-viewer.html",
+   "pageTitle": "MedICS Extension: OCT / OCTA Viewer",
+   "section": "From the workspace",
+   "id": "from-the-workspace",
+   "url": "docs/oct-viewer.html#from-the-workspace",
+   "text": "From the workspace Open the Workspace tab. Choose OCT, OCTA, and/or Segment from the dropdowns. Click the refresh button if you just imported variables in MedICS. The viewer updates as soon as a valid array is selected. You can also drag a variable from the MedICS variables panel onto the window ( ws.variable_name ). Volumes load as OCT/OCTA; curve dictionaries load as segmentation (you will be asked to confirm)."
+  },
+  {
+   "page": "docs/oct-viewer.html",
+   "pageTitle": "MedICS Extension: OCT / OCTA Viewer",
+   "section": "From files",
+   "id": "from-files",
+   "url": "docs/oct-viewer.html#from-files",
+   "text": "From files Open the File tab. Click the folder button next to OCT , OCTA , or Segment , or type / drop a path into the corresponding field. Uncheck the OCTA checkbox if you only want structural OCT. Click Load Data . You can drop a file onto a path field, onto Load Data , or onto the window: Known OCT / OCTA / segmentation suffixes load immediately. A .mat or .med file that contains several arrays opens a picker so you can assign OCT , OCTA , and Segment keys. Any other suffix asks whether to treat the file as OCT, OCTA, or segmentation."
+  },
+  {
+   "page": "docs/oct-viewer.html",
+   "pageTitle": "MedICS Extension: OCT / OCTA Viewer",
+   "section": "Custom readers",
+   "id": "custom-readers",
+   "url": "docs/oct-viewer.html#custom-readers",
+   "text": "Custom readers Click setting... on the File tab to point at a Python file or folder of loader functions. Assign a function to OCT, OCTA, and/or segmentation, or leave default to use the built-in readers. This is useful for proprietary or lab-specific formats."
+  },
+  {
+   "page": "docs/oct-viewer.html",
+   "pageTitle": "MedICS Extension: OCT / OCTA Viewer",
+   "section": "Paired files",
+   "id": "paired-files",
+   "url": "docs/oct-viewer.html#paired-files",
+   "text": "Paired files When you load an OCT file, a sibling OCTA file with the paired suffix is looked up automatically (for example .foct ↔ .ssada , oct.dcm ↔ octa.dcm ). The same idea applies to segmentation files named *seg.mat , *_seg.mat , *segmentation.dcm , and similar."
+  },
+  {
+   "page": "docs/oct-viewer.html",
+   "pageTitle": "MedICS Extension: OCT / OCTA Viewer",
+   "section": "Worked example: browse and transfer a synthetic stack",
+   "id": "worked-example-browse-and-transfer-a-synthetic-stack",
+   "url": "docs/oct-viewer.html#worked-example-browse-and-transfer-a-synthetic-stack",
+   "text": "Worked example: browse and transfer a synthetic stack Download the synthetic TIFF stack . It contains 32 frames of 128 x 128 pixels and depicts a geometric object, not retinal anatomy. No OCTA volume or layer segmentation is included. Import the TIFF as a three-dimensional variable into the MedICS workspace. For example, in Volume Viewer select File > Load Volume... , then use the volume card's Save to Workspace button and name the variable synthetic_volume . The workspace should show shape (32, 128, 128) and type uint8 . Open OCTAnalyzer , choose the Workspace tab, press the refresh button ne"
+  },
+  {
+   "page": "docs/oct-viewer.html",
+   "pageTitle": "MedICS Extension: OCT / OCTA Viewer",
+   "section": "Navigate the volume",
+   "id": "navigate-the-volume",
+   "url": "docs/oct-viewer.html#navigate-the-volume",
+   "text": "Navigate the volume"
+  },
+  {
+   "page": "docs/oct-viewer.html",
+   "pageTitle": "MedICS Extension: OCT / OCTA Viewer",
+   "section": "Frame control",
+   "id": "frame-control",
+   "url": "docs/oct-viewer.html#frame-control",
+   "text": "Frame control Frame spin box: current B-scan index (1-based in the UI). Up / Down (while a viewer pane is focused): previous / next B-scan. Left / Right : jump 10 B-scans at a time."
+  },
+  {
+   "page": "docs/oct-viewer.html",
+   "pageTitle": "MedICS Extension: OCT / OCTA Viewer",
+   "section": "Linked crosshairs",
+   "id": "linked-crosshairs",
+   "url": "docs/oct-viewer.html#linked-crosshairs",
+   "text": "Linked crosshairs Click or drag the crosshair on an en-face map to choose the B-scan (horizontal line) and A-scan (vertical line). Move the mouse over a B-scan to see the matching point on both en-face maps and the intensity in the status bar."
+  },
+  {
+   "page": "docs/oct-viewer.html",
+   "pageTitle": "MedICS Extension: OCT / OCTA Viewer",
+   "section": "Zoom and pan",
+   "id": "zoom-and-pan",
+   "url": "docs/oct-viewer.html#zoom-and-pan",
+   "text": "Zoom and pan Standard image-viewer gestures apply in each pane (scroll to zoom, drag to pan). Use transpose on an en-face map if the fast/slow axes look swapped."
+  },
+  {
+   "page": "docs/oct-viewer.html",
+   "pageTitle": "MedICS Extension: OCT / OCTA Viewer",
+   "section": "Hide panes",
+   "id": "hide-panes",
+   "url": "docs/oct-viewer.html#hide-panes",
+   "text": "Hide panes Use the collapse buttons next to the en-face OCT and OCTA maps to hide one projection and give more space to the other. B-scan docks can be resized by dragging the splitters."
+  },
+  {
+   "page": "docs/oct-viewer.html",
+   "pageTitle": "MedICS Extension: OCT / OCTA Viewer",
+   "section": "En-face slabs",
+   "id": "en-face-slabs",
+   "url": "docs/oct-viewer.html#en-face-slabs",
+   "text": "En-face slabs En-face images are projections of all voxels between an upper and lower boundary. Pick a preset on the slab panel, or edit the custom formula."
+  },
+  {
+   "page": "docs/oct-viewer.html",
+   "pageTitle": "MedICS Extension: OCT / OCTA Viewer",
+   "section": "Presets",
+   "id": "presets",
+   "url": "docs/oct-viewer.html#presets",
+   "text": "Presets Group Slabs Regions Vitreous, Retina, Inner, Outer, Choroid Vascular (OCTA) SVC, DVC, NFLP, GCLP, ICP, DCP Layers NFL, GCIPL, INL, OPL, ONL, EZ, IZ, RPE Choroid CC, Sattler, Haller Retina (ILM → EZ) is selected by default. Each preset is a linear combination of two layer surfaces plus a pixel offset, for example: upper = 1.0 × ILM + 0.0 × ILM + 0 lower = 1.0 × EZ + 0.0 × ILM + 0 You can mix two layers (ratios need not sum to 1) and shift the surface in depth with the + offset spin boxes. Sidebar choices set the global slab and B-scan overlay. A panel follows that slab until its own sla"
+  },
+  {
+   "page": "docs/oct-viewer.html",
+   "pageTitle": "MedICS Extension: OCT / OCTA Viewer",
+   "section": "Projection mode",
+   "id": "projection-mode",
+   "url": "docs/oct-viewer.html#projection-mode",
+   "text": "Projection mode For each en-face map independently: Mode Meaning Mean Average intensity in the slab (default for OCT) Maximum Maximum intensity (default for OCTA) Minimum Minimum intensity Thickness Slab thickness in millimetres"
+  },
+  {
+   "page": "docs/oct-viewer.html",
+   "pageTitle": "MedICS Extension: OCT / OCTA Viewer",
+   "section": "Contrast and colormap",
+   "id": "contrast-and-colormap",
+   "url": "docs/oct-viewer.html#contrast-and-colormap",
+   "text": "Contrast and colormap Each pane has a color bar and low/high spin boxes. Controls use the finite range of the current image or metric; Vessel Density uses 0 to 1, and the Thickness analyzer uses 0 to 0.5 mm in 0.05 mm steps. The displayed color bar reflects the underlying values. Click the color bar to choose a colormap (grayscale for OCT, the MedICS angiography map — black → red → yellow → white — for OCTA by default). Adjust the range to brighten faint vessels or compress bright vitreous."
+  },
+  {
+   "page": "docs/oct-viewer.html",
+   "pageTitle": "MedICS Extension: OCT / OCTA Viewer",
+   "section": "Layer overlay",
+   "id": "layer-overlay",
+   "url": "docs/oct-viewer.html#layer-overlay",
+   "text": "Layer overlay If segmentation is loaded, the named curves are drawn on both B-scans. The same surfaces define slab boundaries for en-face projection."
+  },
+  {
+   "page": "docs/oct-viewer.html",
+   "pageTitle": "MedICS Extension: OCT / OCTA Viewer",
+   "section": "Layer names",
+   "id": "layer-names",
+   "url": "docs/oct-viewer.html#layer-names",
+   "text": "Layer names # Name Typical anatomy 1 PVD Posterior vitreous detachment 2 ILM Inner limiting membrane 3 NFLGCL NFL / GCL 4 GCLIPL GCL / IPL 5 IPLINL IPL / INL 6 INLOPL INL / OPL 7 OPLONL OPL / ONL 8 ELM External limiting membrane 9 EZ Ellipsoid zone 10 EZIZ EZ / IZ 11 IZRPE IZ / RPE 12 RPEBM RPE / Bruch’s membrane 13 SATHAL Sattler / Haller 14 CHOROID Choroid outer boundary If no segmentation file is provided, empty curves are created so you can still use depth ROI and (limited) slab controls. Flattening to RPE-BM needs a valid RPEBM surface. Layer segmentation itself is a separate extension ( "
+  },
+  {
+   "page": "docs/oct-viewer.html",
+   "pageTitle": "MedICS Extension: OCT / OCTA Viewer",
+   "section": "Transforms",
+   "id": "transforms",
+   "url": "docs/oct-viewer.html#transforms",
+   "text": "Transforms The Data Transform group applies to the currently loaded volumes. Control What it does Flatten None , Fitting , or RPE-BM . Fitting / RPE-BM axially flatten the retina (and OCTA, if loaded) so en-face slabs follow anatomy. RPE-BM uses the RPEBM curve. Permute Reorder axes ( 0,1,2 is frames, depth, width). Use this when a vendor volume is stored in a different order. Flip Axis None , Left-Right , or Up-Down . ROI Top and bottom depth indices. Auto estimates a retina-containing band so projections ignore empty vitreous/sclera. Flattening can take a few seconds on large volumes; a prog"
+  },
+  {
+   "page": "docs/oct-viewer.html",
+   "pageTitle": "MedICS Extension: OCT / OCTA Viewer",
+   "section": "Scan resolution",
+   "id": "scan-resolution",
+   "url": "docs/oct-viewer.html#scan-resolution",
+   "text": "Scan resolution Click Update data resolution to set: scan width and height in millimetres axial (depth) sampling in millimetres per pixel Lateral pixel size is computed from scan size ÷ number of A-scans / B-scans. The initial axial sampling is 0.003 mm/pixel ; enter the acquisition-specific value. Axial resolution is a device specification — use the help button in the dialog if you are unsure. Correct calibration matters if you later quantify thickness or export to other MedICS tools. Thickness maps display millimetres; ETDRS thickness metrics are reported in micrometres."
+  },
+  {
+   "page": "docs/oct-viewer.html",
+   "pageTitle": "MedICS Extension: OCT / OCTA Viewer",
+   "section": "Send data to the workspace",
+   "id": "send-data-to-the-workspace",
+   "url": "docs/oct-viewer.html#send-data-to-the-workspace",
+   "text": "Send data to the workspace On the Transfer tab: Optionally rename the variables ( oct_data , octa_data , seg_data by default). Names must be valid Python identifiers. Click >> next to OCT, OCTA, or Segment. The arrays appear in the MedICS workspace and in the Workspace dropdowns after refresh. Use this to hand volumes to other extensions (layer segmentation, quantification, custom scripts)."
+  },
+  {
+   "page": "docs/oct-viewer.html",
+   "pageTitle": "MedICS Extension: OCT / OCTA Viewer",
+   "section": "Typical workflows",
+   "id": "typical-workflows",
+   "url": "docs/oct-viewer.html#typical-workflows",
+   "text": "Typical workflows"
+  },
+  {
+   "page": "docs/oct-viewer.html",
+   "pageTitle": "MedICS Extension: OCT / OCTA Viewer",
+   "section": "Review a paired OCT / OCTA cube",
+   "id": "review-a-paired-oct-octa-cube",
+   "url": "docs/oct-viewer.html#review-a-paired-oct-octa-cube",
+   "text": "Review a paired OCT / OCTA cube Drop the .foct (or .oct / DICOM) file onto Load Data . Confirm OCTA was auto-filled ( .ssada / .octa / flow.dcm ). Click Load Data . Scroll B-scans with Up/Down . Click the en-face map to jump to a region of interest. Select SVC or DVC and set OCTA projection to Maximum ."
+  },
+  {
+   "page": "docs/oct-viewer.html",
+   "pageTitle": "MedICS Extension: OCT / OCTA Viewer",
+   "section": "Inspect a segmented retina",
+   "id": "inspect-a-segmented-retina",
+   "url": "docs/oct-viewer.html#inspect-a-segmented-retina",
+   "text": "Inspect a segmented retina Load OCT (and OCTA if available). Load the matching *_seg.mat / .json / .med segmentation. Confirm layer curves overlay the B-scans. Choose Retina , NFL , or a custom ILM–RPEBM slab and switch projection to Thickness for a thickness map."
+  },
+  {
+   "page": "docs/oct-viewer.html",
+   "pageTitle": "MedICS Extension: OCT / OCTA Viewer",
+   "section": "Flatten for cleaner en-face maps",
+   "id": "flatten-for-cleaner-en-face-maps",
+   "url": "docs/oct-viewer.html#flatten-for-cleaner-en-face-maps",
+   "text": "Flatten for cleaner en-face maps Load OCT and a segmentation that includes RPEBM . Set Flatten to RPE-BM (or Fitting ). Re-select the slab. Choroid and outer-retina projections usually look more uniform after flattening."
+  },
+  {
+   "page": "docs/oct-viewer.html",
+   "pageTitle": "MedICS Extension: OCT / OCTA Viewer",
+   "section": "Work from the MedICS workspace",
+   "id": "work-from-the-medics-workspace",
+   "url": "docs/oct-viewer.html#work-from-the-medics-workspace",
+   "text": "Work from the MedICS workspace Import or compute volumes in MedICS (Import Data, Jupyter, another extension). Open OCTAnalyzer → Workspace and pick the arrays. After review, use Transfer to write a copy under a new name."
+  },
+  {
+   "page": "docs/oct-viewer.html",
+   "pageTitle": "MedICS Extension: OCT / OCTA Viewer",
+   "section": "Tips",
+   "id": "tips",
+   "url": "docs/oct-viewer.html#tips",
+   "text": "Tips Uncheck OCTA before Load Data if the paired flow file is missing or you only need structure. If B-scans look rotated or the en-face map is stretched, try Permute and transpose on the en-face pane before assuming the file is wrong. Auto ROI is a good first step when vitreous or deep choroid dominates the projection. Drop .med / .mat containers rather than guessing keys — the group picker lists every array in the file. The status bar reports shape as frames × depth × width after load."
+  },
+  {
+   "page": "docs/oct-viewer.html",
+   "pageTitle": "MedICS Extension: OCT / OCTA Viewer",
+   "section": "Troubleshooting",
+   "id": "troubleshooting",
+   "url": "docs/oct-viewer.html#troubleshooting",
+   "text": "Troubleshooting Problem What to try Load Data says invalid path At least one of OCT / OCTA / Segment must be a real file. Empty fields are fine; typo paths are not. OCTA did not appear Check the OCTA checkbox, confirm the paired suffix, or browse the flow file manually. En-face is blank / noise Load or create segmentation, pick a slab that sits on the retina, or run Auto ROI . Flattening often helps. Layers do not match B-scans Check Permute and Flip . Segmentation stores its own permute/flip and is reapplied when you change those controls. Flatten does nothing useful RPE-BM needs a valid RPEB"
+  },
+  {
+   "page": "docs/oct-viewer.html",
+   "pageTitle": "MedICS Extension: OCT / OCTA Viewer",
+   "section": "Vessel skeleton and projection defaults",
+   "id": "vessel-skeleton-and-projection-defaults",
+   "url": "docs/oct-viewer.html#vessel-skeleton-and-projection-defaults",
+   "text": "Vessel skeleton and projection defaults Skeleton thresholds the selected OCTA slab projection, skeletonizes the vessel mask, and removes 2-D 8-connected skeleton components of five pixels or fewer. The remaining native-resolution skeleton is used for its pixel-count metric. Vessel Density and Skeleton default to Maximum projection; Fractal Dimension defaults to Mean . Projection choices are retained when a panel is hidden and reopened during the same viewer session."
+  },
+  {
+   "page": "docs/oct-viewer.html",
+   "pageTitle": "MedICS Extension: OCT / OCTA Viewer",
+   "section": "ETDRS statistics and fractal dimension",
+   "id": "etdrs-statistics-and-fractal-dimension",
+   "url": "docs/oct-viewer.html#etdrs-statistics-and-fractal-dimension",
+   "text": "ETDRS statistics and fractal dimension Each en-face context menu includes ETDRS gride with show gride and export metrics . The grid shows the nine 1/3/6 mm ETDRS sectors and their current values. Values update when the input, slab or projection changes. Transpose and display contrast do not change the measurements. Native OCT/OCTA panels also support repositioning the grid with Draw Center Point . CSV exports contain all nine sectors plus Whole , which includes the entire valid image, including pixels outside the outer ring. Empty/unavailable sectors contain NaN. Set the scan width and height "
+  },
+  {
+   "page": "docs/volume-viewer.html",
+   "pageTitle": "Volume Viewer for MedICS",
+   "section": "Requirements",
+   "id": "requirements",
+   "url": "docs/volume-viewer.html#requirements",
+   "text": "Requirements MedICS (host application) Python 3.11, 3.12, or 3.13 A GPU is recommended. CPU rendering works but is slower on large volumes. Install the extension from PyPI into the same environment as MedICS: pip install medics-ext-volume-viewer Then start MedICS and open Volume Viewer from the extensions menu (Visualization)."
+  },
+  {
+   "page": "docs/volume-viewer.html",
+   "pageTitle": "Volume Viewer for MedICS",
+   "section": "Window layout",
+   "id": "window-layout",
+   "url": "docs/volume-viewer.html#window-layout",
+   "text": "Window layout ┌───────────────────────────────────────────┬─────────────────────┐ │ File | Display | Settings │ Volume Items │ │ Load / snapshot / movie │ search, sort, show │ ├───────────────────────────────────────────┼─────────────────────┤ │ │ │ │ 3D View │ Volume list │ │ (VTK GPU renderer) │ (one card per │ │ │ loaded volume) │ │ │ │ └───────────────────────────────────────────┴─────────────────────┘ Status bar Toolbar (left) — File, Display, and Settings tabs. Volume Items (right of the toolbar) — search, expand/collapse, sort, and show/hide all volumes. 3D View — interactive GPU render"
+  },
+  {
+   "page": "docs/volume-viewer.html",
+   "pageTitle": "Volume Viewer for MedICS",
+   "section": "Load data",
+   "id": "load-data",
+   "url": "docs/volume-viewer.html#load-data",
+   "text": "Load data"
+  },
+  {
+   "page": "docs/volume-viewer.html",
+   "pageTitle": "Volume Viewer for MedICS",
+   "section": "From a file",
+   "id": "from-a-file",
+   "url": "docs/volume-viewer.html#from-a-file",
+   "text": "From a file File → Load Volume… opens a file dialog. Supported formats: Format Extensions NIfTI .nii , .nii.gz NRRD .nrrd MetaImage .mhd , .mha DICOM .dcm TIFF stack .tif , .tiff MATLAB .mat MedICS HDF5 .med OCT / angiography .foct , .octa , .ssada A progress bar appears in the status bar while the file is read. The new volume is added to the list; existing volumes stay loaded."
+  },
+  {
+   "page": "docs/volume-viewer.html",
+   "pageTitle": "Volume Viewer for MedICS",
+   "section": "From an image sequence",
+   "id": "from-an-image-sequence",
+   "url": "docs/volume-viewer.html#from-an-image-sequence",
+   "text": "From an image sequence File → Load Image Sequence… builds one volume from many 2D files. Select PNG, JPEG, TIFF, BMP, GIF, WebP, PPM, or DICOM frames. Files are stacked in natural filename order ( slice_2 before slice_10 ). Multi-page TIFF / GIF files contribute every frame. A DICOM series is read with spacing and origin preserved when possible."
+  },
+  {
+   "page": "docs/volume-viewer.html",
+   "pageTitle": "Volume Viewer for MedICS",
+   "section": "Drag and drop",
+   "id": "drag-and-drop",
+   "url": "docs/volume-viewer.html#drag-and-drop",
+   "text": "Drag and drop Drop onto the Volume Viewer window: Files or folders from the desktop or file manager. The first loadable file in a folder is used. Workspace variables from the MedICS variable tree ( ws.<name> ). 3-D NumPy arrays become volumes."
+  },
+  {
+   "page": "docs/volume-viewer.html",
+   "pageTitle": "Volume Viewer for MedICS",
+   "section": "From the workspace",
+   "id": "from-the-workspace",
+   "url": "docs/volume-viewer.html#from-the-workspace",
+   "text": "From the workspace You can also save a volume back to the workspace with the 📥 button on that volume’s card (see Volume list )."
+  },
+  {
+   "page": "docs/volume-viewer.html",
+   "pageTitle": "Volume Viewer for MedICS",
+   "section": "Worked example: inspect a synthetic volume",
+   "id": "worked-example-inspect-a-synthetic-volume",
+   "url": "docs/volume-viewer.html#worked-example-inspect-a-synthetic-volume",
+   "text": "Worked example: inspect a synthetic volume Download the synthetic TIFF stack . It contains 32 grayscale frames of 128 x 128 pixels with a simple ellipsoid-like object and no patient information. Open Volume Viewer , choose File > Load Volume... , and select the TIFF. The volume appears in the 3D view and a card named example-volume.tif appears on the right. The status bar confirms that it was loaded. On the card, open Mode and select Surface . Leave the threshold at 180 for this example. Left-drag in the 3D view to rotate the object. The stepped surface reflects the discrete input slices; the "
+  },
+  {
+   "page": "docs/volume-viewer.html",
+   "pageTitle": "Volume Viewer for MedICS",
+   "section": "Navigate the 3D view",
+   "id": "navigate-the-3d-view",
+   "url": "docs/volume-viewer.html#navigate-the-3d-view",
+   "text": "Navigate the 3D view Action Control Rotate Left-drag Pan Right-drag Zoom Mouse wheel Context menu Right-click without dragging Right-click menu Default View — reset the camera so all volumes fit in the window. Trackball — show or hide the camera-orientation widget in the corner of the 3D view. Bounding Box — show or hide the scene bounding box. Save Snapshot — same as File → Save Snapshot… . A camera-orientation widget is on by default so you can tell which way the volume is facing."
+  },
+  {
+   "page": "docs/volume-viewer.html",
+   "pageTitle": "Volume Viewer for MedICS",
+   "section": "Volume list",
+   "id": "volume-list",
+   "url": "docs/volume-viewer.html#volume-list",
+   "text": "Volume list Each loaded volume has a card on the right. Header (always visible) Control What it does ⋮⋮ Drag to reorder. Order is the rendering order (later items draw on top). ▼ / ▶ Expand or collapse appearance controls. Name File or variable name. ◉ Show / hide this volume in the 3D view. 📥 Save the current voxel data as a MedICS workspace variable. ❌ Remove the volume from the viewer. List toolbar (above the list) Search — filter cards by name. Expand all / Collapse all — fold every card at once. Sort — load order, name A→Z, name Z→A, or visible first. Show all / Hide all — toggle visibili"
+  },
+  {
+   "page": "docs/volume-viewer.html",
+   "pageTitle": "Volume Viewer for MedICS",
+   "section": "Appearance (per volume)",
+   "id": "appearance-per-volume",
+   "url": "docs/volume-viewer.html#appearance-per-volume",
+   "text": "Appearance (per volume) Expand a card to edit rendering for that volume only."
+  },
+  {
+   "page": "docs/volume-viewer.html",
+   "pageTitle": "Volume Viewer for MedICS",
+   "section": "Threshold and opacity",
+   "id": "threshold-and-opacity",
+   "url": "docs/volume-viewer.html#threshold-and-opacity",
+   "text": "Threshold and opacity Threshold — intensities below this value are treated as transparent. The slider and spin box share a 0–255 scalar range (data is mapped to 8-bit for rendering). Opacity — overall translucency ( 0.01 – 1.0 ). Useful when overlaying several volumes."
+  },
+  {
+   "page": "docs/volume-viewer.html",
+   "pageTitle": "Volume Viewer for MedICS",
+   "section": "Display range",
+   "id": "display-range",
+   "url": "docs/volume-viewer.html#display-range",
+   "text": "Display range Maps original intensities onto the colormap. Set min and max in physical units (for example Hounsfield units). ⚡ Auto — pick a range from data percentiles so dim anatomy is visible without saturating bright voxels. ↺ Reset — restore the full data range. 8-bit masks and label volumes keep their original integer values; they are not stretched to 0–255."
+  },
+  {
+   "page": "docs/volume-viewer.html",
+   "pageTitle": "Volume Viewer for MedICS",
+   "section": "Colormap",
+   "id": "colormap",
+   "url": "docs/volume-viewer.html#colormap",
+   "text": "Colormap Click the colorbar to open the colormap menu (grayscale, CET, and other pyqtgraph maps). Use the color swatch for a single solid color (typical for surfaces and meshes). 🎨 Label colormap — discrete colors for segmentation: presets for 2, 4, 8, or 16 labels Custom… to set the number of labels and pick each color label 0 is background (black / transparent)"
+  },
+  {
+   "page": "docs/volume-viewer.html",
+   "pageTitle": "Volume Viewer for MedICS",
+   "section": "Lighting",
+   "id": "lighting",
+   "url": "docs/volume-viewer.html#lighting",
+   "text": "Lighting Light presets: Preset Typical use flat No shading; fastest preview phong Generic shaded surfaces ct_bone , ct_soft_tissue , ct_lung , ct_abdomen CT mr_t1 , mr_t2 MRI angiography , vessel Vessels ultrasound , pet US / PET scattering , retina , bone Specialized looks Click ☰ for Ambient, Diffuse, Specular, Specular Power, back-face culling, and edge/shadow options. Fine-tune after picking a preset."
+  },
+  {
+   "page": "docs/volume-viewer.html",
+   "pageTitle": "Volume Viewer for MedICS",
+   "section": "Render mode",
+   "id": "render-mode",
+   "url": "docs/volume-viewer.html#render-mode",
+   "text": "Render mode Mode Result Volume GPU ray casting through the voxels (default). Binary Hard threshold as a solid mask. Slice A single cutting plane through the volume. Surface Semi-transparent isosurface (ChimeraX-style compositing). Mesh Extracted mesh with lighting. Surface (Opaque) / Mesh (Opaque) Same geometry, fully opaque. Step ( 1 – 64 ) downsamples before isosurface / mesh / binary extraction. Higher steps are faster and coarser. Default is 2 ."
+  },
+  {
+   "page": "docs/volume-viewer.html",
+   "pageTitle": "Volume Viewer for MedICS",
+   "section": "Blend mode",
+   "id": "blend-mode",
+   "url": "docs/volume-viewer.html#blend-mode",
+   "text": "Blend mode Applies mainly to Volume mode: Mode Result composite Standard alpha compositing (default). mip Maximum intensity projection. minip Minimum intensity projection. average Mean intensity along the ray. additive Intensities add (bright overlays). opaque Treat samples as opaque. alpha Alpha blending. When several volumes share a multi-volume pipeline, some blend modes may fall back to composite."
+  },
+  {
+   "page": "docs/volume-viewer.html",
+   "pageTitle": "Volume Viewer for MedICS",
+   "section": "Clipping",
+   "id": "clipping",
+   "url": "docs/volume-viewer.html#clipping",
+   "text": "Clipping Each volume has independent clip widgets. Enable one or more, then drag in the 3D view. Widget What it does Plane One cutting plane. Drag the plane to move it; rotate the handles to change orientation. Box Axis-aligned crop. Drag each face along its own axis. Cube Freely rotatable crop box. Drag handles to rotate, translate, or scale. ↺ next to each option resets that widget to the full volume. ◉ hides the widget geometry while keeping the clip in effect (useful for snapshots and movies). Clip state is stored per camera-path anchor, so movies can animate crops."
+  },
+  {
+   "page": "docs/volume-viewer.html",
+   "pageTitle": "Volume Viewer for MedICS",
+   "section": "Axis transforms",
+   "id": "axis-transforms",
+   "url": "docs/volume-viewer.html#axis-transforms",
+   "text": "Axis transforms Flip or swap voxel axes without reloading: Flip X / Y / Z — reverse that dimension. Swap XY / XZ / YZ — exchange two axes (reorient to RAS / LPS, etc.). Transforms apply to the data currently in the viewer. Save to the workspace (📥) if you want the reoriented array elsewhere in MedICS."
+  },
+  {
+   "page": "docs/volume-viewer.html",
+   "pageTitle": "Volume Viewer for MedICS",
+   "section": "Overlay several volumes",
+   "id": "overlay-several-volumes",
+   "url": "docs/volume-viewer.html#overlay-several-volumes",
+   "text": "Overlay several volumes Typical workflow: Load anatomy (CT / OCT) as Volume . Load a segmentation and switch it to Surface or Mesh , or apply a label colormap . Lower Opacity on the anatomy so the overlay shows through. Drag cards so the overlay is below anatomy in the list if you need it composited first (order affects multi-volume compositing). Visibility, colormap, clip, and lighting stay independent per volume."
+  },
+  {
+   "page": "docs/volume-viewer.html",
+   "pageTitle": "Volume Viewer for MedICS",
+   "section": "Snapshots and movies",
+   "id": "snapshots-and-movies",
+   "url": "docs/volume-viewer.html#snapshots-and-movies",
+   "text": "Snapshots and movies"
+  },
+  {
+   "page": "docs/volume-viewer.html",
+   "pageTitle": "Volume Viewer for MedICS",
+   "section": "Snapshot",
+   "id": "snapshot",
+   "url": "docs/volume-viewer.html#snapshot",
+   "text": "Snapshot File → Save Snapshot… (or the 3D context menu) captures the current 3D view. Formats: PNG, JPEG, TIFF. Default name is snapshot.png (then snapshot(1).png , …)."
+  },
+  {
+   "page": "docs/volume-viewer.html",
+   "pageTitle": "Volume Viewer for MedICS",
+   "section": "Preset movies",
+   "id": "preset-movies",
+   "url": "docs/volume-viewer.html#preset-movies",
+   "text": "Preset movies File → Export Movie… records an MP4 (30 fps, H.264) of a canned camera move around the current view. Click the button for a 360° spin, or open the menu: Preset Motion Spin (360° horizontal) Full orbit about the vertical axis Rock Left–Right Swing left and right, return to center Tilt Up–Down Nod up and down, return to center Up–Down–Left–Right Tour Pan right, left, up, down, then return Vertical Spin (360°) Orbit about the horizontal axis You pick an output folder. The file is named movie_<preset>_<timestamp>.mp4 . The camera is restored when recording finishes."
+  },
+  {
+   "page": "docs/volume-viewer.html",
+   "pageTitle": "Volume Viewer for MedICS",
+   "section": "Advanced camera-path movie",
+   "id": "advanced-camera-path-movie",
+   "url": "docs/volume-viewer.html#advanced-camera-path-movie",
+   "text": "Advanced camera-path movie File → Create Advanced Movie… opens the camera-path editor. Set the 3D view (and any volume clips / opacities) the way you want. Click Add Anchor to store camera and per-volume state (opacity, threshold, clip plane / box). Move the camera (or change appearance) and add more anchors. Optionally Insert Preset Movie to drop a spin / rock / tour as a group of anchors. For each anchor, set: - Dwell — hold time before moving on (seconds). - Duration — time to the next anchor. - Easing — Linear, EaseIn, EaseOut, EaseInOut. Use Quick Camera Controls to rotate about world X/Y"
+  },
+  {
+   "page": "docs/volume-viewer.html",
+   "pageTitle": "Volume Viewer for MedICS",
+   "section": "Display and Settings tabs",
+   "id": "display-and-settings-tabs",
+   "url": "docs/volume-viewer.html#display-and-settings-tabs",
+   "text": "Display and Settings tabs Display Background — Black, White, or Gray. Settings Quality — Low, Medium, High, Ultra. Higher quality uses more GPU time. Default is Medium. Enable GPU Acceleration — on by default. Turn off only for troubleshooting. Cache Size — 100–2000 MB for volume caching. Default 512 MB. Some quality / GPU / cache changes apply the next time volumes are loaded."
+  },
+  {
+   "page": "docs/volume-viewer.html",
+   "pageTitle": "Volume Viewer for MedICS",
+   "section": "Suggested workflows",
+   "id": "suggested-workflows",
+   "url": "docs/volume-viewer.html#suggested-workflows",
+   "text": "Suggested workflows CT bone vs soft tissue Load the CT, set Light to ct_bone or ct_soft_tissue , raise Threshold until noise disappears, then Auto-adjust the display range. Segmentation overlay Load the image, then the label volume. On the label card: 🎨 colormap (or Surface mode), lower anatomy Opacity, enable a Plane clip to inspect interiors. OCT / angiography Load .foct / .octa / .ssada , try Light retina or angiography , Blend mip for vessels. Talk or paper figure Black or white background, hide clip widgets (◉), Default View, Save Snapshot at the window size you want. Turntable video Fram"
+  },
+  {
+   "page": "docs/volume-viewer.html",
+   "pageTitle": "Volume Viewer for MedICS",
+   "section": "Tips",
+   "id": "tips",
+   "url": "docs/volume-viewer.html#tips",
+   "text": "Tips Scroll-wheel on sliders and combos is ignored so you do not change values while scrolling the volume list. Threshold updates are throttled while you drag; the final value applies on release. If a volume looks washed out, Auto-adjust display range, then set Threshold just above background. If surfaces look blocky, lower Step (try 1 ). If extraction is slow, raise Step. If rendering is slow, hide unused volumes, drop Quality, or raise Step on meshes. Reordering cards changes compositing order for overlapping volumes. Dropping a folder loads the first supported file inside it, not every file"
+  },
+  {
+   "page": "docs/volume-viewer.html",
+   "pageTitle": "Volume Viewer for MedICS",
+   "section": "Troubleshooting",
+   "id": "troubleshooting",
+   "url": "docs/volume-viewer.html#troubleshooting",
+   "text": "Troubleshooting Problem What to try Extension does not appear Confirm pip show medics-ext-volume-viewer in the MedICS environment and restart MedICS. File will not load Check the format table above. For .mat / .med , the file must contain a 3-D array (keys such as oct , octa , volume , data , or image are tried). Volume is invisible Lower Threshold, raise Opacity, click ◉, and Reset display range. Labels look continuous Apply a label colormap , not a smooth colorbar. Movie export fails imageio with ffmpeg is required. Install ffmpeg or use snapshots instead. GPU errors / black view Uncheck GPU"
   }
  ]
 }

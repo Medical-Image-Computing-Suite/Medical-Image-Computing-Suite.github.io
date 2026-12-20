@@ -133,6 +133,18 @@ not listed above reports <em>"Preview is not supported for this file type."</em>
 <tr><td>Scale bar</td><td>A length bar in the lower-left corner, drawn automatically when the file carries a physical calibration.</td></tr>
 </tbody></table></div>
 
+<h4 id="filepreview-export-video">Export a video from open images and volumes</h4>
+<p>Open one or more image or volume tabs, then choose <strong>Export Video</strong> in the FilePreview toolbar. The action becomes available when an exportable image or volume is open. In the dialog, check the inputs to include and choose their viewing axes. Each still image contributes one frame.</p>
+<div class="table-wrap"><table><thead><tr><th>Control</th><th>Purpose</th></tr></thead><tbody>
+<tr><td>Open volumes &amp; images / Axis</td><td>Select inputs and choose the plane used for each volume.</td></tr>
+<tr><td>Cube layout / Reset</td><td>Drag cubes to arrange them; Reset returns to the side-by-side layout. Wheel zooms the layout; arrow keys move the selected cube by one pixel.</td></tr>
+<tr><td>Frame preview / Play / slider</td><td>Inspect and play the composed frames before export.</td></tr>
+<tr><td>FPS / Scale / Format</td><td>Set frame rate, output scale and MP4, AVI or GIF format.</td></tr>
+<tr><td>Background / Overlap fusion</td><td>Choose the MP4/AVI background color and max, min or average fusion where inputs overlap.</td></tr>
+</tbody></table></div>
+<p>For example, place two cubes side by side at the same depth to play their slices together. Attach one to the front or back of the other to play them in sequence. Check the preview and export the result. Existing image-plane and flip/rotate/transpose settings affect the composition.</p>
+<p>RGBA images retain their alpha channel in supported FilePreview image handling. Check the selected output format when transparency is important.</p>
+
 <h4 id="filepreview-tables">Tables &amp; Markdown</h4>
 <ul class="plain">
 <li><strong>Tables</strong> show a row-count label (<em>N rows × M columns</em>), sort when you click a column header, and filter as you type in the <strong>Filter rows…</strong> box.</li>

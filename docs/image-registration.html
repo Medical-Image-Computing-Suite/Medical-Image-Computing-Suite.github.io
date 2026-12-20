@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Image Registration — MedICS Documentation</title>
+  <meta name="description" content="Register, align and stitch 2D images and 3D volumes with automatic and manual transforms." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/docs.css" />
+  <link rel="icon" href="../icon/icon.ico" sizes="any" />
+  <link rel="icon" type="image/png" href="../icon/icon.png" />
+  <script src="../js/site.js" defer></script>
+</head>
+<body class="docs-body">
+  <header class="nav" id="site-nav"></header>
+  <div class="docs-shell container">
+    <aside class="docs-side"><div class="docs-side__title">Documentation</div>
+      <nav><div class="docs-side__group">Getting started</div><ul><li><a href="../document.html">Overview</a></li></ul><div class="docs-side__group">Basics</div><ul><li><a href="interface.html">Interface &amp; components</a></li><li><a href="settings.html">Settings &amp; preferences</a></li></ul><div class="docs-side__group">Features</div><ul><li><a href="toolboxes.html">Toolboxes</a></li><li><a href="ai-assistant.html">AI assistant</a></li></ul><div class="docs-side__group">Official Extensions</div><ul><li><a href="graphicpy.html">GraphicPy</a></li><li><a href="image-labeler.html">Image Labeler</a></li><li><a href="image-processing.html">Image Processing</a></li><li><a class=is-current href="image-registration.html">Image Registration</a></li><li><a href="oct-octa-enhancement.html">OctOctaEnhancement</a></li><li><a href="oct-viewer.html">OCT Viewer</a></li><li><a href="retinal-layer-segmentation.html">RetinalLayerSegmentation</a></li><li><a href="volume-labeler.html">Volume Labeler</a></li><li><a href="volume-viewer.html">Volume Viewer</a></li></ul></nav>
+    </aside>
+    <main class="docs-main">
+      <header class="docs-hero"><div class="tag">Documents · Official Extensions</div><h1>Image Registration</h1><p>Register, align and stitch 2D images and 3D volumes with automatic and manual transforms.</p></header>
+      <article class="docs-content"><h1 id="image-registration">Image Registration</h1>
+<h2 id="overview">Overview</h2>
+<p>Image Registration aligns images on a shared canvas. Import images, inspect their overlap, estimate a transform from feature points or a deformation field, and export the result. Work can be saved as a project for later review.</p>
+<p><img alt="Image Registration workspace with an empty project." src="../assets/img/extensions/image-registration/main-window-cua.png" /></p>
+<h2 id="open-and-start-a-project">Open and start a project</h2>
+<p>Install and load Image Registration in the MedICS extension manager, then open it from the activity bar. The host must provide its registration and image engines. The workspace has a toolbar at the top, a project and image list on the left, a shared canvas in the center, and controls and log on the right.</p>
+<table>
+<thead>
+<tr>
+<th>Control</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Import file</strong></td>
+<td>Load input data into the current project.</td>
+</tr>
+<tr>
+<td><strong>New project</strong>, <strong>Open project</strong>, <strong>Save project</strong></td>
+<td>Create, reopen or retain a project and its state.</td>
+</tr>
+<tr>
+<td><strong>Export Result</strong></td>
+<td>Export the resulting image or composite. Review the destination and output geometry.</td>
+</tr>
+<tr>
+<td><strong>Quick Registration</strong></td>
+<td>Start the available quick registration workflow.</td>
+</tr>
+<tr>
+<td>Project tabs and image list</td>
+<td>Select the project and images being arranged.</td>
+</tr>
+<tr>
+<td>Canvas</td>
+<td>Display the images in one coordinate system for visual inspection and manual adjustment.</td>
+</tr>
+<tr>
+<td><strong>Color</strong>, <strong>Opacity</strong></td>
+<td>Adjust the selected item's display.</td>
+</tr>
+<tr>
+<td><strong>Registration: feature points</strong></td>
+<td>Choose a detector and maximum number of features, detect and clear points, show points, pair points, run registration and undo.</td>
+</tr>
+<tr>
+<td><strong>Fusion mode</strong></td>
+<td>Choose how overlapping data are combined for display or output.</td>
+</tr>
+<tr>
+<td><strong>Registration: deformation field</strong></td>
+<td>Select an algorithm, run deformation registration, or undo it.</td>
+</tr>
+<tr>
+<td><strong>Log / Clear log</strong></td>
+<td>Inspect operation messages and clear the displayed log.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="example-align-two-overlapping-images">Example: align two overlapping images</h2>
+<p><img alt="Feature-point and deformation controls." src="../assets/img/extensions/image-registration/registration-controls-cua.png" /></p>
+<ol>
+<li>Create a project and use <strong>Import file</strong> to load two images containing common features. Add them to the canvas and select the image to adjust.</li>
+<li>Select both images on the canvas, or leave fewer than two selected to use all loaded images. The first image in the chosen group is the reference. Choose a feature detector such as <strong>ORB</strong>, set the maximum number of points per detection pass, and click <strong>Detect</strong>. Enable <strong>Show points</strong> to inspect them.</li>
+<li>Click <strong>Pair points</strong>, inspect the proposed pairs, then choose <strong>Run registration</strong> in the feature-points section. Use <strong>Undo</strong> if the result is unsuitable.</li>
+<li>Inspect the alignment at several locations and adjust display opacity or fusion mode to make mismatches visible. Save the project and use <strong>Export Result</strong> when satisfied.</li>
+</ol>
+<p>A feature-based method needs overlap and identifiable features. A good fit at a few points is not proof of alignment everywhere. Inspect boundaries and regions away from the detected features before using the output for measurement. If the images have physical calibration, check the output spacing and geometry.</p>
+<h2 id="worked-example-register-a-translated-image">Worked example: register a translated image</h2>
+<p>Download the synthetic <a href="../assets/img/extensions/image-registration/registration-fixed.png">fixed image</a> and <a href="../assets/img/extensions/image-registration/registration-moving.png">moving image</a>. Both are 512 x 512 grayscale images with artificial features. The moving image was shifted 18 pixels right and 12 pixels down; these are test images, not clinical data.</p>
+<ol>
+<li>Open <strong>Image Registration</strong> and choose <strong>Import file</strong> once for each image. The imported datasets appear in the left list. Right-click the fixed image and select <strong>Add to workspace</strong>, then do the same for the moving image. The first item added is the fixed reference; the second is moving. The images initially appear side by side on the canvas.</li>
+<li>Select the moving image, choose <strong>ORB</strong> with the default maximum of 2000, and click <strong>Detect</strong>. In this run the panel showed 1163 detected points. Click <strong>Pair points</strong> to find corresponding features; the example produced 433 pairs. Counts can vary with the installed backend.</li>
+</ol>
+<p><img alt="The two synthetic images and ORB feature pairs before registration." src="../assets/img/extensions/image-registration/example-feature-pairs-cua.png" /></p>
+<ol start="3">
+<li>Click <strong>Run registration</strong> in the feature-points section. The moving image is transformed toward the fixed image. The example reported 238 inliers; the two image boundaries and features overlap on the canvas. Turn off <strong>Show points</strong> or <strong>Pairs</strong> if the markers obscure the images, and inspect alignment across the field.</li>
+</ol>
+<p><img alt="The images after feature registration with the inlier count in the log." src="../assets/img/extensions/image-registration/example-registered-cua.png" /></p>
+<ol start="4">
+<li>Leave <strong>Fusion mode</strong> at <strong>mean</strong>, select <strong>Export Result</strong>, and save the fused TIFF. Open it in an image reader to verify the result. This run produced a readable 531 x 524 RGBA TIFF; its canvas includes the transformed image extents, so do not assume the exported dimensions equal the input dimensions. The export is a fused image, not an independently saved transformation or moving image. Save the project separately if you need to resume the session.</li>
+</ol>
+<p>The visible overlap and successful export verify this example workflow. They do not establish quantitative registration accuracy for other images; inspect alignment and output geometry for each dataset.</p>
+<h2 id="deformation-and-troubleshooting">Deformation and troubleshooting</h2>
+<p>The deformation-field section offers a separate registration step, including an optical-flow option. Run it after checking the input and review local distortions carefully. <strong>Undo</strong> restores the prior state for that operation. If detection yields few points, try another detector or input with better contrast and overlap. If registration is unavailable, check that the installed MedICS includes the required core engines and any selected optional backend. Save a project before experimenting with multiple alternatives.</p>
+<h2 id="feature-point-controls">Feature point controls</h2>
+<p><img alt="Feature detection and registration panel." src="../assets/img/extensions/image-registration/registration-controls-cua.png" /></p>
+<table>
+<thead>
+<tr>
+<th>Control</th>
+<th>Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Detector and <strong>max</strong></td>
+<td>Select SIFT, FAST, ORB, SURF, Harris or BRISK and set the maximum points for one detection pass. Availability depends on the installed backend.</td>
+</tr>
+<tr>
+<td><strong>Detect</strong></td>
+<td>Detect features on the relevant images; previously stored detections can be reused.</td>
+</tr>
+<tr>
+<td><strong>Clear</strong></td>
+<td>Clear detected points. Use it before a fresh detection when changing the method.</td>
+</tr>
+<tr>
+<td><strong>Show points / Points</strong></td>
+<td>Show or hide detected features and inspect their count.</td>
+</tr>
+<tr>
+<td><strong>Pair points / Pairs</strong></td>
+<td>Match features between reference and moving images; the checkbox shows or hides pair lines and reports the count.</td>
+</tr>
+<tr>
+<td><strong>Run registration / Undo</strong></td>
+<td>Estimate and apply the feature-based transform. Undo restores transforms from the last feature registration and clears points and pairs.</td>
+</tr>
+<tr>
+<td><strong>Fusion mode</strong></td>
+<td>Choose max, min or mean for overlapping pixels when exporting the fused result.</td>
+</tr>
+</tbody>
+</table>
+<p>Feature matching operates on 2-D images. When at least two images are selected, the first image in that group is used as reference and the others are moving images. Otherwise the operation uses the loaded canvas images, with the first as reference. <strong>Quick Registration</strong> runs feature registration across the loaded images. Inspect the points and resulting overlap, especially with weak texture or limited overlap.</p>
+<h2 id="canvas-and-context-menu">Canvas and context menu</h2>
+<p>Use the canvas to inspect the common coordinate system. Right-click the canvas for <strong>View All</strong>, <strong>Select all</strong> and <strong>Background...</strong>. Right-click an image for stacking order actions, <strong>Rotate</strong>, <strong>Resize</strong> and <strong>Deformation Field</strong>. These modes alter the selected item's placement or deformation. Review the image boundary and overlap after a manual edit, then save the project if you need to continue later.</p>
+<h2 id="example-retry-a-feature-fit">Example: retry a feature fit</h2>
+<ol>
+<li>Import two overlapping images and place both on the canvas. Select the two images and confirm which is treated as the reference.</li>
+<li>Choose <strong>ORB</strong>, click <strong>Detect</strong>, then <strong>Pair points</strong>. Check the point and pair counts and inspect the pair lines.</li>
+<li>Run registration. Compare alignment at several image locations. If the fit is poor, click <strong>Undo</strong>, clear points, change the detector or point limit, and repeat.</li>
+<li>Choose the fusion mode for the intended export. Save the project and export the result, checking the geometry and visual alignment.</li>
+</ol></article>
+      <nav class="docs-pager"><a href="../extensions.html">← All extensions</a></nav>
+    </main>
+  </div>
+</body>
+</html>

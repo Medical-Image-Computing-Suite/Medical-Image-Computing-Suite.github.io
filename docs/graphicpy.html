@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GraphicPy — MedICS Documentation</title>
+  <meta name="description" content="Node-based visual programming interface for creating and executing computational graphs" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/docs.css" />
+  <link rel="icon" href="../icon/icon.ico" sizes="any" />
+  <link rel="icon" type="image/png" href="../icon/icon.png" />
+  <script src="../js/site.js" defer></script>
+</head>
+<body class="docs-body">
+  <header class="nav" id="site-nav"></header>
+  <div class="docs-shell container">
+    <aside class="docs-side"><div class="docs-side__title">Documentation</div>
+      <nav><div class="docs-side__group">Getting started</div><ul><li><a href="../document.html">Overview</a></li></ul><div class="docs-side__group">Basics</div><ul><li><a href="interface.html">Interface &amp; components</a></li><li><a href="settings.html">Settings &amp; preferences</a></li></ul><div class="docs-side__group">Features</div><ul><li><a href="toolboxes.html">Toolboxes</a></li><li><a href="ai-assistant.html">AI assistant</a></li></ul><div class="docs-side__group">Official Extensions</div><ul><li><a class=is-current href="graphicpy.html">GraphicPy</a></li><li><a href="image-labeler.html">Image Labeler</a></li><li><a href="image-processing.html">Image Processing</a></li><li><a href="image-registration.html">Image Registration</a></li><li><a href="oct-octa-enhancement.html">OctOctaEnhancement</a></li><li><a href="oct-viewer.html">OCT Viewer</a></li><li><a href="retinal-layer-segmentation.html">RetinalLayerSegmentation</a></li><li><a href="volume-labeler.html">Volume Labeler</a></li><li><a href="volume-viewer.html">Volume Viewer</a></li></ul></nav>
+    </aside>
+    <main class="docs-main">
+      <header class="docs-hero"><div class="tag">Documents · Official Extensions</div><h1>GraphicPy</h1><p>Node-based visual programming interface for creating and executing computational graphs</p></header>
+      <article class="docs-content"><h1 id="graphicpy">GraphicPy</h1>
+<p><img alt="The extension workspace before loading data." src="../assets/img/extensions/graphicpy/main-window-cua.png" /></p>
+<p>GraphicPy is a MedICS extension for <strong>visual, node-based Python programming</strong>. You assemble a graph of nodes on a canvas, connect outputs to inputs, run the graph, and optionally export it as Python code.</p>
+<p>Use it to prototype image-processing and data pipelines without writing boilerplate wiring by hand.</p>
+<hr />
+<h2 id="open-graphicpy">Open GraphicPy</h2>
+<ol>
+<li>Start <strong>MedICS</strong>.</li>
+<li>Open GraphicPy from the extensions / toolboxes list (category <strong>Visual Programming</strong>).</li>
+<li>GraphicPy opens as a tab with three main areas:</li>
+</ol>
+<ul>
+<li><strong>Nodes Explorer</strong> (left) — available node types</li>
+<li><strong>Canvas</strong> (center) — the graph you build, one graph per tab</li>
+<li><strong>Properties</strong> (right, hidden until you double-click a node)</li>
+</ul>
+<p>The top toolbar has <strong>Graph</strong>, <strong>Edit</strong>, and <strong>Show Code</strong>; it is shared by every tab and always acts on the one you are looking at. GraphicPy follows the MedICS <strong>light</strong> and <strong>dark</strong> themes.</p>
+<hr />
+<h2 id="build-a-graph">Build a graph</h2>
+<h3 id="add-nodes">Add nodes</h3>
+<p>Use any of these:</p>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>How</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Drag from the explorer</td>
+<td>Drag a node name from <strong>Nodes Explorer</strong> onto the canvas</td>
+</tr>
+<tr>
+<td>Double-click in the explorer</td>
+<td>Drops the node at the center of the view</td>
+</tr>
+<tr>
+<td>Search</td>
+<td>Press <strong>Shift+A</strong>, type a name, press Enter</td>
+</tr>
+</tbody>
+</table>
+<p>The explorer is grouped by <strong>package</strong>. Dotted package names nest, so <code>cv2</code> is a top group with <code>cv2.dnn</code> and <code>cv2.ml</code> as subgroups inside it:</p>
+<pre><code>📦 cv2 (1200)
+    📦 cv2.dnn (80)
+    📦 cv2.ml (40)
+    🔹 threshold
+</code></pre>
+<p>Extension packages are grouped under <code>medics</code>, and the built-in dialog nodes have their own <code>dialog</code> group:</p>
+<pre><code>📦 medics (23)
+    📦 ext (23)
+        📦 ext.measurement (13)
+    📦 medics.utils (2)
+📦 basic (17)
+📦 custom (40)
+📦 dialog (4)
+</code></pre>
+<p><strong>basic</strong> and <strong>custom</strong> are always expanded. Other groups open by default when they hold at most 25 nodes; large auto-wrapped libraries start collapsed.</p>
+<p>A group's label shows how many nodes it contains including its subgroups. Use the filter box to search packages and node names; matches expand automatically. Hover a node name to see its signature and docstring.</p>
+<p>Each built-in and dialog node shows its own icon (drawn to match the current theme); auto-wrapped library functions keep a bullet.</p>
+<h3 id="use-a-medics-workspace-variable">Use a MedICS workspace variable</h3>
+<p>Drag a variable out of the MedICS <strong>Variables</strong> dock:</p>
+<table>
+<thead>
+<tr>
+<th>Drop it on</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Empty canvas</td>
+<td>A <strong>VAR from WS</strong> node appears at the drop position, already bound to that variable</td>
+</tr>
+<tr>
+<td>A <strong>VAR</strong> node's value field</td>
+<td>The field is filled with <code>ws.&lt;name&gt;</code> and the node's output carries the variable's value</td>
+</tr>
+</tbody>
+</table>
+<p><strong>VAR from WS</strong> reads the workspace and nothing else — no literals — and has two
+buttons:</p>
+<table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Refresh</strong></td>
+<td>Re-read the value now</td>
+</tr>
+<tr>
+<td><strong>Auto-Refresh</strong></td>
+<td>Re-read <strong>whenever that variable changes in the workspace</strong></td>
+</tr>
+</tbody>
+</table>
+<p>There is no polling: the node subscribes to the workspace change events and filters
+them down to the key its reference starts with (<code>ws.curves.ILM</code> listens for
+<code>curves</code>), so an unrelated edit costs nothing and the value is never re-read while
+the workspace is idle. Turning Auto-Refresh on also pulls the current value in
+straight away.</p>
+<p>Its status indicator (top left) compares the node's output with what the workspace
+holds <strong>right now</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Indicator</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Green</strong></td>
+<td>The output is the workspace value</td>
+</tr>
+<tr>
+<td><strong>Amber</strong></td>
+<td>The output differs from the workspace value — it changed since the last read, the reference cannot be read, or nothing is set yet</td>
+</tr>
+</tbody>
+</table>
+<p>With <strong>Auto-Refresh off</strong>, a change turns the indicator amber and leaves the output
+alone, so a running graph is never changed underneath you. With it <strong>on</strong>, the same
+event updates the output and the indicator stays green.</p>
+<p>Nested paths work: <code>ws.curves.ILM</code>, <code>ws.stack[0]</code>, <code>ws['my key']</code>. The generated
+code keeps the lookup — <code>var_1 = ws['oct_data']</code> — rather than freezing a string,
+which means the code needs the MedICS console (where <code>ws</code> is the injected
+workspace), the same place GraphicPy runs it.</p>
+<p>The <strong>VAR</strong> node also accepts a dragged variable, and additionally understands
+literals (numbers, <code>true</code>/<code>false</code>, <code>none</code>/<code>null</code>, lists/dicts, or plain text).
+Bare <code>none</code>/<code>null</code> means the empty value, in both the node's output and the code it
+generates; quote it (<code>'none'</code>) to get the text.</p>
+<h3 id="connect-nodes">Connect nodes</h3>
+<ul>
+<li>Drag from an <strong>output port</strong> (right side of a node) to an <strong>input port</strong> (left side).</li>
+<li>Disconnect by dragging the pipe away, or use <strong>Edit → Clear Connections</strong>.</li>
+<li>Pipe style: right-click the canvas → <strong>Pipes</strong> → Curved / Straight / Angle.</li>
+</ul>
+<h3 id="select-move-and-pan">Select, move, and pan</h3>
+<table>
+<thead>
+<tr>
+<th>Gesture</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Left-click a node</td>
+<td>Select</td>
+</tr>
+<tr>
+<td>Left-drag a node</td>
+<td>Move</td>
+</tr>
+<tr>
+<td>Left-drag on empty canvas</td>
+<td>Pan</td>
+</tr>
+<tr>
+<td>Left-click empty canvas</td>
+<td>Clear selection</td>
+</tr>
+<tr>
+<td>Middle-drag, or <strong>Alt+left-drag</strong></td>
+<td>Marquee-select / move</td>
+</tr>
+<tr>
+<td><strong>Alt+middle-drag</strong></td>
+<td>Zoom</td>
+</tr>
+<tr>
+<td><strong>Alt+Shift+left-drag</strong></td>
+<td>Cut pipes (slicer)</td>
+</tr>
+<tr>
+<td>Mouse wheel</td>
+<td>Zoom</td>
+</tr>
+</tbody>
+</table>
+<h3 id="layout-and-view">Layout and view</h3>
+<ul>
+<li><strong>Ctrl+L</strong> — auto-layout (top to bottom)</li>
+<li><strong>L</strong> — auto-layout (bottom to top)</li>
+<li><strong>F</strong> — fit selection in view</li>
+<li><strong>=</strong> / <strong>-</strong> — zoom in / out</li>
+<li><strong>H</strong> — reset zoom</li>
+</ul>
+<hr />
+<h2 id="run-a-graph">Run a graph</h2>
+<p>Most function nodes have <strong>Run</strong> and <strong>AutoRun</strong> on the node itself.</p>
+<ol>
+<li>Wire inputs (or type values in the node’s fields).</li>
+<li>Click <strong>Run</strong> on that node.</li>
+<li>Downstream nodes that need the result stay <strong>stale</strong> until you run them (or turn AutoRun on).</li>
+</ol>
+<p><strong>AutoRun (on)</strong> re-runs the node when its inputs change. Use it for small, fast nodes; leave it off for slow image or ML calls.</p>
+<p>Status icons on a node show success, error, or stale output. Hover the info icon on a canvas node (or an explorer item) for documentation. Double-click a node to open <strong>Properties</strong> (values, ports, and Info).</p>
+<h3 id="typical-first-graph">Typical first graph</h3>
+<ol>
+<li>Add a <strong>VAR</strong> node and set a value (number, string, or expression).</li>
+<li>Add a <strong>Print</strong> node and connect VAR’s output to Print’s input.</li>
+<li>Click <strong>Run</strong> on Print — the value appears in the MedICS console / status.</li>
+</ol>
+<p>For images, try <strong>Open File Dialog</strong> → an image-processing node (for example from <code>cv2</code> or <code>skimage</code>) → <strong>ImageDisplay</strong>.</p>
+<hr />
+<h2 id="built-in-nodes">Built-in nodes</h2>
+<p>These always appear under the <strong>basic</strong> package group:</p>
+<table>
+<thead>
+<tr>
+<th>Node</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>VAR</strong></td>
+<td>Constant or typed value, or a live MedICS workspace variable (<code>ws.&lt;name&gt;</code>)</td>
+</tr>
+<tr>
+<td><strong>VAR from WS</strong></td>
+<td>A value read only from the MedICS workspace, with <strong>Refresh</strong> / <strong>Auto-Refresh</strong> and a green/amber in-sync indicator. Auto-Refresh reacts to that variable changing (no polling)</td>
+</tr>
+<tr>
+<td><strong>Print</strong></td>
+<td>Print a value</td>
+</tr>
+<tr>
+<td><strong>If-Else</strong> / <strong>If-Else-End</strong></td>
+<td>Branching</td>
+</tr>
+<tr>
+<td><strong>For Loop</strong> / <strong>For Loop Collector</strong></td>
+<td>Iteration</td>
+</tr>
+<tr>
+<td><strong>Unpack</strong></td>
+<td>Split a sequence into ports</td>
+</tr>
+<tr>
+<td><strong>Kwargs</strong></td>
+<td>Build a <code>key = value</code> dict for <code>**kwargs</code> ports</td>
+</tr>
+<tr>
+<td><strong>IntSlider</strong> / <strong>FloatSlider</strong></td>
+<td>Interactive numeric input</td>
+</tr>
+<tr>
+<td><strong>Open / Save File or Folder Dialog</strong></td>
+<td>Paths from the OS file dialog</td>
+</tr>
+<tr>
+<td><strong>ImageDisplay</strong></td>
+<td>Preview an image</td>
+</tr>
+<tr>
+<td><strong>Save to ws</strong></td>
+<td>Write a value into the MedICS workspace — visible to the Variables dock, the console (<code>ws.&lt;name&gt;</code>), and the JupyterLab bridge</td>
+</tr>
+<tr>
+<td><strong>BackDrop</strong></td>
+<td>Visual grouping on the canvas</td>
+</tr>
+</tbody>
+</table>
+<h3 id="worked-examples">Worked examples</h3>
+<p><strong>If-Else</strong> / <strong>If-Else-End</strong> and <strong>For Loop</strong> / <strong>For Loop Collector</strong> are pairs whose behaviour lives in the wiring, so each offers an <strong>Add example</strong> entry: right-click the node in the Nodes Explorer and pick it to drop a small, ready-to-run subgraph on the canvas.</p>
+<table>
+<thead>
+<tr>
+<th>Entry</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>If-Else</strong> / <strong>If-Else-End</strong></td>
+<td><strong>VAR (1)</strong> → <strong>If-Else</strong> <code>x == 1</code>, whose branches drive the <code>switch</code> of <strong>add</strong> (<code>1 + 1</code>) and <strong>multiply</strong> (<code>2 * 2</code>); both results merge into <strong>If-Else-End</strong>. With <code>x = 1</code> the add path wins (<code>2</code>); change the VAR to anything else and the multiply path does (<code>4</code>)</td>
+</tr>
+<tr>
+<td><strong>For Loop</strong> / <strong>For Loop Collector</strong></td>
+<td><strong>For Loop</strong> <code>range(0, 3, 1)</code>, whose <code>current</code> drives the second operand of an <strong>add</strong> (<code>add.x1 = 1</code>); <code>add.result</code> feeds the collector's <code>item</code> and the loop's <code>done</code> drives its <code>trigger</code>. Press <strong>Run All</strong> on the loop to gather <code>[1, 2, 3]</code> — <code>1 + current</code> for each iteration (this is the "transform each item, then collect" shape; the direct <code>current → item</code> form is the degenerate case)</td>
+</tr>
+</tbody>
+</table>
+<p>The example is placed where you are looking, framed, and left selected. <strong>AutoRun</strong> is on throughout the If-Else example, so it computes as soon as it lands and recomputes when you change the VAR.</p>
+<p>A value may also reach the collector through other nodes — <code>current</code> → a node with <strong>AutoRun</strong> on → the collector's <code>item</code>. Each loop step waits for that chain to finish before pushing the next value, so the collector still gathers every item and <code>done</code> fires once, at the end.</p>
+<hr />
+<h2 id="custom-nodes">Custom nodes</h2>
+<p>Turn a Python function into a node:</p>
+<ol>
+<li>In Nodes Explorer, click <strong>Create Node</strong>.</li>
+<li>Write one or more top-level functions (parameters become <strong>inputs</strong>, the return value becomes the <strong>output</strong>).</li>
+<li>Click <strong>Test</strong> to check syntax.</li>
+<li><strong>Create</strong> saves the file under <code>~/.medics/graphicpy/customnodes/</code> and refreshes the Custom Nodes list. <strong>Create &amp;&amp; Add</strong> also drops the first new node on the canvas.</li>
+</ol>
+<p>Custom nodes are kept in your per-user MedICS folder rather than inside the extension, so updating or reinstalling GraphicPy does not remove them. Nodes created before this lived in the extension's <code>customNodes/</code> folder; that folder is still read, but new ones go to the per-user location.</p>
+<p>To change an existing custom node, <strong>right-click it in the Nodes Explorer</strong> and choose <strong>Edit</strong>.</p>
+<p>Example:</p>
+<pre><code class="language-python">def scale_image(image, gain=1.0):
+    &quot;&quot;&quot;Multiply image intensity by gain.&quot;&quot;&quot;
+    return image * gain
+</code></pre>
+<p>That becomes a node with ports <code>image</code> and <code>gain</code>, and one output.</p>
+<hr />
+<h2 id="package-nodes-auto-wrapper">Package nodes (auto-wrapper)</h2>
+<p>GraphicPy can wrap functions from installed Python packages (NumPy, OpenCV, scikit-image, SciPy, pandas, and others) so they appear as nodes.</p>
+<ul>
+<li><strong>Manage Packages</strong> in the explorer opens the package list.</li>
+<li>Enable only the packages you need, then <strong>Reload</strong>.</li>
+<li><strong>Add Package</strong> installs a pip package and adds it to the wrapper config.</li>
+<li>Disabled packages are not registered, which keeps startup faster.</li>
+</ul>
+<p>If a package is not installed in the MedICS environment, its nodes will not load. Install the library first, then reload nodes.</p>
+<hr />
+<h2 id="multiple-graphs">Multiple graphs</h2>
+<p>Each graph lives in its own tab. Use <strong>Graph → New Graph</strong> — or double-click the empty part of the tab bar — to add one, and the <strong>×</strong> on a tab (or <strong>Graph → Close Graph</strong>) to close it; at least one graph always stays open. Middle-clicking a tab closes it too, and the tabs are drag-reorderable.</p>
+<p>A tab shows a <code>*</code> while its graph has unsaved changes. Closing such a tab asks first — <strong>Save</strong>, <strong>Don't Save</strong>, or <strong>Cancel</strong> — and closing GraphicPy asks about every graph that is still unsaved (answering <strong>Cancel</strong> aborts the close). An untouched graph never prompts.</p>
+<p>The toolbar, the Nodes Explorer and the code panel are shared: they always follow the tab you are looking at. Each graph is independent — its own nodes, connections, undo history, If-Else pairing and workspace drop handling — so work in one tab cannot disturb another.</p>
+<hr />
+<h2 id="generated-python-code">Generated Python code</h2>
+<p>The graph can be turned into a Python script.</p>
+<table>
+<thead>
+<tr>
+<th>Where</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Show Code</strong> (toolbar)</td>
+<td>Opens a code panel under the canvas (with line numbers)</td>
+</tr>
+<tr>
+<td><strong>Refresh</strong> (in the code panel)</td>
+<td>Regenerates the script from the active graph</td>
+</tr>
+<tr>
+<td><strong>Run</strong> (in the code panel)</td>
+<td>Sends the script to the MedICS Jupyter console (turns into a red <strong>Stop</strong> while it runs)</td>
+</tr>
+<tr>
+<td><strong>Open in PyEditor</strong> (in the code panel)</td>
+<td>Opens the script in the PyEditor toolbox</td>
+</tr>
+<tr>
+<td><strong>Copy</strong> (in the code panel)</td>
+<td>Copies the script to the clipboard</td>
+</tr>
+</tbody>
+</table>
+<p>The actions that operate <em>on</em> the code float over the code itself, in its top-right corner.</p>
+<p>From the <strong>Graph</strong> menu you can also <strong>Preview</strong>, <strong>Export to Python Code</strong>, or <strong>Import from Python Code</strong>.</p>
+<p>Shortcuts: <strong>Ctrl+Shift+P</strong> preview, <strong>Ctrl+Shift+E</strong> export, <strong>Ctrl+Shift+I</strong> import.</p>
+<hr />
+<h2 id="save-and-load-sessions">Save and load sessions</h2>
+<p>Use the <strong>Graph</strong> menu (or shortcuts):</p>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Shortcut</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Open session</td>
+<td><strong>Ctrl+O</strong></td>
+</tr>
+<tr>
+<td>Save</td>
+<td><strong>Ctrl+S</strong></td>
+</tr>
+<tr>
+<td>Save As</td>
+<td><strong>Ctrl+Shift+S</strong></td>
+</tr>
+<tr>
+<td>Import session</td>
+<td>Graph → Import…</td>
+</tr>
+<tr>
+<td>Clear session</td>
+<td>Graph → Clear Session…</td>
+</tr>
+</tbody>
+</table>
+<p>Session files store node positions, connections, and property values so you can continue later.</p>
+<hr />
+<h2 id="keyboard-shortcuts">Keyboard shortcuts</h2>
+<h3 id="canvas">Canvas</h3>
+<table>
+<thead>
+<tr>
+<th>Shortcut</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Shift+A</strong></td>
+<td>Search and add a node</td>
+</tr>
+<tr>
+<td><strong>Del</strong></td>
+<td>Delete selected nodes / pipes</td>
+</tr>
+<tr>
+<td><strong>Ctrl+C / X / V</strong></td>
+<td>Copy / cut / paste</td>
+</tr>
+<tr>
+<td><strong>Alt+C</strong></td>
+<td>Duplicate</td>
+</tr>
+<tr>
+<td><strong>Ctrl+A</strong></td>
+<td>Select all</td>
+</tr>
+<tr>
+<td><strong>Ctrl+Shift+A</strong></td>
+<td>Unselect all</td>
+</tr>
+<tr>
+<td><strong>D</strong></td>
+<td>Enable / disable selected nodes</td>
+</tr>
+<tr>
+<td><strong>Ctrl+D</strong></td>
+<td>Clear connections on selection</td>
+</tr>
+<tr>
+<td><strong>Ctrl+Shift+X</strong></td>
+<td>Extract selected nodes</td>
+</tr>
+<tr>
+<td><strong>Ctrl+L</strong></td>
+<td>Auto-layout (down)</td>
+</tr>
+<tr>
+<td><strong>F</strong></td>
+<td>Fit to selection</td>
+</tr>
+<tr>
+<td><strong>Ctrl+1 / 2 / 3</strong></td>
+<td>Curved / straight / angled pipes</td>
+</tr>
+</tbody>
+</table>
+<h3 id="graph-and-view">Graph and view</h3>
+<table>
+<thead>
+<tr>
+<th>Shortcut</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Ctrl+S</strong> / <strong>Ctrl+Shift+S</strong> / <strong>Ctrl+O</strong></td>
+<td>Save / Save As / Open</td>
+</tr>
+<tr>
+<td><strong>=</strong> / <strong>-</strong> / <strong>H</strong></td>
+<td>Zoom in / out / reset</td>
+</tr>
+<tr>
+<td><strong>Alt+1 / 2 / 3</strong></td>
+<td>Grid: none / lines / dots</td>
+</tr>
+<tr>
+<td><strong>Shift+1 / 2</strong></td>
+<td>Horizontal / vertical layout mode</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="tips">Tips</h2>
+<ul>
+<li>Filter the explorer instead of scrolling long package lists.</li>
+<li>Keep <strong>AutoRun</strong> off on expensive nodes; run them explicitly.</li>
+<li>Hover explorer items or the canvas info icon for docs without opening Properties.</li>
+<li>After changing custom node files or package settings, click <strong>Reload</strong>.</li>
+<li>Light and dark appearance follow MedICS <strong>Settings → Theme</strong>.</li>
+</ul>
+<hr />
+<h2 id="requirements">Requirements</h2>
+<p>GraphicPy runs <strong>inside MedICS</strong> as an extension (Python 3.11+). It uses <a href="https://github.com/jchanvfx/NodeGraphQt">NodeGraphQt</a> for the canvas. Package nodes need the corresponding libraries installed in the same environment as MedICS (for example <code>numpy</code>, <code>opencv-python</code>, <code>scikit-image</code>).</p>
+<p>Install or update the extension with your usual MedICS extension workflow (or <code>uv pip install</code> / <code>pip install</code> from this repository when developing).</p>
+<hr /></article>
+      <nav class="docs-pager"><a href="../extensions.html">← All extensions</a></nav>
+    </main>
+  </div>
+</body>
+</html>
