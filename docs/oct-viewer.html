@@ -104,8 +104,8 @@ detected by filename suffix (see <a href="#paired-files">Paired files</a>).</p>
 <p>A volume is expected as a 3-D array <code>(frames, depth, width)</code>. Segmentation is
 a set of per-B-scan layer curves (see <a href="#layer-names">Layer names</a>).</p>
 <h2 id="window-layout">Window layout</h2>
-<p>The left panel has <strong>File</strong> and <strong>Transfer</strong> tabs, followed by frame, metadata, flattening, Analyzer and slab controls. Drag a workspace variable onto the window to load it; the former Workspace selector tab is hidden. <strong>Transfer</strong> sends loaded data back to the workspace.</p>
-<p>Use the <strong>Analyzer</strong> checkboxes to show or hide OCT Enface, OCTA Enface, Thickness and Vessel Density. The Skeleton control is hidden. A hidden panel retains its settings when reopened.</p>
+<p>The left panel has <strong>File</strong> and <strong>Transfer</strong> tabs, followed by frame, metadata, flattening, Analyzer and slab controls. Drag a workspace variable onto the window to load it. <strong>Transfer</strong> sends loaded data back to the workspace.</p>
+<p>Use the <strong>Analyzer</strong> checkboxes to show or hide OCT Enface, OCTA Enface, Thickness and Vessel Density panels.</p>
 <p>The status bar (green) shows load progress, mouse coordinates, pixel
 intensity, and volume shape.</p>
 <h2 id="load-data">Load data</h2>
@@ -331,7 +331,7 @@ valid RPEBM surface.</p>
 (<a href="https://pypi.org/project/medics-ext-retinal-layer-segmentation/">medics-ext-retinal-layer-segmentation</a>);
 this viewer displays and uses those results.</p>
 <h2 id="transforms">Transforms</h2>
-<p>The <strong>Flatten</strong> control applies to the currently loaded volumes. Permute, Flip Axis and ROI controls are currently hidden; the viewer uses the full depth.</p>
+<p>The <strong>Flatten</strong> control applies to the currently loaded volumes.</p>
 <table>
 <thead>
 <tr>
@@ -350,7 +350,7 @@ this viewer displays and uses those results.</p>
 shown. Segmentation curves are updated to stay aligned with the flattened
 data.</p>
 <h2 id="metadata-and-physical-size">Metadata and physical size</h2>
-<p>Click <strong>Metadata</strong> to review and edit patient and image/study information, laterality, physical scan width and height, and axial spacing. Source acquisition information is hidden by default and can be expanded for read-only review. Set physical size and axial spacing to the acquisition values so thickness measurements and ETDRS metrics use the correct scale. Thickness display limits and ETDRS thickness values are in micrometres.</p>
+<p>Click <strong>Metadata</strong> to review and edit patient and image/study information, laterality, physical scan width and height, and axial spacing. Set physical size and axial spacing to the acquisition values so thickness measurements and ETDRS metrics use the correct scale. Thickness display limits and ETDRS thickness values are in micrometres.</p>
 <h2 id="send-data-to-the-workspace">Send data to the workspace</h2>
 <p>On the <strong>Transfer</strong> tab:</p>
 <ol>
@@ -445,9 +445,7 @@ segmentation, quantification, custom scripts).</p>
 </tr>
 </tbody>
 </table>
-<h2 id="vessel-skeleton-and-projection-defaults">Vessel skeleton and projection defaults</h2>
-<p>The Vessel Skeleton analyzer is currently hidden. It thresholds the selected OCTA slab projection, skeletonizes the vessel mask, and removes 2-D 8-connected skeleton components of five pixels or fewer. The remaining native-resolution skeleton is used for its pixel-count metric. Vessel Density and Skeleton default to <strong>Maximum</strong> projection; the currently hidden Fractal Dimension panel defaults to <strong>Mean</strong>. Projection choices are retained when a panel is hidden and reopened during the same viewer session.</p>
-<h2 id="etdrs-statistics-and-hidden-analyzers">ETDRS statistics and hidden analyzers</h2>
+<h2 id="etdrs-statistics">ETDRS statistics</h2>
 <p>Each en-face context menu includes <strong>ETDRS gride</strong> with <strong>show gride</strong> and
 <strong>export metrics</strong>. The grid shows the nine 1/3/6 mm ETDRS sectors and their
 current values. Values update when the input, slab or projection changes.
@@ -478,34 +476,11 @@ When laterality is unknown, the grid is drawn without temporal and nasal labels.
 <td>Mean thickness in micrometres</td>
 </tr>
 <tr>
-<td>retinal fluid / Drusen</td>
-<td>Mean slab voxel count per en-face pixel; total voxel count also exported</td>
-</tr>
-<tr>
-<td>Geographic Atrophy / Nonperfusion area</td>
-<td>Total affected area in pixels squared and mm squared</td>
-</tr>
-<tr>
 <td>Vessel Density</td>
 <td>Mean vessel fraction, from 0 to 1</td>
 </tr>
-<tr>
-<td>Vessel Skeleton</td>
-<td>Total skeleton pixel count at native resolution</td>
-</tr>
-<tr>
-<td>Fractal Dimension</td>
-<td>Box-counting dimension of the region's binary OCTA vessels</td>
-</tr>
 </tbody>
-</table>
-<p>The currently hidden <strong>Fractal Dimension</strong> analyzer displays a local dimension map using
-a sliding 32 x 32 pixel window. Vessels are selected by Otsu thresholding
-the current OCTA slab projection. Each sector's exported dimension is fitted
-independently from occupied box counts at power-of-two sizes; it is not the mean
-of the displayed local values. Empty masks and masks with fewer than three
-usable box scales report NaN. The hidden fluid, drusen, GA and nonperfusion analyzers require
-their corresponding labels; opening a panel does not create these segmentations.</p></article>
+</table></article>
       <nav class="docs-pager"><a href="../extensions.html">← All extensions</a></nav>
     </main>
   </div>

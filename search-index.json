@@ -2271,7 +2271,7 @@
    "section": "Window layout",
    "id": "window-layout",
    "url": "docs/oct-viewer.html#window-layout",
-   "text": "Window layout The left panel has File and Transfer tabs, followed by frame, metadata, flattening, Analyzer and slab controls. Drag a workspace variable onto the window to load it; the former Workspace selector tab is hidden. Transfer sends loaded data back to the workspace. Use the Analyzer checkboxes to show or hide OCT Enface, OCTA Enface, Thickness and Vessel Density. The Skeleton control is hidden. A hidden panel retains its settings when reopened. The status bar (green) shows load progress, mouse coordinates, pixel intensity, and volume shape."
+   "text": "Window layout The left panel has File and Transfer tabs, followed by frame, metadata, flattening, Analyzer and slab controls. Drag a workspace variable onto the window to load it. Transfer sends loaded data back to the workspace. Use the Analyzer checkboxes to show or hide OCT Enface, OCTA Enface, Thickness and Vessel Density panels. The status bar (green) shows load progress, mouse coordinates, pixel intensity, and volume shape."
   },
   {
    "page": "docs/oct-viewer.html",
@@ -2415,7 +2415,7 @@
    "section": "Transforms",
    "id": "transforms",
    "url": "docs/oct-viewer.html#transforms",
-   "text": "Transforms The Flatten control applies to the currently loaded volumes. Permute, Flip Axis and ROI controls are currently hidden; the viewer uses the full depth. Control What it does Flatten None , Fitting , or RPE-BM . Fitting / RPE-BM axially flatten the retina (and OCTA, if loaded) so en-face slabs follow anatomy. RPE-BM uses the RPEBM curve. Flattening can take a few seconds on large volumes; a progress dialog is shown. Segmentation curves are updated to stay aligned with the flattened data."
+   "text": "Transforms The Flatten control applies to the currently loaded volumes. Control What it does Flatten None , Fitting , or RPE-BM . Fitting / RPE-BM axially flatten the retina (and OCTA, if loaded) so en-face slabs follow anatomy. RPE-BM uses the RPEBM curve. Flattening can take a few seconds on large volumes; a progress dialog is shown. Segmentation curves are updated to stay aligned with the flattened data."
   },
   {
    "page": "docs/oct-viewer.html",
@@ -2423,7 +2423,7 @@
    "section": "Metadata and physical size",
    "id": "metadata-and-physical-size",
    "url": "docs/oct-viewer.html#metadata-and-physical-size",
-   "text": "Metadata and physical size Click Metadata to review and edit patient and image/study information, laterality, physical scan width and height, and axial spacing. Source acquisition information is hidden by default and can be expanded for read-only review. Set physical size and axial spacing to the acquisition values so thickness measurements and ETDRS metrics use the correct scale. Thickness display limits and ETDRS thickness values are in micrometres."
+   "text": "Metadata and physical size Click Metadata to review and edit patient and image/study information, laterality, physical scan width and height, and axial spacing. Set physical size and axial spacing to the acquisition values so thickness measurements and ETDRS metrics use the correct scale. Thickness display limits and ETDRS thickness values are in micrometres."
   },
   {
    "page": "docs/oct-viewer.html",
@@ -2492,18 +2492,10 @@
   {
    "page": "docs/oct-viewer.html",
    "pageTitle": "OCTAnalyzer",
-   "section": "Vessel skeleton and projection defaults",
-   "id": "vessel-skeleton-and-projection-defaults",
-   "url": "docs/oct-viewer.html#vessel-skeleton-and-projection-defaults",
-   "text": "Vessel skeleton and projection defaults The Vessel Skeleton analyzer is currently hidden. It thresholds the selected OCTA slab projection, skeletonizes the vessel mask, and removes 2-D 8-connected skeleton components of five pixels or fewer. The remaining native-resolution skeleton is used for its pixel-count metric. Vessel Density and Skeleton default to Maximum projection; the currently hidden Fractal Dimension panel defaults to Mean . Projection choices are retained when a panel is hidden and reopened during the same viewer session."
-  },
-  {
-   "page": "docs/oct-viewer.html",
-   "pageTitle": "OCTAnalyzer",
-   "section": "ETDRS statistics and hidden analyzers",
-   "id": "etdrs-statistics-and-hidden-analyzers",
-   "url": "docs/oct-viewer.html#etdrs-statistics-and-hidden-analyzers",
-   "text": "ETDRS statistics and hidden analyzers Each en-face context menu includes ETDRS gride with show gride and export metrics . The grid shows the nine 1/3/6 mm ETDRS sectors and their current values. Values update when the input, slab or projection changes. Transpose and display contrast do not change the measurements. Native OCT/OCTA panels also support repositioning the grid with Draw Center Point . ETDRS example. The Vessel Density panel displays the central, inner and outer sector values over the en-face map. Whole reports the vessel fraction across the valid image. CSV exports contain all nine"
+   "section": "ETDRS statistics",
+   "id": "etdrs-statistics",
+   "url": "docs/oct-viewer.html#etdrs-statistics",
+   "text": "ETDRS statistics Each en-face context menu includes ETDRS gride with show gride and export metrics . The grid shows the nine 1/3/6 mm ETDRS sectors and their current values. Values update when the input, slab or projection changes. Transpose and display contrast do not change the measurements. Native OCT/OCTA panels also support repositioning the grid with Draw Center Point . ETDRS example. The Vessel Density panel displays the central, inner and outer sector values over the en-face map. Whole reports the vessel fraction across the valid image. CSV exports contain all nine sectors plus Whole ,"
   },
   {
    "page": "docs/volume-viewer.html",
