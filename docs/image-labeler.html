@@ -23,7 +23,7 @@
       <header class="docs-hero"><div class="tag">Documents · Official Extensions</div><h1>Image Labeler</h1><p>A toolbox for labeling and annotating 2D images with support for multiple label types and annotation workflows.</p></header>
       <article class="docs-content"><h1 id="medics-image-labeler">MedICS Image Labeler</h1>
 <p><img alt="The extension workspace before loading data." src="../assets/img/extensions/image-labeler/main-window-cua.png" /></p>
-<p>A 2D image annotation extension for <a href="https://Medical-Image-Computing-Suite.github.io">MedICS</a>. Paint pixel-level semantic labels on medical images, manage multiple label maps per case, and export results in standard formats.</p>
+<p>Image Labeler lets you paint pixel-level labels on 2D images, manage label classes and maps, and save the results for later review.</p>
 <hr />
 <h2 id="installation">Installation</h2>
 <h3 id="as-a-medics-extension-recommended">As a MedICS extension (recommended)</h3>
@@ -37,8 +37,8 @@
 <p>After installation, restart MedICS. The extension appears as <strong>Image Labeler</strong> in the extensions list.</p>
 <h3 id="standalone-mode-without-the-full-medics-ui">Standalone mode (without the full MedICS UI)</h3>
 <p>You can run the labeler as a standalone window for local testing:</p>
-<pre><code class="language-bash">git clone &lt;this-repo&gt;
-cd medics-ext-image-labeler
+<pre><code class="language-bash">git clone https://github.com/Medical-Image-Computing-Suite/MedICS-ext-image-labeler.git
+cd MedICS-ext-image-labeler
 uv sync
 uv run python main.py
 </code></pre>

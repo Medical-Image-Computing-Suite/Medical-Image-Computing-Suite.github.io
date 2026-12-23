@@ -26,7 +26,7 @@
 <p>Image Registration aligns images on a shared canvas. Import images, inspect their overlap, estimate a transform from feature points or a deformation field, and export the result. Work can be saved as a project for later review.</p>
 <p><img alt="Image Registration workspace with an empty project." src="../assets/img/extensions/image-registration/main-window-cua.png" /></p>
 <h2 id="open-and-start-a-project">Open and start a project</h2>
-<p>Install and load Image Registration in the MedICS extension manager, then open it from the activity bar. The host must provide its registration and image engines. The workspace has a toolbar at the top, a project and image list on the left, a shared canvas in the center, and controls and log on the right.</p>
+<p>Install and load Image Registration in the MedICS extension manager, then open it from the activity bar. The workspace has a project and image list on the left, a shared canvas in the center, and registration controls and a log on the right.</p>
 <table>
 <thead>
 <tr>
@@ -82,7 +82,6 @@
 </tbody>
 </table>
 <h2 id="example-align-two-overlapping-images">Example: align two overlapping images</h2>
-<p><img alt="Feature-point and deformation controls." src="../assets/img/extensions/image-registration/registration-controls-cua.png" /></p>
 <ol>
 <li>Create a project and use <strong>Import file</strong> to load two images containing common features. Add them to the canvas and select the image to adjust.</li>
 <li>Select both images on the canvas, or leave fewer than two selected to use all loaded images. The first image in the chosen group is the reference. Choose a feature detector such as <strong>ORB</strong>, set the maximum number of points per detection pass, and click <strong>Detect</strong>. Enable <strong>Show points</strong> to inspect them.</li>
@@ -149,14 +148,7 @@
 </table>
 <p>Feature matching operates on 2-D images. When at least two images are selected, the first image in that group is used as reference and the others are moving images. Otherwise the operation uses the loaded canvas images, with the first as reference. <strong>Quick Registration</strong> runs feature registration across the loaded images. Inspect the points and resulting overlap, especially with weak texture or limited overlap.</p>
 <h2 id="canvas-and-context-menu">Canvas and context menu</h2>
-<p>Use the canvas to inspect the common coordinate system. Right-click the canvas for <strong>View All</strong>, <strong>Select all</strong> and <strong>Background...</strong>. Right-click an image for stacking order actions, <strong>Rotate</strong>, <strong>Resize</strong> and <strong>Deformation Field</strong>. These modes alter the selected item's placement or deformation. Review the image boundary and overlap after a manual edit, then save the project if you need to continue later.</p>
-<h2 id="example-retry-a-feature-fit">Example: retry a feature fit</h2>
-<ol>
-<li>Import two overlapping images and place both on the canvas. Select the two images and confirm which is treated as the reference.</li>
-<li>Choose <strong>ORB</strong>, click <strong>Detect</strong>, then <strong>Pair points</strong>. Check the point and pair counts and inspect the pair lines.</li>
-<li>Run registration. Compare alignment at several image locations. If the fit is poor, click <strong>Undo</strong>, clear points, change the detector or point limit, and repeat.</li>
-<li>Choose the fusion mode for the intended export. Save the project and export the result, checking the geometry and visual alignment.</li>
-</ol></article>
+<p>Use the canvas to inspect the common coordinate system. Right-click the canvas for <strong>View All</strong>, <strong>Select all</strong> and <strong>Background...</strong>. Right-click an image for stacking order actions, <strong>Rotate</strong>, <strong>Resize</strong> and <strong>Deformation Field</strong>. These modes alter the selected item's placement or deformation. Review the image boundary and overlap after a manual edit, then save the project if you need to continue later.</p></article>
       <nav class="docs-pager"><a href="../extensions.html">← All extensions</a></nav>
     </main>
   </div>

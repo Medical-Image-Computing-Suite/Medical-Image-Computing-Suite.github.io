@@ -23,7 +23,7 @@
       <header class="docs-hero"><div class="tag">Documents · Official Extensions</div><h1>Volume Viewer</h1><p>3D/2D medical volume visualization with GPU-accelerated rendering and multi-planar reconstruction</p></header>
       <article class="docs-content"><h1 id="volume-viewer-for-medics">Volume Viewer for MedICS</h1>
 <p><img alt="The extension workspace before loading data." src="../assets/img/extensions/volume-viewer/main-window-cua.png" /></p>
-<p>GPU-accelerated 3D visualization of medical volumes inside <a href="https://Medical-Image-Computing-Suite.github.io">MedICS</a>. Overlay several datasets, switch among volume / surface / mesh / slice rendering, crop with interactive clip widgets, and export snapshots or camera-path movies.</p>
+<p>Volume Viewer displays 3D data in <a href="https://Medical-Image-Computing-Suite.github.io">MedICS</a>. Load one or more volumes, adjust their appearance, crop the view, and save snapshots or movies.</p>
 <p>Category: <strong>Visualization</strong></p>
 <hr />
 <h2 id="requirements">Requirements</h2>
@@ -119,17 +119,17 @@
 <li><strong>Workspace variables</strong> from the MedICS variable tree (<code>ws.&lt;name&gt;</code>). 3-D NumPy arrays become volumes.</li>
 </ul>
 <h3 id="from-the-workspace">From the workspace</h3>
-<p>You can also save a volume <strong>back</strong> to the workspace with the 📥 button on that volume’s card (see <a href="#volume-list">Volume list</a>).</p>
+<p>To save the loaded voxel data to the workspace, use the 📥 button on that volume’s card (see <a href="#volume-list">Volume list</a>).</p>
 <hr />
 <h2 id="worked-example-inspect-a-synthetic-volume">Worked example: inspect a synthetic volume</h2>
 <p>Download the <a href="../assets/img/extensions/volume-viewer/example-volume.tif">synthetic TIFF stack</a>. It contains 32 grayscale frames of 128 x 128 pixels with a simple ellipsoid-like object and no patient information.</p>
 <ol>
 <li>Open <strong>Volume Viewer</strong>, choose <strong>File &gt; Load Volume...</strong>, and select the TIFF. The volume appears in the 3D view and a card named <code>example-volume.tif</code> appears on the right. The status bar confirms that it was loaded.</li>
 <li>On the card, open <strong>Mode</strong> and select <strong>Surface</strong>. Leave the threshold at 180 for this example. Left-drag in the 3D view to rotate the object. The stepped surface reflects the discrete input slices; the appearance depends on the viewing angle and rendering settings.</li>
-<li>To pass the original voxel array into the MedICS workspace, click the card's <strong>Save to Workspace</strong> button and enter <code>synthetic_volume</code>. The status bar confirms the name. In the Variables panel, the verified output has shape <code>(32, 128, 128)</code> and type <code>uint8</code>.</li>
+<li>To send the displayed voxel data to the MedICS workspace, click the card's <strong>Save to Workspace</strong> button and enter <code>synthetic_volume</code>. The status bar confirms the name. In the Variables panel, the verified output has shape <code>(32, 128, 128)</code> and type <code>uint8</code>.</li>
 </ol>
 <p><img alt="Synthetic volume in Surface mode after rotation, with its volume controls." src="../assets/img/extensions/volume-viewer/example-surface-cua.png" /></p>
-<p>The workspace output is the loaded raw volume, not a screenshot or an exported surface mesh. Rendering mode, threshold, and camera orientation change the display; check spacing and calibration separately when using real data.</p>
+<p>The workspace output is the viewer's current 8-bit voxel array, not a screenshot or surface mesh. This example starts with uint8 data, so its values are preserved. Other input types can be rounded or scaled to 8-bit when loaded, and display-range adjustments can change that array. Keep the original data when you need quantitative values or the original precision.</p>
 <hr />
 <h2 id="navigate-the-3d-view">Navigate the 3D view</h2>
 <table>

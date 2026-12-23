@@ -22,12 +22,9 @@
     <main class="docs-main">
       <header class="docs-hero"><div class="tag">Documents · Official Extensions</div><h1>Volume Labeler</h1><p>A toolbox for labeling and annotating 3D volumetric data with support for slice-by-slice annotation and 3D visualization.</p></header>
       <article class="docs-content"><h2 id="overview">Overview</h2>
-<p><strong>Volume Labeler</strong> annotates 3D volume data. Paint labels directly on the cross-sections or
-on the top-down projection, keep the work inside a layer slab so you never mark the wrong tissue,
-measure how much of each label you have drawn, and save the result as a label map for later use.
-Everything runs locally, your data never leave the machine.</p>
+<p><strong>Volume Labeler</strong> lets you annotate 3D data on cross-sections and en-face projections. You can restrict painting to a slab between two boundary curves, review label measurements, and save the label map for later use. Processing runs on your computer.</p>
 <p><a href="../assets/img/extensions/volume-labeler/main-window.png"><img alt="Volume Labeler. A load and label panel on the left, the painting toolbox along the top, and the B-frame, en face and 3D views on the right." src="../assets/img/extensions/volume-labeler/main-window.png" /></a></p>
-<p><strong>Volume Labeler.</strong> The load and label panel on the left, the painting toolbox along the top, and the B-frame, en face and 3D views filling the rest of the window.</p>
+<p><strong>Volume Labeler.</strong> The example shows label overlays on the B-frame and en-face views. The lower-right 3D panel is empty in this capture.</p>
 <h3 id="what-you-can-do">What you can do</h3>
 <ul>
 <li>Load a volume, an optional second volume, boundary curves, and a previously saved label map.</li>
@@ -184,7 +181,7 @@ an <strong>Overlay</strong>, <strong>Label Data</strong> or <strong>Boundary Dat
 <p>Click <strong>Load Boundaries…</strong> to load layer curves (<code>.json</code>, <code>.mat</code>, <code>.med</code>,
 <code>.dcm</code>). Then choose the <strong>Upper</strong> and <strong>Lower</strong> layers and, if needed, nudge each
 one with its offset. The slab between them drives the en face projection and shades the B-frames, so
-painting stays inside the tissue you care about. See <a href="#frame">Frames &amp; the slab</a>.</p>
+painting stays inside the tissue you care about. See <a href="#frames-the-slab">Frames &amp; the slab</a>.</p>
 <h3 id="label-maps">Label maps</h3>
 <p>Click <strong>Load Label Map…</strong> to bring back a saved map (<code>.tiff</code>, <code>.med</code>, <code>.mat</code>,
 <code>.png</code>). Maps written by this extension store their data under a <code>label</code> tag, so they
@@ -588,14 +585,14 @@ through the volume.</p>
 </tr>
 <tr>
 <td><strong>Projection</strong></td>
-<td>On the en face view: <em>Mean</em>, <em>Maximum</em>, <em>Minimun</em> or <em>Thickness</em>. The mode replots the projection.</td>
+<td>On the en face view: <em>Mean</em>, <em>Maximum</em>, <em>Minimum</em> or <em>Thickness</em>. The mode replots the projection.</td>
 </tr>
 </tbody>
 </table>
 <p><a href="../assets/img/extensions/volume-labeler/gif/label-transparency.gif"><img alt="Changing the label transparency so the image shows through the overlay." src="../assets/img/extensions/volume-labeler/gif/label-transparency.gif" /></a></p>
 <p><strong>Label transparency.</strong> Lower the value to see the image underneath the labels.</p>
 <p><a href="../assets/img/extensions/volume-labeler/gif/enface-projection.gif"><img alt="Cycling the en face projection between Mean, Maximum, Minimum and Thickness." src="../assets/img/extensions/volume-labeler/gif/enface-projection.gif" /></a></p>
-<p><strong>en face projection modes.</strong> Cycle <em>Mean</em>, <em>Maximum</em>, <em>Minimun</em> and <em>Thickness</em> to change how the slab is projected.</p>
+<p><strong>en face projection modes.</strong> Cycle <em>Mean</em>, <em>Maximum</em>, <em>Minimum</em> and <em>Thickness</em> to change how the slab is projected.</p>
 <h3 id="b-frame-context-menu">B-frame context menu</h3>
 <p>Right-click inside a B-frame for display and export actions.</p>
 <p><a href="../assets/img/extensions/volume-labeler/context-menu-bframe.png"><img alt="The B-frame context menu with boundary, save and workspace entries." src="../assets/img/extensions/volume-labeler/context-menu-bframe.png" /></a></p>

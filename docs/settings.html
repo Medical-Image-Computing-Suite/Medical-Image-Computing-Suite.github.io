@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Settings &amp; preferences — MedICS Documentation</title>
-  <meta name="description" content="The Settings dialog: appearance, logging, window behaviour, extensions, the AI provider and the MedICS token." />
+  <meta name="description" content="The Settings dialog: appearance, logging, window behaviour, extensions and the AI provider." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../css/style.css" />
@@ -50,7 +50,7 @@
       <header class="docs-hero">
         <div class="tag">Documents · Basics</div>
         <h1>Settings &amp; preferences</h1>
-        <p>Appearance, logging, window behaviour, extensions, the AI provider and the MedICS token.</p>
+        <p>Appearance, logging, window behaviour, extensions and the AI provider.</p>
       </header>
       <article class="docs-content">
 <h2 id="settings-preferences">Settings &amp; preferences</h2>
@@ -63,18 +63,16 @@ same dialog on its <em>Chat / Agent</em> tab.</p>
     <a href="../assets/img/components/general_settings.png" target="_blank" rel="noopener">
       <img loading="lazy" src="../assets/img/components/general_settings.png" alt="Preferences — the general settings" width="1050" height="1012" />
     </a>
-    <figcaption><strong>Preferences.</strong> Appearance, window behaviour, logging, chat and the MedICS
-    token, grouped in a single dialog.</figcaption>
+    <figcaption><strong>Preferences.</strong> Appearance, window behaviour, logging, extensions and chat settings.</figcaption>
   </figure>
 </div>
-<p>The dialog is split into four tabs:</p>
+<p>The dialog has three tabs:</p>
 <div class="table-wrap"><table>
 <thead><tr><th>Tab</th><th>What you set there</th></tr></thead>
 <tbody>
 <tr><td><strong>General</strong></td><td>Theme, logging and window behaviour.</td></tr>
 <tr><td><strong>Extensions</strong></td><td>Install, update, enable and remove extensions.</td></tr>
 <tr><td><strong>Chat / Agent</strong></td><td>The AI provider, model, keys and the agent harness.</td></tr>
-<tr><td><strong>MedICS Token</strong></td><td>Your license token and its status.</td></tr>
 </tbody></table></div>
 <p>Three buttons sit along the bottom of every tab:</p>
 <div class="table-wrap"><table>
@@ -112,8 +110,7 @@ from the tray menu always exits completely.</p>
 
 <h3 id="chat-agent-tab">Chat / Agent</h3>
 <p>Everything the <a href="ai-assistant.html">AI assistant</a> needs: which model provider to use, your key, and
-how the assistant is hosted. Your API keys are stored separately from the other settings and are
-never committed anywhere.</p>
+how the assistant is hosted. API keys are stored separately from the other settings in the MedICS secrets file. Keep that file out of shared projects and version control.</p>
 
 <h4 id="agent-ui">Agent UI</h4>
 <div class="table-wrap"><table>
@@ -202,25 +199,13 @@ terminal. The panel also shows the command's output if something goes wrong.</p>
 <p class="anchor-note">Extensions install into MedICS's own Python environment, so no separate setup is
 required. See <a href="../extensions.html">Extensions</a> for how extensions add tools and panels.</p>
 
-<h3 id="medics-token-tab">MedICS Token</h3>
-<p>Where you check and enter your MedICS license token.</p>
-<h4 id="license-information">License Information</h4>
-<p>Read-only fields describing the current license — <strong>Token ID</strong>, <strong>Email</strong>, <strong>Plan Type</strong>,
-<strong>Start Date</strong>, <strong>Expire Date</strong>, <strong>Last Checked</strong> and <strong>Status</strong>. The status reads
-<em>Free mode — no token configured</em> before a token is entered, and <em>✓ Valid</em> once one is validated.</p>
-<h4 id="validate-token">Validate Token</h4>
-<p>Paste a token — the format is <code>XXXX-XXXX-XXXX-XXXX</code> — and click <strong>Validate</strong> to check it with
-the license server; a valid token is saved automatically and the License Information above is
-refreshed. The section also links to how to request a token.</p>
-<h4 id="remove-token">Remove Token</h4>
-<p><strong>Remove Token</strong> returns MedICS to Free mode: free-tier extensions stay available, while paid
-features are disabled until a valid token is entered again.</p>
+
       </article>
       <nav class="docs-pager"><a class="prev" href="interface.html"><span>&#8592; Previous</span>Interface &amp; components</a><a class="next" href="toolboxes.html"><span>Next &#8594;</span>Toolboxes</a></nav>
     </main>
     <aside class="docs-toc">
       <div class="docs-toc__title">On this page</div>
-      <nav><ul><li><a class="lvl-2" href="#settings-preferences">Settings &amp; preferences</a></li><li><a class="lvl-3" href="#general-tab">General</a></li><li><a class="lvl-3" href="#chat-agent-tab">Chat / Agent</a></li><li><a class="lvl-3" href="#extension-manager">Extensions</a></li><li><a class="lvl-3" href="#medics-token-tab">MedICS Token</a></li></ul></nav>
+      <nav><ul><li><a class="lvl-2" href="#settings-preferences">Settings &amp; preferences</a></li><li><a class="lvl-3" href="#general-tab">General</a></li><li><a class="lvl-3" href="#chat-agent-tab">Chat / Agent</a></li><li><a class="lvl-3" href="#extension-manager">Extensions</a></li></ul></nav>
     </aside>
   </div>
   <footer class="footer">

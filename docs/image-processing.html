@@ -24,7 +24,7 @@
       <article class="docs-content"><h1 id="image-processing">Image Processing</h1>
 <p><img alt="Image Processing workspace before loading an image." src="../assets/img/extensions/image-processing/main-window-cua.png" /></p>
 <h2 id="overview">Overview</h2>
-<p>Image Processing provides a collection of image processing and analysis operations in a MedICS tab. Load a 2-D image or a frame stack, choose an operation, inspect its preview, and save the result to a file or the MedICS workspace. The original image and processing history remain available during the session.</p>
+<p>Image Processing applies filters and analysis operations to a 2D image or frame stack. Load an image, choose an operation, review its preview, and save the result to a file or the MedICS workspace. The original image and processing history remain available during the session.</p>
 <h2 id="requirements-and-installation">Requirements and installation</h2>
 <p>Install MedICS and the extension in the same Python environment. In MedICS, use <strong>Extensions &gt; Manager</strong> to install and load Image Processing, then open it from the activity bar or the Extensions menu. Alternatively install <code>medics-ext-image-processing</code> in the MedICS environment and restart MedICS.</p>
 <h2 id="quick-start">Quick start</h2>
@@ -167,6 +167,34 @@
 <h2 id="parameters-preview-and-frame-scope">Parameters, preview and frame scope</h2>
 <p>An operation with parameters opens a dialog containing the relevant numeric controls, choices or checkboxes. Changing a parameter updates the preview where supported. The dialog reports preview progress or failure. <strong>OK</strong> accepts the parameters; <strong>Cancel</strong> restores the previously committed image. On a stack, this preview shows the selected frame. For frame-by-frame operations, after accepting the parameters choose <strong>Current frame</strong>, <strong>All frames</strong>, or <strong>Cancel</strong>. Processing all frames may take longer; watch the status bar.</p>
 <p>To compare smoothing strengths, load an image, choose <strong>Filtering &gt; Gaussian Blur</strong>, adjust the parameter while watching fine structures, then select <strong>OK</strong>. If detail is lost, inspect the earlier History entry or use <strong>Reset</strong> and try a smaller setting. Display contrast can affect visual comparison, so inspect numerical results when quantitative fidelity matters.</p>
+<h2 id="bilateral-filter-performance-and-methods">Bilateral filter performance and methods</h2>
+<p><strong>Filtering &gt; Bilateral</strong> and <strong>Denoising &gt; Bilateral Denoise</strong> offer two methods:</p>
+<ul>
+<li><strong>fast</strong> (default): optimized OpenCV processing with a circular neighborhood
+  extending to three spatial sigmas. Color channels are filtered independently.</li>
+<li><strong>exact</strong>: the existing core filter with a square neighborhood extending to
+  three spatial sigmas on each axis. Choose this to reproduce earlier results.</li>
+</ul>
+<p>Both use reflected image boundaries, but their neighborhoods differ, so fast
+results are approximate. Volumes, physical units, calibrated intensities and
+non-finite inputs use the core to retain its spatial and value-domain rules.
+Frame-by-frame processing of a stack can use the fast path for each eligible frame.
+The spatial sigma slider is capped at 32 pixels because neighborhood cost grows
+quadratically. Changing sigma range controls which intensity differences are
+smoothed; it does not reduce the size of the spatial neighborhood.</p>
+<p>On a 512 x 512 float test image, sigma space 3 and sigma range 0.1 took 1.43 seconds
+in exact mode and 16 ms in fast mode. RMSE between outputs was 0.000150 on the
+image's 0-to-1 range. These timings depend on image size, parameters and hardware.</p>
+<h2 id="convert-rgb-rgba-to-grayscale">Convert RGB / RGBA to grayscale</h2>
+<p>Choose <strong>Transforms &gt; RGB / RGBA to Grayscale</strong>, or search for <strong>Grayscale</strong>.
+The command replaces three color channels (or four channels including alpha) with
+one luminance channel using <code>0.299 R + 0.587 G + 0.114 B</code>. Alpha is ignored.
+Pixel dtype and spatial calibration are retained. For a color stack, choose the
+frame scope; <strong>all frames</strong> produces a single-channel stack. The original remains
+available in History. Already grayscale input remains grayscale.</p>
+<p>Algorithms that require scalar intensities, such as Canny, adaptive threshold,
+scikit-image segmentation and FFT, use grayscale luminance when given color input.
+Flip, resize and crop preserve the color channels.</p>
 <h2 id="display-and-navigation">Display and navigation</h2>
 <p>Use the frame controls below a stack to inspect individual slices. Under <strong>Analysis</strong>, <strong>Histogram</strong> shows or hides the colormap and intensity histogram. <strong>Right profile</strong> displays the sum of each image row; <strong>Bottom profile</strong> displays the sum of each image column. These are display aids, so record processing parameters and inspect the saved data separately when comparing images.</p>
 <h2 id="draw-and-measure-an-roi">Draw and measure an ROI</h2>

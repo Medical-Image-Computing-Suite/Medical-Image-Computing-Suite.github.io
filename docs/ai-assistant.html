@@ -56,8 +56,7 @@
 <h2 id="ai-assistant">AI assistant</h2>
 <p>MedICS includes an AI assistant that can answer questions and carry out tasks. You can ask it about
 the data you have open, or ask it to do something and it will use the tools it needs — reading
-files, running Python, driving the toolboxes — and report back. Actions that create or change data
-ask for your <strong>approval</strong> first.</p>
+files, running Python and working with the toolboxes. Tool permissions determine which actions require your <strong>approval</strong>.</p>
 <p>The assistant appears in two places, and both share the same conversations:</p>
 <div class="table-wrap"><table>
 <thead><tr><th>Surface</th><th>What it is</th></tr></thead>
@@ -101,8 +100,7 @@ back to that turn.</li>
 </ul>
 
 <h3 id="approvals">Approvals &amp; permissions</h3>
-<p>When the assistant wants to run something that could change your data, it stops and shows an
-<strong>ACTION REQUIRED</strong> card with the tool, the reason and its arguments, and buttons to decide:</p>
+<p>When a tool requires approval, the assistant shows an <strong>ACTION REQUIRED</strong> card with the tool, reason and arguments. The available choices depend on the configured permissions:</p>
 <div class="table-wrap"><table>
 <thead><tr><th>Button</th><th>What it allows</th></tr></thead>
 <tbody>

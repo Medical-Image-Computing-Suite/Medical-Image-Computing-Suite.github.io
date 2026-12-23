@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>OCTAnalyzer — MedICS Documentation</title>
-  <meta name="description" content="Comprehensive OCT viewer tool with visualization and analysis features" />
+  <meta name="description" content="OCT and OCTA analysis workspace with independent en-face panels" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../css/style.css" />
@@ -20,10 +20,10 @@
       <nav><div class="docs-side__group">Getting started</div><ul><li><a href="../document.html">Overview</a></li></ul><div class="docs-side__group">Basics</div><ul><li><a href="interface.html">Interface &amp; components</a></li><li><a href="settings.html">Settings &amp; preferences</a></li></ul><div class="docs-side__group">Features</div><ul><li><a href="toolboxes.html">Toolboxes</a></li><li><a href="ai-assistant.html">AI assistant</a></li></ul><div class="docs-side__group">Official Extensions</div><ul><li><a href="graphicpy.html">GraphicPy</a></li><li><a href="image-labeler.html">Image Labeler</a></li><li><a href="image-processing.html">Image Processing</a></li><li><a href="image-registration.html">Image Registration</a></li><li><a href="oct-octa-enhancement.html">OctOctaEnhancement</a></li><li><a class=is-current href="oct-viewer.html">OCTAnalyzer</a></li><li><a href="retinal-layer-segmentation.html">RetinalLayerSegmentation</a></li><li><a href="volume-labeler.html">Volume Labeler</a></li><li><a href="volume-viewer.html">Volume Viewer</a></li></ul></nav>
     </aside>
     <main class="docs-main">
-      <header class="docs-hero"><div class="tag">Documents · Official Extensions</div><h1>OCTAnalyzer</h1><p>Comprehensive OCT viewer tool with visualization and analysis features</p></header>
-      <article class="docs-content"><h1 id="octanalyzer-formerly-oct-viewer">OCTAnalyzer (formerly OCT Viewer)</h1>
+      <header class="docs-hero"><div class="tag">Documents · Official Extensions</div><h1>OCTAnalyzer</h1><p>OCT and OCTA analysis workspace with independent en-face panels</p></header>
+      <article class="docs-content"><h1 id="octanalyzer">OCTAnalyzer</h1>
 <p><img alt="OCTAnalyzer showing linked B-scans, OCT and OCTA en-face projections, thickness and vessel density maps." src="../assets/img/extensions/oct-viewer/main-window-cua.png" /></p>
-<p><strong>OCTAnalyzer example.</strong> The loaded volume is shown at frame 194 of 400, with slab boundaries on the B-scans and corresponding en-face maps.</p>
+<p><strong>OCTAnalyzer example.</strong> The loaded volume is shown at frame 194 of 400, with slab boundaries on the B-scans and corresponding en-face maps. The sidebar in this capture predates the current slab layout; see the controls image below for the current layout.</p>
 <p>Interactive viewer for optical coherence tomography (OCT) and OCT angiography
 (OCTA) volumes, built as a MedICS extension. Use it to load scans, scroll
 B-scans, generate en-face slabs, overlay layer segmentation, and send volumes
@@ -105,7 +105,7 @@ detected by filename suffix (see <a href="#paired-files">Paired files</a>).</p>
 a set of per-B-scan layer curves (see <a href="#layer-names">Layer names</a>).</p>
 <h2 id="window-layout">Window layout</h2>
 <p>The left panel has <strong>File</strong> and <strong>Transfer</strong> tabs, followed by frame, metadata, flattening, Analyzer and slab controls. Drag a workspace variable onto the window to load it; the former Workspace selector tab is hidden. <strong>Transfer</strong> sends loaded data back to the workspace.</p>
-<p>The <strong>Analyzer</strong> checkboxes below Flatten show or hide OCT Enface, OCTA Enface, Thickness, Vessel Density and Skeleton panels. Other analyzer controls are currently hidden. Only OCT and OCTA are enabled initially. Hover over the sidebar controls and panel tools for descriptions. Hiding a panel retains it for reopening; changes made while hidden are applied when it is shown again.</p>
+<p>Use the <strong>Analyzer</strong> checkboxes to show or hide OCT Enface, OCTA Enface, Thickness and Vessel Density. The Skeleton control is hidden. A hidden panel retains its settings when reopened.</p>
 <p>The status bar (green) shows load progress, mouse coordinates, pixel
 intensity, and volume shape.</p>
 <h2 id="load-data">Load data</h2>
@@ -235,7 +235,7 @@ depth with the <strong>+ offset</strong> spin boxes. Sidebar choices set the glo
 </tbody>
 </table>
 <h3 id="contrast-and-colormap">Contrast and colormap</h3>
-<p>Each pane has a color bar and low/high spin boxes. Controls use the finite range of the current image or metric; Vessel Density uses 0 to 1, and the Thickness analyzer uses 0 to 0.5 mm in 0.05 mm steps. The displayed color bar reflects the underlying values. Click the color bar to
+<p>Each pane has a color bar and low/high spin boxes. Controls use the finite range of the current image or metric; Vessel Density uses 0 to 1, and the Thickness analyzer uses 0 to 500 micrometres in 10 micrometre steps. The displayed color bar reflects the underlying values. Click the color bar to
 choose a colormap (grayscale for OCT, the MedICS angiography map — black → red →
 yellow → white — for OCTA by default). Adjust the range to brighten faint vessels
 or compress bright vitreous.</p>

@@ -79,12 +79,12 @@ load them into the workspace, or open a tool from the Activity Bar.</p>
 <thead><tr><th>Menu</th><th>What is in it</th></tr></thead>
 <tbody>
 <tr><td><strong>File</strong></td><td><strong>Open Folder…</strong> (<kbd>Ctrl</kbd>+<kbd>O</kbd>), <strong>Open Workspace…</strong>, <strong>New Window</strong> (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>N</kbd>), <strong>Save</strong>, <strong>Save As…</strong>, <strong>Exit</strong> (<kbd>Ctrl</kbd>+<kbd>Q</kbd>).</td></tr>
-<tr><td><strong>View</strong></td><td><strong>Focus Mode</strong> (<kbd>F11</kbd>), <strong>Theme</strong> (Dark / Light), the panel toggles — <strong>Show Explorer</strong>, <strong>Show Terminal</strong>, <strong>Show Logging</strong>, <strong>Show Variables</strong>, <strong>Results</strong> — and <strong>Agents Window</strong> (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd>).</td></tr>
+<tr><td><strong>View</strong></td><td><strong>Focus Mode</strong> (<kbd>F11</kbd>), <strong>Theme</strong> (Dark / Light), toggles for available panels, and <strong>Agents Window</strong> (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd>) when the assistant is enabled. Results appears when a results surface is available.</td></tr>
 <tr><td><strong>Toolboxes</strong></td><td>A checkbox for each toolbox; ticking it shows or hides that toolbox's Activity Bar icon.</td></tr>
 <tr><td><strong>Extensions</strong></td><td>A checkbox for each installed extension, then <strong>Open Extension Manager…</strong>.</td></tr>
 <tr><td><strong>Image</strong></td><td>Image-processing operations — type conversion, thresholding, transforms, Z-projection. Appears only when a processing extension is installed.</td></tr>
 <tr><td><strong>Process</strong></td><td>Filters, binary morphology, math, enhancement, noise and batch operations. Appears with a processing extension.</td></tr>
-<tr><td><strong>Help</strong></td><td><strong>Documentation</strong> (<kbd>F1</kbd>), <strong>Keyboard Shortcuts</strong> (<kbd>Shift</kbd>+<kbd>F1</kbd>), <strong>MedICS Community Wiki</strong>, <strong>Report a Bug / Send Feedback…</strong>, <strong>Check for Updates…</strong>, <strong>Open Log Folder</strong>, <strong>About MedICS</strong>.</td></tr>
+<tr><td><strong>Help</strong></td><td><strong>Documentation</strong> (<kbd>F1</kbd>), <strong>Show Interface Tour</strong>, a <strong>Replay Guide</strong> for Retinal Layer Segmentation, <strong>Keyboard Shortcuts</strong> (<kbd>Shift</kbd>+<kbd>F1</kbd>), community and feedback links, update check, log folder, and About.</td></tr>
 </tbody></table></div>
 <p class="anchor-note">At the right end of the menu bar sits the <strong>Agents Window ➚</strong> button, which
 opens the assistant in its own window (<a href="ai-assistant.html#the-agents-window">AI assistant</a>).</p>
@@ -161,7 +161,7 @@ to the front. Below it is the folder tree. When no folder is open the panel show
     type. Double-click an entry to inspect or preview it.</figcaption>
   </figure>
 </div>
-<p>Each row shows the variable's <strong>name / index</strong>, its <strong>value</strong> and its <strong>type</strong>. The list is
+<p>Each row shows the variable's <strong>name / index</strong>, its <strong>value</strong> and its <strong>type</strong>. A newly added variable is selected and highlighted so you can spot it. The list is
 live: a variable created in the console, in PyEditor or in a notebook appears here straight away.</p>
 <div class="table-wrap"><table>
 <thead><tr><th>Action</th><th>How</th></tr></thead>
@@ -270,9 +270,7 @@ badge</strong>: it reads <em>no image</em> when nothing is calibrated, otherwise
 image's pixel spacing, slice thickness, frame time and units. Click it to set the scale.</p>
 
 <h3 id="agent-chat">Agent chat</h3>
-<p>The AI assistant docks on the right as the <strong>Chat</strong> panel, and also opens in its own window. Ask
-questions about your data, or hand off a task and it will use the tools it needs — actions that
-change data ask for your <strong>approval</strong> first.</p>
+<p>The AI assistant docks on the right as the <strong>Chat</strong> panel, and also opens in its own window. Ask questions about your data, or hand off a task and it can use tools. Whether a tool needs approval depends on its configured permission.</p>
 <div class="doc-screens doc-screens--narrow">
   <figure class="doc-figure">
     <a href="../assets/img/components/agent_chat.png" target="_blank" rel="noopener">

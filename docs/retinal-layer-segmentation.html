@@ -22,10 +22,7 @@
     <main class="docs-main">
       <header class="docs-hero"><div class="tag">Documents · Official Extensions</div><h1>RetinalLayerSegmentation</h1><p>Comprehensive retinal layer segmentation tool with automated analysis and quantitative features</p></header>
       <article class="docs-content"><h2 id="overview">Overview</h2>
-<p><strong>Retinal Layer Segmentation</strong> runs on OCT volume for segmenting
-retina. It runs a deep-learning model on every B-scan, detects the retinal layer boundaries,
-reconstructs them into smooth curves, and builds a 3-D view of the
-layers across the volume. Everything runs locally. Your data never leave the machine.</p>
+<p><strong>Retinal Layer Segmentation</strong> detects retinal boundaries in OCT volumes. Run the AI model, inspect the curves on each B-scan, make corrections and view the reconstructed layers in 3D. Processing runs on your computer.</p>
 <p>The extension opens its own window, titled <strong>RetinalLayerSegmentation</strong>.</p>
 <p><a href="../assets/img/extensions/retinal-layer-segmentation/mainwindow.png"><img alt="Retinal Layer Segmentation window with the File and Save to WS tabs, metadata and segmentation controls, layer list, and four linked image views." src="../assets/img/extensions/retinal-layer-segmentation/mainwindow.png" /></a></p>
 <p><strong>Retinal Layer Segmentation.</strong> The main window places file loading, metadata, segmentation controls and layer visibility on the left, with linked B-scan, en-face and 3-D views on the right.</p>
@@ -74,7 +71,7 @@ optionally OCTA), then click <strong>Load Data</strong> — or drag files onto t
 any boundary.</p>
 <h4 id="save">Save</h4>
 <p>Use <strong>Save to WS</strong> to send results to the MedICS
-workspace, or <strong>Save</strong> to write files.</p>
+workspace, or <strong>Save Segmentation to File</strong> to write files.</p>
 <h2 id="the-retinal-layer-segmentation-window">The Retinal Layer Segmentation window</h2>
 <p>The window has two areas. The <strong>left panel</strong> holds everything you operate; the
 <strong>right side</strong> shows four linked views of the data.</p>
@@ -281,9 +278,7 @@ preprocessing groups.</p>
 <p><a href="../assets/img/extensions/retinal-layer-segmentation/ai-controls.png"><img alt="AI segmentation button, single-scan, smoothing and rodent options, device selector, ROI, correction and interpolation controls." src="../assets/img/extensions/retinal-layer-segmentation/ai-controls.png" /></a></p>
 <p><strong>Segmentation controls.</strong> Automatic segmentation options and ROI appear above the manual corrector and interpolation controls; saving is below them.</p>
 <h3 id="run-ai-segmentation">Run AI Segmentation</h3>
-<p>Runs the deep-learning model on every B-scan and fills in the layer boundaries. If a GPU device
-is available you are asked which one to use; otherwise it runs on the CPU. Progress and any
-errors are reported in the <a href="#status-bar">status bar</a>.</p>
+<p>Runs the deep-learning model on every B-scan and fills in the layer boundaries. Choose a device from the <strong>Device</strong> dropdown before starting, or leave <strong>AUTO</strong> selected to use the best available device. Progress and errors are reported in the <a href="#status-bar">status bar</a>.</p>
 <h3 id="segmentation-options">Segmentation options</h3>
 <p>These checkboxes are off by default. Hover over a control for its tooltip.</p>
 <ul>
@@ -320,7 +315,7 @@ or one of the three editing tools below.</p>
 </tbody>
 </table>
 <p>The selection mode is set from the Right B-Frame context menu (see
-<a href="#panel-context-menus">B-Frame context menus</a>). The correctors are available in the
+<a href="#b-frame-context-menus">B-Frame context menus</a>). The correctors are available in the
 <em>Fast</em> scan view; in <em>Slow</em> scan view they are hidden.</p>
 <h4 id="liner">Liner</h4>
 <p>Draws a straight segment over the boundary — the quickest way to correct a short span.</p>
@@ -384,14 +379,13 @@ or one of the three editing tools below.</p>
 <td>Turns interpolation on or off.</td>
 </tr>
 <tr>
-<td>Restart Interplation</td>
+<td>Restart</td>
 <td>Clears the interpolation and recomputes it from the current boundaries.</td>
 </tr>
 </tbody>
 </table>
-<p>mask when recomputing, instead of discarding it.</p>
 <h3 id="save_1">Save</h3>
-<p>Saves the current segmentation to a file (curves and, optionally, the fluid mask). To send the
+<p><strong>Save Segmentation to File</strong> saves the current segmentation to a file (curves and, optionally, the fluid mask). To send the
 result to the MedICS workspace instead, use the <strong>Save to WS</strong> tab.</p>
 <h2 id="layer-boundaries">Layer boundaries</h2>
 <p>The <strong>Layer boundaries</strong> group lists every boundary the model can detect. Tick a
@@ -546,7 +540,7 @@ them in sync.</p>
 </tr>
 <tr>
 <td>Fast / Slow Scan View</td>
-<td>Switch the interpretation of the second Left B-Framexis between fast-scan and slow-scan, which changes how the two B-frames and the en-face view relate.</td>
+<td>Switch between fast-scan and slow-scan views. The B-scan panels and en-face indicator update to reflect the selected direction.</td>
 </tr>
 <tr>
 <td>Transpose ON / OFF</td>
@@ -757,7 +751,7 @@ editing and workspace transfer.</p>
 </tr>
 <tr>
 <td>Right-click on the image views</td>
-<td>Open the plot's context menu. In MedICS the default entries are disabled, so the views are driven with the toolbar buttons and the mouse (see <a href="#menus">Menus</a>).</td>
+<td>Open the plot's context menu. In MedICS the default entries are disabled, so the views are driven with the toolbar buttons and the mouse (see <a href="#menus-context-menus">Menus</a>).</td>
 </tr>
 </tbody>
 </table>
@@ -779,7 +773,7 @@ editing and workspace transfer.</p>
 <tr>
 <td>B-Frame context menu</td>
 <td>Right-click inside a B-Frame panel</td>
-<td>Display, export, corrector and workspace actions — see <a href="#panel-context-menus">B-Frame context menus</a>.</td>
+<td>Display, export, corrector and workspace actions — see <a href="#b-frame-context-menus">B-Frame context menus</a>.</td>
 </tr>
 <tr>
 <td>En-face context menu</td>

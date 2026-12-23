@@ -247,7 +247,7 @@
    "section": "Menu bar",
    "id": "menu-bar",
    "url": "docs/interface.html#menu-bar",
-   "text": "Menu bar Menu What is in it File Open Folder… ( Ctrl + O ), Open Workspace… , New Window ( Ctrl + Shift + N ), Save , Save As… , Exit ( Ctrl + Q ). View Focus Mode ( F11 ), Theme (Dark / Light), the panel toggles — Show Explorer , Show Terminal , Show Logging , Show Variables , Results — and Agents Window ( Ctrl + Shift + A ). Toolboxes A checkbox for each toolbox; ticking it shows or hides that toolbox's Activity Bar icon. Extensions A checkbox for each installed extension, then Open Extension Manager… . Image Image-processing operations — type conversion, thresholding, transforms, Z-projecti"
+   "text": "Menu bar Menu What is in it File Open Folder… ( Ctrl + O ), Open Workspace… , New Window ( Ctrl + Shift + N ), Save , Save As… , Exit ( Ctrl + Q ). View Focus Mode ( F11 ), Theme (Dark / Light), toggles for available panels, and Agents Window ( Ctrl + Shift + A ) when the assistant is enabled. Results appears when a results surface is available. Toolboxes A checkbox for each toolbox; ticking it shows or hides that toolbox's Activity Bar icon. Extensions A checkbox for each installed extension, then Open Extension Manager… . Image Image-processing operations — type conversion, thresholding, tra"
   },
   {
    "page": "docs/interface.html",
@@ -271,7 +271,7 @@
    "section": "Workspace Variables",
    "id": "variables",
    "url": "docs/interface.html#variables",
-   "text": "Workspace Variables Every value you create in Python — arrays, images, tables and other objects — is kept in the workspace and listed here. Double-click a variable to inspect or preview it. Variables. Everything in the workspace, with its name, value and type. Double-click an entry to inspect or preview it. Each row shows the variable's name / index , its value and its type . The list is live: a variable created in the console, in PyEditor or in a notebook appears here straight away. Action How Inspect or preview Double-click a row — images and volumes open in a preview. Use a variable elsewhe"
+   "text": "Workspace Variables Every value you create in Python — arrays, images, tables and other objects — is kept in the workspace and listed here. Double-click a variable to inspect or preview it. Variables. Everything in the workspace, with its name, value and type. Double-click an entry to inspect or preview it. Each row shows the variable's name / index , its value and its type . A newly added variable is selected and highlighted so you can spot it. The list is live: a variable created in the console, in PyEditor or in a notebook appears here straight away. Action How Inspect or preview Double-cli"
   },
   {
    "page": "docs/interface.html",
@@ -327,7 +327,7 @@
    "section": "Agent chat",
    "id": "agent-chat",
    "url": "docs/interface.html#agent-chat",
-   "text": "Agent chat The AI assistant docks on the right as the Chat panel, and also opens in its own window. Ask questions about your data, or hand off a task and it will use the tools it needs — actions that change data ask for your approval first. Agent chat. The assistant docked beside your work — ask a question, or hand off a task and watch each step. Chat history loads recent sessions first. To browse older sessions, scroll to the bottom of the session list and select Load older chats . This also applies in Agents Window. Starting a new conversation while history is loading keeps the new draft. Se"
+   "text": "Agent chat The AI assistant docks on the right as the Chat panel, and also opens in its own window. Ask questions about your data, or hand off a task and it can use tools. Whether a tool needs approval depends on its configured permission. Agent chat. The assistant docked beside your work — ask a question, or hand off a task and watch each step. Chat history loads recent sessions first. To browse older sessions, scroll to the bottom of the session list and select Load older chats . This also applies in Agents Window. Starting a new conversation while history is loading keeps the new draft. See"
   },
   {
    "page": "docs/settings.html",
@@ -335,7 +335,7 @@
    "section": "Settings & preferences",
    "id": "settings-preferences",
    "url": "docs/settings.html#settings-preferences",
-   "text": "Settings & preferences Open preferences from the Settings gear at the bottom of the Activity Bar. On macOS it is also in the application menu as Preferences… , and the Extensions menu has Open Extension Manager… , which opens this dialog on its Extensions tab. The chat settings open the same dialog on its Chat / Agent tab. Preferences. Appearance, window behaviour, logging, chat and the MedICS token, grouped in a single dialog. The dialog is split into four tabs: Tab What you set there General Theme, logging and window behaviour. Extensions Install, update, enable and remove extensions. Chat /"
+   "text": "Settings & preferences Open preferences from the Settings gear at the bottom of the Activity Bar. On macOS it is also in the application menu as Preferences… , and the Extensions menu has Open Extension Manager… , which opens this dialog on its Extensions tab. The chat settings open the same dialog on its Chat / Agent tab. Preferences. Appearance, window behaviour, logging, extensions and chat settings. The dialog has three tabs: Tab What you set there General Theme, logging and window behaviour. Extensions Install, update, enable and remove extensions. Chat / Agent The AI provider, model, key"
   },
   {
    "page": "docs/settings.html",
@@ -375,7 +375,7 @@
    "section": "Chat / Agent",
    "id": "chat-agent-tab",
    "url": "docs/settings.html#chat-agent-tab",
-   "text": "Chat / Agent Everything the AI assistant needs: which model provider to use, your key, and how the assistant is hosted. Your API keys are stored separately from the other settings and are never committed anywhere."
+   "text": "Chat / Agent Everything the AI assistant needs: which model provider to use, your key, and how the assistant is hosted. API keys are stored separately from the other settings in the MedICS secrets file. Keep that file out of shared projects and version control."
   },
   {
    "page": "docs/settings.html",
@@ -416,38 +416,6 @@
    "id": "extension-manager",
    "url": "docs/settings.html#extension-manager",
    "text": "Extensions Extensions are installed and managed from this tab — the same place the Extensions → Open Extension Manager… menu item opens. The Extensions tab. Every installed extension with its status, plus the packages available to install. The list has two parts: Section What it shows Installed Each extension with its version, its package name and a status: Shown (loaded and visible in the menu and toolbar), Hidden (loaded but not shown), or Not loaded . Available on PyPI Packages you can add, with a short description and an Install button. For each installed extension: Button What it does Loa"
-  },
-  {
-   "page": "docs/settings.html",
-   "pageTitle": "Settings & preferences",
-   "section": "MedICS Token",
-   "id": "medics-token-tab",
-   "url": "docs/settings.html#medics-token-tab",
-   "text": "MedICS Token Where you check and enter your MedICS license token."
-  },
-  {
-   "page": "docs/settings.html",
-   "pageTitle": "Settings & preferences",
-   "section": "License Information",
-   "id": "license-information",
-   "url": "docs/settings.html#license-information",
-   "text": "License Information Read-only fields describing the current license — Token ID , Email , Plan Type , Start Date , Expire Date , Last Checked and Status . The status reads Free mode — no token configured before a token is entered, and ✓ Valid once one is validated."
-  },
-  {
-   "page": "docs/settings.html",
-   "pageTitle": "Settings & preferences",
-   "section": "Validate Token",
-   "id": "validate-token",
-   "url": "docs/settings.html#validate-token",
-   "text": "Validate Token Paste a token — the format is XXXX-XXXX-XXXX-XXXX — and click Validate to check it with the license server; a valid token is saved automatically and the License Information above is refreshed. The section also links to how to request a token."
-  },
-  {
-   "page": "docs/settings.html",
-   "pageTitle": "Settings & preferences",
-   "section": "Remove Token",
-   "id": "remove-token",
-   "url": "docs/settings.html#remove-token",
-   "text": "Remove Token Remove Token returns MedICS to Free mode: free-tier extensions stay available, while paid features are disabled until a valid token is entered again."
   },
   {
    "page": "docs/toolboxes.html",
@@ -671,7 +639,7 @@
    "section": "AI assistant",
    "id": "ai-assistant",
    "url": "docs/ai-assistant.html#ai-assistant",
-   "text": "AI assistant MedICS includes an AI assistant that can answer questions and carry out tasks. You can ask it about the data you have open, or ask it to do something and it will use the tools it needs — reading files, running Python, driving the toolboxes — and report back. Actions that create or change data ask for your approval first. The assistant appears in two places, and both share the same conversations: Surface What it is Chat panel Docked on the right of the main window. Toggle it from View → Show Chat . Agents Window A separate window ( Ctrl + Shift + A , or View → Agents Window ). Use "
+   "text": "AI assistant MedICS includes an AI assistant that can answer questions and carry out tasks. You can ask it about the data you have open, or ask it to do something and it will use the tools it needs — reading files, running Python and working with the toolboxes. Tool permissions determine which actions require your approval . The assistant appears in two places, and both share the same conversations: Surface What it is Chat panel Docked on the right of the main window. Toggle it from View → Show Chat . Agents Window A separate window ( Ctrl + Shift + A , or View → Agents Window ). Use it for a "
   },
   {
    "page": "docs/ai-assistant.html",
@@ -687,7 +655,7 @@
    "section": "Approvals & permissions",
    "id": "approvals",
    "url": "docs/ai-assistant.html#approvals",
-   "text": "Approvals & permissions When the assistant wants to run something that could change your data, it stops and shows an ACTION REQUIRED card with the tool, the reason and its arguments, and buttons to decide: Button What it allows Allow once Runs this one action only. Allow for run Allows this tool for the rest of the current run. Always allow Remembers the choice for this tool in future runs. Allow all this session Allows every tool until you restart MedICS. Deny Refuses the action. If you do not answer within a few minutes the request is denied automatically. A mode-switch request instead offer"
+   "text": "Approvals & permissions When a tool requires approval, the assistant shows an ACTION REQUIRED card with the tool, reason and arguments. The available choices depend on the configured permissions: Button What it allows Allow once Runs this one action only. Allow for run Allows this tool for the rest of the current run. Always allow Remembers the choice for this tool in future runs. Allow all this session Allows every tool until you restart MedICS. Deny Refuses the action. If you do not answer within a few minutes the request is denied automatically. A mode-switch request instead offers Switch t"
   },
   {
    "page": "docs/ai-assistant.html",
@@ -735,7 +703,7 @@
    "section": "Overview",
    "id": "overview",
    "url": "docs/retinal-layer-segmentation.html#overview",
-   "text": "Overview Retinal Layer Segmentation runs on OCT volume for segmenting retina. It runs a deep-learning model on every B-scan, detects the retinal layer boundaries, reconstructs them into smooth curves, and builds a 3-D view of the layers across the volume. Everything runs locally. Your data never leave the machine. The extension opens its own window, titled RetinalLayerSegmentation . Retinal Layer Segmentation. The main window places file loading, metadata, segmentation controls and layer visibility on the left, with linked B-scan, en-face and 3-D views on the right."
+   "text": "Overview Retinal Layer Segmentation detects retinal boundaries in OCT volumes. Run the AI model, inspect the curves on each B-scan, make corrections and view the reconstructed layers in 3D. Processing runs on your computer. The extension opens its own window, titled RetinalLayerSegmentation . Retinal Layer Segmentation. The main window places file loading, metadata, segmentation controls and layer visibility on the left, with linked B-scan, en-face and 3-D views on the right."
   },
   {
    "page": "docs/retinal-layer-segmentation.html",
@@ -847,7 +815,7 @@
    "section": "Save",
    "id": "save",
    "url": "docs/retinal-layer-segmentation.html#save",
-   "text": "Save Use Save to WS to send results to the MedICS workspace, or Save to write files."
+   "text": "Save Use Save to WS to send results to the MedICS workspace, or Save Segmentation to File to write files."
   },
   {
    "page": "docs/retinal-layer-segmentation.html",
@@ -935,7 +903,7 @@
    "section": "Run AI Segmentation",
    "id": "run-ai-segmentation",
    "url": "docs/retinal-layer-segmentation.html#run-ai-segmentation",
-   "text": "Run AI Segmentation Runs the deep-learning model on every B-scan and fills in the layer boundaries. If a GPU device is available you are asked which one to use; otherwise it runs on the CPU. Progress and any errors are reported in the status bar ."
+   "text": "Run AI Segmentation Runs the deep-learning model on every B-scan and fills in the layer boundaries. Choose a device from the Device dropdown before starting, or leave AUTO selected to use the best available device. Progress and errors are reported in the status bar ."
   },
   {
    "page": "docs/retinal-layer-segmentation.html",
@@ -943,7 +911,7 @@
    "section": "Segmentation options",
    "id": "segmentation-options",
    "url": "docs/retinal-layer-segmentation.html#segmentation-options",
-   "text": "Segmentation options These checkboxes are off by default. Hover over a control for its tooltip. Single scan mode processes each B-scan independently, without averaging or smoothing across frames. It is useful when axial jitter between frames is strong. Rodent Eye use the rodent eye segmentation mode to optimize the performance of retinal layer segmentation on rodent eyes. Smooth RPE&Choroid applies cross-B-scan surface smoothing to the RPE and choroid curves. Turning it off restores the saved unsmoothed curves. With Single scan mod"
+   "text": "Segmentation options These checkboxes are off by default. Hover over a control for its tooltip. Single scan mode processes each B-scan independently, without averaging or smoothing across frames. It is useful when axial jitter between frames is strong. Rodent Eye use the rodent eye segmentation mode to optimize the performance of retinal layer segmentation on rodent eyes. Smooth RPE&Choroid applies cross-B-scan surface smoothing to the RPE and choroid curves. Turning it off restores the saved unsmoothed curves. With Single scan mode selected, automatic smoothing after inference is skipped; the"
   },
   {
    "page": "docs/retinal-layer-segmentation.html",
@@ -991,7 +959,7 @@
    "section": "Interpolation",
    "id": "interpolation",
    "url": "docs/retinal-layer-segmentation.html#interpolation",
-   "text": "Interpolation Control What it does Interpolation Step How far apart the segmented key frames are (minimum 2). Used when filling a sparse volume. Interpolation Turns interpolation on or off. Restart Interplation Clears the interpolation and recomputes it from the current boundaries. mask when recomputing, instead of discarding it."
+   "text": "Interpolation Control What it does Interpolation Step How far apart the segmented key frames are (minimum 2). Used when filling a sparse volume. Interpolation Turns interpolation on or off. Restart Clears the interpolation and recomputes it from the current boundaries."
   },
   {
    "page": "docs/retinal-layer-segmentation.html",
@@ -999,7 +967,7 @@
    "section": "Save",
    "id": "save_1",
    "url": "docs/retinal-layer-segmentation.html#save_1",
-   "text": "Save Saves the current segmentation to a file (curves and, optionally, the fluid mask). To send the result to the MedICS workspace instead, use the Save to WS tab."
+   "text": "Save Save Segmentation to File saves the current segmentation to a file (curves and, optionally, the fluid mask). To send the result to the MedICS workspace instead, use the Save to WS tab."
   },
   {
    "page": "docs/retinal-layer-segmentation.html",
@@ -1023,7 +991,7 @@
    "section": "View toolbar",
    "id": "view-toolbar",
    "url": "docs/retinal-layer-segmentation.html#view-toolbar",
-   "text": "View toolbar Each view has a small toolbar. Hover a button to see what it does. Button Action Hide Curves / Show Curves Toggle the layer curves over the B-Frame image. Fast / Slow Scan View Switch the interpretation of the second Left B-Framexis between fast-scan and slow-scan, which changes how the two B-frames and the en-face view relate. Transpose ON / OFF Swap the horizontal and vertical axes of the image views. Layout Stack the B-frames or place them side by side. Reset Reset the camera / zoom of the view. Collapse Hide the left or right side so a view can fill the window."
+   "text": "View toolbar Each view has a small toolbar. Hover a button to see what it does. Button Action Hide Curves / Show Curves Toggle the layer curves over the B-Frame image. Fast / Slow Scan View Switch between fast-scan and slow-scan views. The B-scan panels and en-face indicator update to reflect the selected direction. Transpose ON / OFF Swap the horizontal and vertical axes of the image views. Layout Stack the B-frames or place them side by side. Reset Reset the camera / zoom of the view. Collapse Hide the left or right side so a view can fill the window."
   },
   {
    "page": "docs/retinal-layer-segmentation.html",
@@ -1095,7 +1063,7 @@
    "section": "Overview",
    "id": "overview",
    "url": "docs/volume-labeler.html#overview",
-   "text": "Overview Volume Labeler annotates 3D volume data. Paint labels directly on the cross-sections or on the top-down projection, keep the work inside a layer slab so you never mark the wrong tissue, measure how much of each label you have drawn, and save the result as a label map for later use. Everything runs locally, your data never leave the machine. Volume Labeler. The load and label panel on the left, the painting toolbox along the top, and the B-frame, en face and 3D views filling the rest of the window."
+   "text": "Overview Volume Labeler lets you annotate 3D data on cross-sections and en-face projections. You can restrict painting to a slab between two boundary curves, review label measurements, and save the label map for later use. Processing runs on your computer. Volume Labeler. The example shows label overlays on the B-frame and en-face views. The lower-right 3D panel is empty in this capture."
   },
   {
    "page": "docs/volume-labeler.html",
@@ -1367,7 +1335,7 @@
    "section": "Per-view controls",
    "id": "per-view-controls",
    "url": "docs/volume-labeler.html#per-view-controls",
-   "text": "Per-view controls Each image view has a small toolbar above it. Control What it does Low / High The contrast window: the low and high values mapped to black and white. Colorbar The greyscale (or overlay) ramp; click it to choose a different colour map. Show/Hide label Turns the label overlay on or off. Transparency How strongly the labels show through the image (0 = invisible, 1 = fully opaque). Projection On the en face view: Mean , Maximum , Minimun or Thickness . The mode replots the projection. Label transparency. Lower the value to see the image underneath the labels. en face projection m"
+   "text": "Per-view controls Each image view has a small toolbar above it. Control What it does Low / High The contrast window: the low and high values mapped to black and white. Colorbar The greyscale (or overlay) ramp; click it to choose a different colour map. Show/Hide label Turns the label overlay on or off. Transparency How strongly the labels show through the image (0 = invisible, 1 = fully opaque). Projection On the en face view: Mean , Maximum , Minimum or Thickness . The mode replots the projection. Label transparency. Lower the value to see the image underneath the labels. en face projection m"
   },
   {
    "page": "docs/volume-labeler.html",
@@ -1623,7 +1591,7 @@
    "section": "Standalone mode (without the full MedICS UI)",
    "id": "standalone-mode-without-the-full-medics-ui",
    "url": "docs/image-labeler.html#standalone-mode-without-the-full-medics-ui",
-   "text": "Standalone mode (without the full MedICS UI) You can run the labeler as a standalone window for local testing: git clone <this-repo> cd medics-ext-image-labeler uv sync uv run python main.py Standalone mode supports file-based loading and annotation. MedICS workspace drag-and-drop requires running inside MedICS."
+   "text": "Standalone mode (without the full MedICS UI) You can run the labeler as a standalone window for local testing: git clone https://github.com/Medical-Image-Computing-Suite/MedICS-ext-image-labeler.git cd MedICS-ext-image-labeler uv sync uv run python main.py Standalone mode supports file-based loading and annotation. MedICS workspace drag-and-drop requires running inside MedICS."
   },
   {
    "page": "docs/image-labeler.html",
@@ -2031,7 +1999,7 @@
    "section": "Overview",
    "id": "overview",
    "url": "docs/image-processing.html#overview",
-   "text": "Overview Image Processing provides a collection of image processing and analysis operations in a MedICS tab. Load a 2-D image or a frame stack, choose an operation, inspect its preview, and save the result to a file or the MedICS workspace. The original image and processing history remain available during the session."
+   "text": "Overview Image Processing applies filters and analysis operations to a 2D image or frame stack. Load an image, choose an operation, review its preview, and save the result to a file or the MedICS workspace. The original image and processing history remain available during the session."
   },
   {
    "page": "docs/image-processing.html",
@@ -2080,6 +2048,22 @@
    "id": "parameters-preview-and-frame-scope",
    "url": "docs/image-processing.html#parameters-preview-and-frame-scope",
    "text": "Parameters, preview and frame scope An operation with parameters opens a dialog containing the relevant numeric controls, choices or checkboxes. Changing a parameter updates the preview where supported. The dialog reports preview progress or failure. OK accepts the parameters; Cancel restores the previously committed image. On a stack, this preview shows the selected frame. For frame-by-frame operations, after accepting the parameters choose Current frame , All frames , or Cancel . Processing all frames may take longer; watch the status bar. To compare smoothing strengths, load an image, choos"
+  },
+  {
+   "page": "docs/image-processing.html",
+   "pageTitle": "Image Processing",
+   "section": "Bilateral filter performance and methods",
+   "id": "bilateral-filter-performance-and-methods",
+   "url": "docs/image-processing.html#bilateral-filter-performance-and-methods",
+   "text": "Bilateral filter performance and methods Filtering > Bilateral and Denoising > Bilateral Denoise offer two methods: fast (default): optimized OpenCV processing with a circular neighborhood extending to three spatial sigmas. Color channels are filtered independently. exact : the existing core filter with a square neighborhood extending to three spatial sigmas on each axis. Choose this to reproduce earlier results. Both use reflected image boundaries, but their neighborhoods differ, so fast results are approximate. Volumes, physical units, calibrated intensities and non-finite inputs use the cor"
+  },
+  {
+   "page": "docs/image-processing.html",
+   "pageTitle": "Image Processing",
+   "section": "Convert RGB / RGBA to grayscale",
+   "id": "convert-rgb-rgba-to-grayscale",
+   "url": "docs/image-processing.html#convert-rgb-rgba-to-grayscale",
+   "text": "Convert RGB / RGBA to grayscale Choose Transforms > RGB / RGBA to Grayscale , or search for Grayscale . The command replaces three color channels (or four channels including alpha) with one luminance channel using 0.299 R + 0.587 G + 0.114 B . Alpha is ignored. Pixel dtype and spatial calibration are retained. For a color stack, choose the frame scope; all frames produces a single-channel stack. The original remains available in History. Already grayscale input remains grayscale. Algorithms that require scalar intensities, such as Canny, adaptive threshold, scikit-image segmentation and FFT, u"
   },
   {
    "page": "docs/image-processing.html",
@@ -2135,7 +2119,7 @@
    "section": "Open and start a project",
    "id": "open-and-start-a-project",
    "url": "docs/image-registration.html#open-and-start-a-project",
-   "text": "Open and start a project Install and load Image Registration in the MedICS extension manager, then open it from the activity bar. The host must provide its registration and image engines. The workspace has a toolbar at the top, a project and image list on the left, a shared canvas in the center, and controls and log on the right. Control Purpose Import file Load input data into the current project. New project , Open project , Save project Create, reopen or retain a project and its state. Export Result Export the resulting image or composite. Review the destination and output geometry. Quick R"
+   "text": "Open and start a project Install and load Image Registration in the MedICS extension manager, then open it from the activity bar. The workspace has a project and image list on the left, a shared canvas in the center, and registration controls and a log on the right. Control Purpose Import file Load input data into the current project. New project , Open project , Save project Create, reopen or retain a project and its state. Export Result Export the resulting image or composite. Review the destination and output geometry. Quick Registration Start the available quick registration workflow. Proj"
   },
   {
    "page": "docs/image-registration.html",
@@ -2176,14 +2160,6 @@
    "id": "canvas-and-context-menu",
    "url": "docs/image-registration.html#canvas-and-context-menu",
    "text": "Canvas and context menu Use the canvas to inspect the common coordinate system. Right-click the canvas for View All , Select all and Background... . Right-click an image for stacking order actions, Rotate , Resize and Deformation Field . These modes alter the selected item's placement or deformation. Review the image boundary and overlap after a manual edit, then save the project if you need to continue later."
-  },
-  {
-   "page": "docs/image-registration.html",
-   "pageTitle": "Image Registration",
-   "section": "Example: retry a feature fit",
-   "id": "example-retry-a-feature-fit",
-   "url": "docs/image-registration.html#example-retry-a-feature-fit",
-   "text": "Example: retry a feature fit Import two overlapping images and place both on the canvas. Select the two images and confirm which is treated as the reference. Choose ORB , click Detect , then Pair points . Check the point and pair counts and inspect the pair lines. Run registration. Compare alignment at several image locations. If the fit is poor, click Undo , clear points, change the detector or point limit, and repeat. Choose the fusion mode for the intended export. Save the project and export the result, checking the geometry and visual alignment."
   },
   {
    "page": "docs/oct-octa-enhancement.html",
@@ -2259,7 +2235,7 @@
   },
   {
    "page": "docs/oct-viewer.html",
-   "pageTitle": "OCTAnalyzer (formerly OCT Viewer)",
+   "pageTitle": "OCTAnalyzer",
    "section": "Overview",
    "id": "overview",
    "url": "docs/oct-viewer.html#overview",
@@ -2267,7 +2243,7 @@
   },
   {
    "page": "docs/oct-viewer.html",
-   "pageTitle": "OCTAnalyzer (formerly OCT Viewer)",
+   "pageTitle": "OCTAnalyzer",
    "section": "Requirements",
    "id": "requirements",
    "url": "docs/oct-viewer.html#requirements",
@@ -2275,7 +2251,7 @@
   },
   {
    "page": "docs/oct-viewer.html",
-   "pageTitle": "OCTAnalyzer (formerly OCT Viewer)",
+   "pageTitle": "OCTAnalyzer",
    "section": "Installation",
    "id": "installation",
    "url": "docs/oct-viewer.html#installation",
@@ -2283,7 +2259,7 @@
   },
   {
    "page": "docs/oct-viewer.html",
-   "pageTitle": "OCTAnalyzer (formerly OCT Viewer)",
+   "pageTitle": "OCTAnalyzer",
    "section": "Supported files",
    "id": "supported-files",
    "url": "docs/oct-viewer.html#supported-files",
@@ -2291,15 +2267,15 @@
   },
   {
    "page": "docs/oct-viewer.html",
-   "pageTitle": "OCTAnalyzer (formerly OCT Viewer)",
+   "pageTitle": "OCTAnalyzer",
    "section": "Window layout",
    "id": "window-layout",
    "url": "docs/oct-viewer.html#window-layout",
-   "text": "Window layout The left panel has File and Transfer tabs, followed by frame, metadata, flattening, Analyzer and slab controls. Drag a workspace variable onto the window to load it; the former Workspace selector tab is hidden. Transfer sends loaded data back to the workspace. The Analyzer checkboxes below Flatten show or hide OCT Enface, OCTA Enface, Thickness, Vessel Density and Skeleton panels. Other analyzer controls are currently hidden. Only OCT and OCTA are enabled initially. Hover over the sidebar controls and panel tools for descriptions. Hiding a panel retains it for reopening; changes "
+   "text": "Window layout The left panel has File and Transfer tabs, followed by frame, metadata, flattening, Analyzer and slab controls. Drag a workspace variable onto the window to load it; the former Workspace selector tab is hidden. Transfer sends loaded data back to the workspace. Use the Analyzer checkboxes to show or hide OCT Enface, OCTA Enface, Thickness and Vessel Density. The Skeleton control is hidden. A hidden panel retains its settings when reopened. The status bar (green) shows load progress, mouse coordinates, pixel intensity, and volume shape."
   },
   {
    "page": "docs/oct-viewer.html",
-   "pageTitle": "OCTAnalyzer (formerly OCT Viewer)",
+   "pageTitle": "OCTAnalyzer",
    "section": "Load data",
    "id": "load-data",
    "url": "docs/oct-viewer.html#load-data",
@@ -2307,7 +2283,7 @@
   },
   {
    "page": "docs/oct-viewer.html",
-   "pageTitle": "OCTAnalyzer (formerly OCT Viewer)",
+   "pageTitle": "OCTAnalyzer",
    "section": "From the workspace",
    "id": "from-the-workspace",
    "url": "docs/oct-viewer.html#from-the-workspace",
@@ -2315,7 +2291,7 @@
   },
   {
    "page": "docs/oct-viewer.html",
-   "pageTitle": "OCTAnalyzer (formerly OCT Viewer)",
+   "pageTitle": "OCTAnalyzer",
    "section": "From files",
    "id": "from-files",
    "url": "docs/oct-viewer.html#from-files",
@@ -2323,7 +2299,7 @@
   },
   {
    "page": "docs/oct-viewer.html",
-   "pageTitle": "OCTAnalyzer (formerly OCT Viewer)",
+   "pageTitle": "OCTAnalyzer",
    "section": "Custom readers",
    "id": "custom-readers",
    "url": "docs/oct-viewer.html#custom-readers",
@@ -2331,7 +2307,7 @@
   },
   {
    "page": "docs/oct-viewer.html",
-   "pageTitle": "OCTAnalyzer (formerly OCT Viewer)",
+   "pageTitle": "OCTAnalyzer",
    "section": "Paired files",
    "id": "paired-files",
    "url": "docs/oct-viewer.html#paired-files",
@@ -2339,7 +2315,7 @@
   },
   {
    "page": "docs/oct-viewer.html",
-   "pageTitle": "OCTAnalyzer (formerly OCT Viewer)",
+   "pageTitle": "OCTAnalyzer",
    "section": "Worked example: browse a loaded OCT volume",
    "id": "worked-example-browse-a-loaded-oct-volume",
    "url": "docs/oct-viewer.html#worked-example-browse-a-loaded-oct-volume",
@@ -2347,7 +2323,7 @@
   },
   {
    "page": "docs/oct-viewer.html",
-   "pageTitle": "OCTAnalyzer (formerly OCT Viewer)",
+   "pageTitle": "OCTAnalyzer",
    "section": "Navigate the volume",
    "id": "navigate-the-volume",
    "url": "docs/oct-viewer.html#navigate-the-volume",
@@ -2355,7 +2331,7 @@
   },
   {
    "page": "docs/oct-viewer.html",
-   "pageTitle": "OCTAnalyzer (formerly OCT Viewer)",
+   "pageTitle": "OCTAnalyzer",
    "section": "Frame control",
    "id": "frame-control",
    "url": "docs/oct-viewer.html#frame-control",
@@ -2363,7 +2339,7 @@
   },
   {
    "page": "docs/oct-viewer.html",
-   "pageTitle": "OCTAnalyzer (formerly OCT Viewer)",
+   "pageTitle": "OCTAnalyzer",
    "section": "Linked crosshairs",
    "id": "linked-crosshairs",
    "url": "docs/oct-viewer.html#linked-crosshairs",
@@ -2371,7 +2347,7 @@
   },
   {
    "page": "docs/oct-viewer.html",
-   "pageTitle": "OCTAnalyzer (formerly OCT Viewer)",
+   "pageTitle": "OCTAnalyzer",
    "section": "Zoom and pan",
    "id": "zoom-and-pan",
    "url": "docs/oct-viewer.html#zoom-and-pan",
@@ -2379,7 +2355,7 @@
   },
   {
    "page": "docs/oct-viewer.html",
-   "pageTitle": "OCTAnalyzer (formerly OCT Viewer)",
+   "pageTitle": "OCTAnalyzer",
    "section": "Hide panes",
    "id": "hide-panes",
    "url": "docs/oct-viewer.html#hide-panes",
@@ -2387,7 +2363,7 @@
   },
   {
    "page": "docs/oct-viewer.html",
-   "pageTitle": "OCTAnalyzer (formerly OCT Viewer)",
+   "pageTitle": "OCTAnalyzer",
    "section": "En-face slabs",
    "id": "en-face-slabs",
    "url": "docs/oct-viewer.html#en-face-slabs",
@@ -2395,7 +2371,7 @@
   },
   {
    "page": "docs/oct-viewer.html",
-   "pageTitle": "OCTAnalyzer (formerly OCT Viewer)",
+   "pageTitle": "OCTAnalyzer",
    "section": "Presets",
    "id": "presets",
    "url": "docs/oct-viewer.html#presets",
@@ -2403,7 +2379,7 @@
   },
   {
    "page": "docs/oct-viewer.html",
-   "pageTitle": "OCTAnalyzer (formerly OCT Viewer)",
+   "pageTitle": "OCTAnalyzer",
    "section": "Projection mode",
    "id": "projection-mode",
    "url": "docs/oct-viewer.html#projection-mode",
@@ -2411,15 +2387,15 @@
   },
   {
    "page": "docs/oct-viewer.html",
-   "pageTitle": "OCTAnalyzer (formerly OCT Viewer)",
+   "pageTitle": "OCTAnalyzer",
    "section": "Contrast and colormap",
    "id": "contrast-and-colormap",
    "url": "docs/oct-viewer.html#contrast-and-colormap",
-   "text": "Contrast and colormap Each pane has a color bar and low/high spin boxes. Controls use the finite range of the current image or metric; Vessel Density uses 0 to 1, and the Thickness analyzer uses 0 to 0.5 mm in 0.05 mm steps. The displayed color bar reflects the underlying values. Click the color bar to choose a colormap (grayscale for OCT, the MedICS angiography map — black → red → yellow → white — for OCTA by default). Adjust the range to brighten faint vessels or compress bright vitreous."
+   "text": "Contrast and colormap Each pane has a color bar and low/high spin boxes. Controls use the finite range of the current image or metric; Vessel Density uses 0 to 1, and the Thickness analyzer uses 0 to 500 micrometres in 10 micrometre steps. The displayed color bar reflects the underlying values. Click the color bar to choose a colormap (grayscale for OCT, the MedICS angiography map — black → red → yellow → white — for OCTA by default). Adjust the range to brighten faint vessels or compress bright vitreous."
   },
   {
    "page": "docs/oct-viewer.html",
-   "pageTitle": "OCTAnalyzer (formerly OCT Viewer)",
+   "pageTitle": "OCTAnalyzer",
    "section": "Layer overlay",
    "id": "layer-overlay",
    "url": "docs/oct-viewer.html#layer-overlay",
@@ -2427,7 +2403,7 @@
   },
   {
    "page": "docs/oct-viewer.html",
-   "pageTitle": "OCTAnalyzer (formerly OCT Viewer)",
+   "pageTitle": "OCTAnalyzer",
    "section": "Layer names",
    "id": "layer-names",
    "url": "docs/oct-viewer.html#layer-names",
@@ -2435,7 +2411,7 @@
   },
   {
    "page": "docs/oct-viewer.html",
-   "pageTitle": "OCTAnalyzer (formerly OCT Viewer)",
+   "pageTitle": "OCTAnalyzer",
    "section": "Transforms",
    "id": "transforms",
    "url": "docs/oct-viewer.html#transforms",
@@ -2443,7 +2419,7 @@
   },
   {
    "page": "docs/oct-viewer.html",
-   "pageTitle": "OCTAnalyzer (formerly OCT Viewer)",
+   "pageTitle": "OCTAnalyzer",
    "section": "Metadata and physical size",
    "id": "metadata-and-physical-size",
    "url": "docs/oct-viewer.html#metadata-and-physical-size",
@@ -2451,7 +2427,7 @@
   },
   {
    "page": "docs/oct-viewer.html",
-   "pageTitle": "OCTAnalyzer (formerly OCT Viewer)",
+   "pageTitle": "OCTAnalyzer",
    "section": "Send data to the workspace",
    "id": "send-data-to-the-workspace",
    "url": "docs/oct-viewer.html#send-data-to-the-workspace",
@@ -2459,7 +2435,7 @@
   },
   {
    "page": "docs/oct-viewer.html",
-   "pageTitle": "OCTAnalyzer (formerly OCT Viewer)",
+   "pageTitle": "OCTAnalyzer",
    "section": "Typical workflows",
    "id": "typical-workflows",
    "url": "docs/oct-viewer.html#typical-workflows",
@@ -2467,7 +2443,7 @@
   },
   {
    "page": "docs/oct-viewer.html",
-   "pageTitle": "OCTAnalyzer (formerly OCT Viewer)",
+   "pageTitle": "OCTAnalyzer",
    "section": "Review a paired OCT / OCTA cube",
    "id": "review-a-paired-oct-octa-cube",
    "url": "docs/oct-viewer.html#review-a-paired-oct-octa-cube",
@@ -2475,7 +2451,7 @@
   },
   {
    "page": "docs/oct-viewer.html",
-   "pageTitle": "OCTAnalyzer (formerly OCT Viewer)",
+   "pageTitle": "OCTAnalyzer",
    "section": "Inspect a segmented retina",
    "id": "inspect-a-segmented-retina",
    "url": "docs/oct-viewer.html#inspect-a-segmented-retina",
@@ -2483,7 +2459,7 @@
   },
   {
    "page": "docs/oct-viewer.html",
-   "pageTitle": "OCTAnalyzer (formerly OCT Viewer)",
+   "pageTitle": "OCTAnalyzer",
    "section": "Flatten for cleaner en-face maps",
    "id": "flatten-for-cleaner-en-face-maps",
    "url": "docs/oct-viewer.html#flatten-for-cleaner-en-face-maps",
@@ -2491,7 +2467,7 @@
   },
   {
    "page": "docs/oct-viewer.html",
-   "pageTitle": "OCTAnalyzer (formerly OCT Viewer)",
+   "pageTitle": "OCTAnalyzer",
    "section": "Work from the MedICS workspace",
    "id": "work-from-the-medics-workspace",
    "url": "docs/oct-viewer.html#work-from-the-medics-workspace",
@@ -2499,7 +2475,7 @@
   },
   {
    "page": "docs/oct-viewer.html",
-   "pageTitle": "OCTAnalyzer (formerly OCT Viewer)",
+   "pageTitle": "OCTAnalyzer",
    "section": "Tips",
    "id": "tips",
    "url": "docs/oct-viewer.html#tips",
@@ -2507,7 +2483,7 @@
   },
   {
    "page": "docs/oct-viewer.html",
-   "pageTitle": "OCTAnalyzer (formerly OCT Viewer)",
+   "pageTitle": "OCTAnalyzer",
    "section": "Troubleshooting",
    "id": "troubleshooting",
    "url": "docs/oct-viewer.html#troubleshooting",
@@ -2515,7 +2491,7 @@
   },
   {
    "page": "docs/oct-viewer.html",
-   "pageTitle": "OCTAnalyzer (formerly OCT Viewer)",
+   "pageTitle": "OCTAnalyzer",
    "section": "Vessel skeleton and projection defaults",
    "id": "vessel-skeleton-and-projection-defaults",
    "url": "docs/oct-viewer.html#vessel-skeleton-and-projection-defaults",
@@ -2523,7 +2499,7 @@
   },
   {
    "page": "docs/oct-viewer.html",
-   "pageTitle": "OCTAnalyzer (formerly OCT Viewer)",
+   "pageTitle": "OCTAnalyzer",
    "section": "ETDRS statistics and hidden analyzers",
    "id": "etdrs-statistics-and-hidden-analyzers",
    "url": "docs/oct-viewer.html#etdrs-statistics-and-hidden-analyzers",
@@ -2583,7 +2559,7 @@
    "section": "From the workspace",
    "id": "from-the-workspace",
    "url": "docs/volume-viewer.html#from-the-workspace",
-   "text": "From the workspace You can also save a volume back to the workspace with the 📥 button on that volume’s card (see Volume list )."
+   "text": "From the workspace To save the loaded voxel data to the workspace, use the 📥 button on that volume’s card (see Volume list )."
   },
   {
    "page": "docs/volume-viewer.html",
