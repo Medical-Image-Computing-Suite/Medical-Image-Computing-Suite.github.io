@@ -943,7 +943,7 @@
    "section": "Segmentation options",
    "id": "segmentation-options",
    "url": "docs/retinal-layer-segmentation.html#segmentation-options",
-   "text": "Segmentation options These checkboxes are off by default. Hover over a control for its tooltip. Single scan mode processes each B-scan independently, without averaging or smoothing across frames. It is useful when axial jitter between frames is strong. Rodent Eye compresses the selected OCT depth to 40% for inference, then restores the label map to the original depth before generating curves. It can be combined with Single scan mode. Smooth RPE&Choroid applies cross-B-scan surface smoothing to the RPE and choroid curves. Turning it off restores the saved unsmoothed curves. With Single scan mod"
+   "text": "Segmentation options These checkboxes are off by default. Hover over a control for its tooltip. Single scan mode processes each B-scan independently, without averaging or smoothing across frames. It is useful when axial jitter between frames is strong. Rodent Eye use the rodent eye segmentation mode to optimize the performance of retinal layer segmentation on rodent eyes. Smooth RPE&Choroid applies cross-B-scan surface smoothing to the RPE and choroid curves. Turning it off restores the saved unsmoothed curves. With Single scan mod"
   },
   {
    "page": "docs/retinal-layer-segmentation.html",

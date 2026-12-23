@@ -288,7 +288,7 @@ errors are reported in the <a href="#status-bar">status bar</a>.</p>
 <p>These checkboxes are off by default. Hover over a control for its tooltip.</p>
 <ul>
 <li><strong>Single scan mode</strong> processes each B-scan independently, without averaging or smoothing across frames. It is useful when axial jitter between frames is strong.</li>
-<li><strong>Rodent Eye</strong> compresses the selected OCT depth to 40% for inference, then restores the label map to the original depth before generating curves. It can be combined with Single scan mode.</li>
+<li><strong>Rodent Eye</strong> use the rodent eye segmentation mode to optimize the performance of retinal layer segmentation on rodent eyes.</li>
 <li><strong>Smooth RPE&amp;Choroid</strong> applies cross-B-scan surface smoothing to the RPE and choroid curves. Turning it off restores the saved unsmoothed curves. With Single scan mode selected, automatic smoothing after inference is skipped; the smoothing control can still be used separately.</li>
 </ul>
 <p>The sparse data mode control is currently hidden. For a single image or short stack, inference extends the data internally and returns results for the original frames only.</p>
