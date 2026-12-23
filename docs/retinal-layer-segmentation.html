@@ -27,8 +27,8 @@ retina. It runs a deep-learning model on every B-scan, detects the retinal layer
 reconstructs them into smooth curves, and builds a 3-D view of the
 layers across the volume. Everything runs locally. Your data never leave the machine.</p>
 <p>The extension opens its own window, titled <strong>RetinalLayerSegmentation</strong>.</p>
-<p><a href="../assets/img/extensions/retinal-layer-segmentation/mainwindow-current.png"><img alt="Retinal Layer Segmentation. The current empty workspace has controls on the left and four linked views on the right." src="../assets/img/extensions/retinal-layer-segmentation/mainwindow-current.png" /></a></p>
-<p><strong>Retinal Layer Segmentation.</strong> The current empty workspace has controls on the left and four linked views on the right.</p>
+<p><a href="../assets/img/extensions/retinal-layer-segmentation/mainwindow.png"><img alt="Retinal Layer Segmentation window with the File and Save to WS tabs, metadata and segmentation controls, layer list, and four linked image views." src="../assets/img/extensions/retinal-layer-segmentation/mainwindow.png" /></a></p>
+<p><strong>Retinal Layer Segmentation.</strong> The main window places file loading, metadata, segmentation controls and layer visibility on the left, with linked B-scan, en-face and 3-D views on the right.</p>
 <h3 id="what-you-can-do">What you can do</h3>
 <ul>
 <li>Load OCT and OCTA volumes, load any previously saved segmentation.</li>
@@ -78,13 +78,13 @@ workspace, or <strong>Save</strong> to write files.</p>
 <h2 id="the-retinal-layer-segmentation-window">The Retinal Layer Segmentation window</h2>
 <p>The window has two areas. The <strong>left panel</strong> holds everything you operate; the
 <strong>right side</strong> shows four linked views of the data.</p>
-<p><img alt="Current interface with a synthetic geometric volume loaded at frame 16." src="../assets/img/extensions/retinal-layer-segmentation/synthetic-loaded-current.png" /></p>
-<p><strong>Synthetic example.</strong> This <a href="../assets/img/extensions/retinal-layer-segmentation/example-volume.tif">32-frame TIFF stack</a> contains a geometric object, not retinal anatomy. No segmentation or OCTA is loaded; the image illustrates the current views and frame controls, not segmentation results.</p>
-<p><img alt="Current interface with fabricated layer boundaries overlaid on the geometric stack." src="../assets/img/extensions/retinal-layer-segmentation/synthetic-curves-current.png" /></p>
-<p><strong>Fabricated boundaries.</strong> The colored curves were generated separately for illustration and loaded over the same geometric stack. They are not AI predictions or retinal measurements. The 3-D panel remains blank in this capture. The <a href="../assets/img/extensions/retinal-layer-segmentation/example-curves.npy">synthetic curve array</a> is provided for inspection.</p>
+<p><img alt="OCT volume example from 10004.med with retinal layer curves overlaid on the B-scan views and a 3-D layer surface." src="../assets/img/extensions/retinal-layer-segmentation/curves.png" /></p>
+<p><strong>Loaded OCT example.</strong> This screenshot uses <code>10004.med</code> and shows the same retinal B-scan with layer curves in both B-scan panels, an en-face layer projection and the 3-D surface view. The frame indicator shows 182 of 400.</p>
 <h2 id="data-source">Data source</h2>
 <p>The top of the left panel loads input data. It has two tabs.</p>
 <p>Switch between <strong>File</strong> (load) and <strong>Save to WS</strong> (transfer).</p>
+<p><img alt="Data source panel showing OCT, optional OCTA and segmentation file fields, loader settings and the Load Data action." src="../assets/img/extensions/retinal-layer-segmentation/data-source.png" /></p>
+<p><strong>Data source panel.</strong> Set the OCT input, optionally add OCTA or an existing segmentation, and load the selected files together. The Save to WS tab transfers loaded data and segmentation back to the MedICS workspace.</p>
 <h3 id="file-tab">File tab</h3>
 <p>Choose a file for each input with its folder button, or type the path, then click
 <strong>Load Data</strong> to read them together.</p>
@@ -126,7 +126,7 @@ workspace, or <strong>Save</strong> to write files.</p>
 <p>The <strong>setting…</strong> button on the File tab opens <strong>Load Data Settings</strong>. This is where you
 choose which loader function reads each kind of file. Open it when a file is not recognised, or to
 teach the extension a custom format.</p>
-<p><a href="../assets/img/extensions/retinal-layer-segmentation/load-settings-current.png"><img alt="Load Data Settings dialog: a list of loader functions on the left, OCT, OCTA and Seg assignment rows, and a code preview." src="../assets/img/extensions/retinal-layer-segmentation/load-settings-current.png" /></a></p>
+<p><a href="../assets/img/extensions/retinal-layer-segmentation/load-settings.png"><img alt="Load Data Settings dialog with loader functions, OCT, OCTA and Seg assignment rows, file filters and a code preview." src="../assets/img/extensions/retinal-layer-segmentation/load-settings.png" /></a></p>
 <p><strong>Load Data Settings.</strong> Pick a loader function on the left, assign it to OCT, OCTA or Seg, and set the file patterns it should handle.</p>
 <p>How to use it:</p>
 <ol>
@@ -245,54 +245,15 @@ and routed to the right input automatically; you can also drag a variable out of
 <td>Read-only total number of frames in the loaded volume.</td>
 </tr>
 <tr>
-<td>Upate data resolution</td>
-<td>Opens a helper to set or correct the physical resolution (pixel size, scan width/height/depth) so measurements and the 3-D view are to scale. Useful when combining volumes acquired at different scales.</td>
+<td>Metadata</td>
+<td>Opens editable patient and image/study fields for the current volume.</td>
 </tr>
 </tbody>
 </table>
-<h3 id="scan-resolution">Scan Resolution</h3>
-<p><strong>Upate data resolution</strong> opens the <strong>Scan Resolution</strong> dialog. It converts the physical
-size of the scan into a per-pixel resolution so that measurements and the 3-D view are to scale.</p>
-<p><a href="../assets/img/extensions/retinal-layer-segmentation/resolution-current.png"><img alt="Scan Resolution dialog: scan size in mm, axial resolution, and the calculated lateral resolution in width and height." src="../assets/img/extensions/retinal-layer-segmentation/resolution-current.png" /></a></p>
-<p><strong>Scan Resolution.</strong> Enter the physical scan size and the axial resolution; the lateral resolution is calculated as you type.</p>
-<p>Enter the two required values and the lateral resolution updates live. Click <strong>OK</strong> to write the
-new resolution to the loaded data.</p>
-<table>
-<thead>
-<tr>
-<th>Element</th>
-<th>What it does</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Scan size in mm (width, height)</td>
-<td>The physical width and height of the scan in millimetres. Required.</td>
-</tr>
-<tr>
-<td>Axel resolution</td>
-<td>The axial (depth) resolution in <code>mm/pixel</code>, taken from the OCT device specification. Required. Click the <strong>?</strong> button for guidance on finding it.</td>
-</tr>
-<tr>
-<td>Calculated lateral resolution</td>
-<td>Heading for the read-only results below; these are computed from the values above.</td>
-</tr>
-<tr>
-<td>Lateral resolution (width)</td>
-<td>Scan width ÷ image width, in <code>mm/pixel</code>. Read-only.</td>
-</tr>
-<tr>
-<td>Lateral resolution (height)</td>
-<td>Scan height ÷ image height, in <code>mm/pixel</code>. Read-only.</td>
-</tr>
-<tr>
-<td>OK / Cancel</td>
-<td>Apply the new resolution to the data, or close the dialog without changing it.</td>
-</tr>
-</tbody>
-</table>
-<p>The initial axial resolution is <code>0.003 mm/pixel</code>; replace it with the acquisition-specific value. The axial resolution cannot be derived from the image — it is fixed by the OCT
-device. The help button opens a reminder to consult the device specifications.</p>
+<h3 id="metadata">Metadata</h3>
+<p>The <strong>Metadata</strong> button opens an editable patient and image/study record for the loaded volume. The dialog includes patient identifier, name, birth date and sex, plus volume dimensions, modality, description, study date and time, laterality, physical scan size, and axial spacing. Volume dimensions are shown for reference. The source acquisition section is collapsed by default and can be expanded with <strong>Show Source Acquisition</strong>; those source values are read-only. DICOM import does not imply that every tag is exposed.</p>
+<p><img alt="Editable Metadata dialog showing patient information, image and study fields, laterality choices, physical size and axial spacing." src="../assets/img/extensions/retinal-layer-segmentation/metadata.png" /></p>
+<p><strong>Metadata.</strong> Laterality is selected from OD, OS, and Unknown. Physical size is entered as width × height in millimetres; axial spacing is entered in millimetres per pixel. The source acquisition section starts hidden and can be shown on demand. Dates use <code>YYYY-MM-DD</code>. The extension stores edits with the opened volume in its MedImage save/export bundle. This metadata editor is not a claim of full DICOM conformance.</p>
 <h2 id="region-of-interest">Region of interest</h2>
 <p>Restrict processing to a vertical band of each B-scan — this speeds segmentation up and avoids
 the empty space above and below the retina.</p>
@@ -317,7 +278,7 @@ the empty space above and below the retina.</p>
 <h2 id="segmentation-controls">Segmentation controls</h2>
 <p>These controls drive the AI model and the manual refinement. They sit below the data and
 preprocessing groups.</p>
-<p><a href="../assets/img/extensions/retinal-layer-segmentation/segmentation-controls-current.png"><img alt="Segmentation controls. Automatic segmentation options and ROI appear above the manual corrector and interpolation controls; saving is below them." src="../assets/img/extensions/retinal-layer-segmentation/segmentation-controls-current.png" /></a></p>
+<p><a href="../assets/img/extensions/retinal-layer-segmentation/ai-controls.png"><img alt="AI segmentation button, single-scan, smoothing and rodent options, device selector, ROI, correction and interpolation controls." src="../assets/img/extensions/retinal-layer-segmentation/ai-controls.png" /></a></p>
 <p><strong>Segmentation controls.</strong> Automatic segmentation options and ROI appear above the manual corrector and interpolation controls; saving is below them.</p>
 <h3 id="run-ai-segmentation">Run AI Segmentation</h3>
 <p>Runs the deep-learning model on every B-scan and fills in the layer boundaries. If a GPU device
@@ -436,8 +397,8 @@ result to the MedICS workspace instead, use the <strong>Save to WS</strong> tab.
 <p>The <strong>Layer boundaries</strong> group lists every boundary the model can detect. Tick a
 box to show and export that boundary; use the small dropdown next to it to choose how it is drawn
 (dashed or solid line). <strong>Select All</strong> toggles every boundary at once.</p>
-<p><a href="../assets/img/extensions/retinal-layer-segmentation/layer-boundaries-current.png"><img alt="Layer boundaries. Each boundary has a visibility checkbox and a line-style dropdown; Select All is at the bottom." src="../assets/img/extensions/retinal-layer-segmentation/layer-boundaries-current.png" /></a></p>
-<p><strong>Layer boundaries.</strong> Each boundary has a visibility checkbox and a line-style dropdown; Select All is at the bottom.</p>
+<p><a href="../assets/img/extensions/retinal-layer-segmentation/layer-boundaries.png"><img alt="Layer boundaries list with visibility checkboxes, line-style selectors, Select All and Open OCTAnalyzer." src="../assets/img/extensions/retinal-layer-segmentation/layer-boundaries.png" /></a></p>
+<p><strong>Layer boundaries.</strong> Toggle each boundary independently, adjust its line style, or use <strong>Select All</strong>. <strong>Open OCTAnalyzer</strong> opens the companion analysis extension.</p>
 <p><strong>Only the boundaries that default to <em>On</em> are produced by the AI model.</strong> The entries that default to <em>Off</em> — PVD, GCL/IPL, ELM, IZ/RPE and SAT/HAL — are listed for completeness but are <strong>not implemented in the auto-segmentation model</strong>. Ticking one of them does not detect or create a curve; leave them off unless you plan to draw that boundary by hand with the <a href="#corrector">corrector</a>.</p>
 <table>
 <thead>
@@ -609,9 +570,9 @@ them in sync.</p>
 <p>Right-click inside a B-Frame panel to open its context menu. The two panels differ: the
 <strong>Left B-Frame</strong> (OCT / OCTA overlay) focuses on display and export, while the
 <strong>Right B-Frame</strong> (the editable OCT panel) also offers the corrector tools.</p>
-<p><a href="../assets/img/extensions/retinal-layer-segmentation/bframe-menu-left-current.png"><img alt="Left B-Frame context menu: View All, Line weight, the Save image / stack / video entries, and Save to ws." src="../assets/img/extensions/retinal-layer-segmentation/bframe-menu-left-current.png" /></a></p>
+<p><img alt="Left B-Frame context menu with view, line-weight, image and video export, and workspace actions." src="../assets/img/extensions/retinal-layer-segmentation/context-menu-left-bframe.png" /></p>
 <p><strong>Left B-Frame (OCT / OCTA overlay).</strong> Display, export and workspace actions.</p>
-<p><a href="../assets/img/extensions/retinal-layer-segmentation/bframe-menu-right-current.png"><img alt="Right B-Frame context menu: View All, the three corrector tools, the correction modes, Line weight, and Save to ws." src="../assets/img/extensions/retinal-layer-segmentation/bframe-menu-right-current.png" /></a></p>
+<p><img alt="Right B-Frame context menu with the three corrector tools, correction modes, line weight and workspace action." src="../assets/img/extensions/retinal-layer-segmentation/context-menu-right-bframe.png" /></p>
 <p><strong>Right B-Frame (OCT).</strong> Adds the corrector tools and correction modes.</p>
 <p><strong>Left B-Frame (OCT / OCTA overlay)</strong></p>
 <table>
@@ -708,7 +669,7 @@ them in sync.</p>
 editing and workspace transfer.</p>
 <h2 id="status-bar">Status bar</h2>
 <p>The bar along the bottom reports where the pointer is and what the data is.</p>
-<p><a href="../assets/img/extensions/retinal-layer-segmentation/status-current.png"><img alt="Status bar. The status bar reports the loaded volume shape and dtype, along with pointer information when available." src="../assets/img/extensions/retinal-layer-segmentation/status-current.png" /></a></p>
+<p><img alt="Status bar showing pointer coordinates, pixel value, volume shape and data type." src="../assets/img/extensions/retinal-layer-segmentation/status-bar_oct.png" /></p>
 <p><strong>Status bar.</strong> The status bar reports the loaded volume shape and dtype, along with pointer information when available.</p>
 <table>
 <thead>

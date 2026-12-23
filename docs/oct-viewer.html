@@ -22,7 +22,8 @@
     <main class="docs-main">
       <header class="docs-hero"><div class="tag">Documents · Official Extensions</div><h1>OCTAnalyzer</h1><p>Comprehensive OCT viewer tool with visualization and analysis features</p></header>
       <article class="docs-content"><h1 id="octanalyzer-formerly-oct-viewer">OCTAnalyzer (formerly OCT Viewer)</h1>
-<p><img alt="The OCTAnalyzer workspace before loading data." src="../assets/img/extensions/oct-viewer/main-window-current.png" /></p>
+<p><img alt="OCTAnalyzer showing linked B-scans, OCT and OCTA en-face projections, thickness and vessel density maps." src="../assets/img/extensions/oct-viewer/main-window-cua.png" /></p>
+<p><strong>OCTAnalyzer example.</strong> The loaded volume is shown at frame 194 of 400, with slab boundaries on the B-scans and corresponding en-face maps.</p>
 <p>Interactive viewer for optical coherence tomography (OCT) and OCT angiography
 (OCTA) volumes, built as a MedICS extension. Use it to load scans, scroll
 B-scans, generate en-face slabs, overlay layer segmentation, and send volumes
@@ -103,12 +104,13 @@ detected by filename suffix (see <a href="#paired-files">Paired files</a>).</p>
 <p>A volume is expected as a 3-D array <code>(frames, depth, width)</code>. Segmentation is
 a set of per-B-scan layer curves (see <a href="#layer-names">Layer names</a>).</p>
 <h2 id="window-layout">Window layout</h2>
-<p>The left panel has <strong>File</strong> and <strong>Transfer</strong> tabs, followed by frame, resolution, flattening, Analyzer and slab controls. Drag a workspace variable onto the window to load it; the former Workspace selector tab is hidden. <strong>Transfer</strong> sends loaded data back to the workspace.</p>
+<p>The left panel has <strong>File</strong> and <strong>Transfer</strong> tabs, followed by frame, metadata, flattening, Analyzer and slab controls. Drag a workspace variable onto the window to load it; the former Workspace selector tab is hidden. <strong>Transfer</strong> sends loaded data back to the workspace.</p>
 <p>The <strong>Analyzer</strong> checkboxes below Flatten show or hide OCT Enface, OCTA Enface, Thickness, Vessel Density and Skeleton panels. Other analyzer controls are currently hidden. Only OCT and OCTA are enabled initially. Hover over the sidebar controls and panel tools for descriptions. Hiding a panel retains it for reopening; changes made while hidden are applied when it is shown again.</p>
 <p>The status bar (green) shows load progress, mouse coordinates, pixel
 intensity, and volume shape.</p>
 <h2 id="load-data">Load data</h2>
-<p><img alt="Current File, frame, Flatten and Analyzer controls." src="../assets/img/extensions/oct-viewer/sidebar-current.png" /></p>
+<p><img alt="File, frame, Metadata, Flatten, Analyzer and slab controls." src="../assets/img/extensions/oct-viewer/data-and-slabs-cua.png" /></p>
+<p><strong>Controls.</strong> Use the analyzer checkboxes to show OCT Enface, OCTA Enface, Thickness and Vessel Density panels. Select a slab in the anatomical grid below.</p>
 <h3 id="from-the-workspace">From the workspace</h3>
 <p><strong>Drag a variable</strong> from the MedICS variables panel onto the
 window (<code>ws.variable_name</code>). Volumes load as OCT/OCTA; curve dictionaries
@@ -140,20 +142,10 @@ or lab-specific formats.</p>
 looked up automatically (for example <code>.foct</code> ↔ <code>.ssada</code>, <code>oct.dcm</code> ↔
 <code>octa.dcm</code>). The same idea applies to segmentation files named
 <code>*seg.mat</code>, <code>*_seg.mat</code>, <code>*segmentation.dcm</code>, and similar.</p>
-<h2 id="worked-example-browse-and-transfer-a-synthetic-stack">Worked example: browse and transfer a synthetic stack</h2>
-<p>Download the <a href="../assets/img/extensions/oct-viewer/example-volume.tif">synthetic TIFF stack</a>. It contains 32 frames of 128 x 128 pixels and depicts a geometric object, not retinal anatomy. No OCTA volume or layer segmentation is included.</p>
-<ol>
-<li>Import the TIFF as a three-dimensional variable into the MedICS workspace. For example, in Volume Viewer select <strong>File &gt; Load Volume...</strong>, then use the volume card's <strong>Save to Workspace</strong> button and name the variable <code>synthetic_volume</code>. The workspace should show shape <code>(32, 128, 128)</code> and type <code>uint8</code>.</li>
-<li>Open <strong>OCTAnalyzer</strong> and drag <code>synthetic_volume</code> from the Variables panel onto the window. The left B-scan pane displays the first frame; the frame counter reports 32 frames.</li>
-<li>Set <strong>Frame</strong> to <code>16</code>. The displayed circle grows compared with frame 1, reflecting the changing cross-section of the synthetic object. Use the frame control to inspect other slices.</li>
-</ol>
-<p><img alt="Current OCTAnalyzer interface showing frame 16 of the synthetic stack." src="../assets/img/extensions/oct-viewer/example-loaded-current.png" /></p>
-<p>The geometric stack has no OCTA or segmentation; empty projection panels do not represent retinal results.</p>
-<ol start="4">
-<li>Open <strong>Transfer</strong>. Enter <code>oct_example_copy</code> in the OCT field and click its <strong>&gt;&gt;</strong> button. The Variables panel shows the new variable with shape <code>(32, 128, 128)</code> and type <code>uint8</code>.</li>
-</ol>
-<p><img alt="Current Transfer tab with default variable names and send buttons." src="../assets/img/extensions/oct-viewer/transfer-current.png" /></p>
-<p>This example verifies loading, frame navigation and workspace transfer. Because no segmentation or OCTA is loaded, it does not demonstrate a retinal slab or flow projection; use suitable paired data and layer boundaries for those features.</p>
+<h2 id="worked-example-browse-a-loaded-oct-volume">Worked example: browse a loaded OCT volume</h2>
+<p>The workspace screenshot shows a 400-frame OCT volume with paired OCTA and layer boundaries. Use <strong>Frame</strong> to navigate the B-scans; the crosshairs on the en-face views indicate the current positions. Select a slab in the sidebar to change the shared projection boundaries, or use a panel's slab button to choose a local preset.</p>
+<p>Open <strong>Transfer</strong> to send loaded OCT, OCTA or segmentation data to the MedICS workspace under the names shown in that tab.</p>
+<p><img alt="Transfer tab with variable names and send buttons." src="../assets/img/extensions/oct-viewer/transfer-current.png" /></p>
 <h2 id="navigate-the-volume">Navigate the volume</h2>
 <h3 id="frame-control">Frame control</h3>
 <ul>
@@ -194,11 +186,11 @@ formula.</p>
 </tr>
 <tr>
 <td>Vascular (OCTA)</td>
-<td>SVC, DVC, NFLP, GCLP, ICP, DCP</td>
+<td>SVC, DVC, NFLP, GCLP, ICP, DCP, Sub</td>
 </tr>
 <tr>
 <td>Layers</td>
-<td>NFL, GCIPL, INL, OPL, ONL, EZ, IZ, RPE</td>
+<td>NFL, GCIPL, INL, OPL, ONL, EZRPE, EZ, IZ, RPE</td>
 </tr>
 <tr>
 <td>Choroid</td>
@@ -206,11 +198,11 @@ formula.</p>
 </tr>
 </tbody>
 </table>
-<p><strong>Retina</strong> (ILM → EZ) is selected by default.</p>
+<p><strong>Retina</strong> (ILM to RPEBM) is selected by default. Inner spans ILM to INLOPL, Outer spans INLOPL to RPEBM, Sub spans OPLONL to RPEBM, and EZRPE spans EZ to RPEBM.</p>
 <p>Each preset is a linear combination of two layer surfaces plus a pixel
 offset, for example:</p>
 <pre><code class="language-text">upper = 1.0 × ILM + 0.0 × ILM + 0
-lower = 1.0 × EZ  + 0.0 × ILM + 0
+lower = 1.0 × RPEBM  + 0.0 × ILM + 0
 </code></pre>
 <p>You can mix two layers (ratios need not sum to 1) and shift the surface in
 depth with the <strong>+ offset</strong> spin boxes. Sidebar choices set the global slab and B-scan overlay. A panel follows that slab until its own slab button selects a local preset or <strong>Custom</strong>. Custom exposes that panel's independent upper and lower curves and offsets; other panels are unaffected.</p>
@@ -357,16 +349,8 @@ this viewer displays and uses those results.</p>
 <p>Flattening can take a few seconds on large volumes; a progress dialog is
 shown. Segmentation curves are updated to stay aligned with the flattened
 data.</p>
-<h2 id="scan-resolution">Scan resolution</h2>
-<p>Click <strong>Update data resolution</strong> to set:</p>
-<ul>
-<li>scan width and height in millimetres</li>
-<li>axial (depth) sampling in millimetres per pixel</li>
-</ul>
-<p>Lateral pixel size is computed from scan size ÷ number of A-scans / B-scans.
-The initial axial sampling is <code>0.003 mm/pixel</code>; enter the acquisition-specific value. Axial resolution is a device specification — use the help button in the dialog
-if you are unsure. Correct calibration matters if you later quantify
-thickness or export to other MedICS tools. Thickness maps display millimetres; ETDRS thickness metrics are reported in micrometres.</p>
+<h2 id="metadata-and-physical-size">Metadata and physical size</h2>
+<p>Click <strong>Metadata</strong> to review and edit patient and image/study information, laterality, physical scan width and height, and axial spacing. Source acquisition information is hidden by default and can be expanded for read-only review. Set physical size and axial spacing to the acquisition values so thickness measurements and ETDRS metrics use the correct scale. Thickness display limits and ETDRS thickness values are in micrometres.</p>
 <h2 id="send-data-to-the-workspace">Send data to the workspace</h2>
 <p>On the <strong>Transfer</strong> tab:</p>
 <ol>
@@ -462,18 +446,21 @@ segmentation, quantification, custom scripts).</p>
 </tbody>
 </table>
 <h2 id="vessel-skeleton-and-projection-defaults">Vessel skeleton and projection defaults</h2>
-<p><strong>Skeleton</strong> thresholds the selected OCTA slab projection, skeletonizes the vessel mask, and removes 2-D 8-connected skeleton components of five pixels or fewer. The remaining native-resolution skeleton is used for its pixel-count metric. Vessel Density and Skeleton default to <strong>Maximum</strong> projection; the currently hidden Fractal Dimension panel defaults to <strong>Mean</strong>. Projection choices are retained when a panel is hidden and reopened during the same viewer session.</p>
+<p>The Vessel Skeleton analyzer is currently hidden. It thresholds the selected OCTA slab projection, skeletonizes the vessel mask, and removes 2-D 8-connected skeleton components of five pixels or fewer. The remaining native-resolution skeleton is used for its pixel-count metric. Vessel Density and Skeleton default to <strong>Maximum</strong> projection; the currently hidden Fractal Dimension panel defaults to <strong>Mean</strong>. Projection choices are retained when a panel is hidden and reopened during the same viewer session.</p>
 <h2 id="etdrs-statistics-and-hidden-analyzers">ETDRS statistics and hidden analyzers</h2>
 <p>Each en-face context menu includes <strong>ETDRS gride</strong> with <strong>show gride</strong> and
 <strong>export metrics</strong>. The grid shows the nine 1/3/6 mm ETDRS sectors and their
 current values. Values update when the input, slab or projection changes.
 Transpose and display contrast do not change the measurements. Native OCT/OCTA
 panels also support repositioning the grid with <strong>Draw Center Point</strong>.</p>
+<p><img alt="ETDRS grid over the vessel density map, showing sector values and the whole-image vessel fraction." src="../assets/img/extensions/oct-viewer/ETDRS.png" /></p>
+<p><strong>ETDRS example.</strong> The Vessel Density panel displays the central, inner and outer sector values over the en-face map. <strong>Whole</strong> reports the vessel fraction across the valid image.</p>
 <p>CSV exports contain all nine sectors plus <strong>Whole</strong>, which includes the entire
 valid image, including pixels outside the outer ring. Empty/unavailable sectors
-contain NaN. Set the scan width and height correctly in <strong>Update data resolution</strong>
-before exporting physical areas. Temporal/nasal labels use the segmentation's
-<code>eye_side</code> metadata when available, otherwise OD; the CSV records the convention.</p>
+contain NaN. Set the scan width and height correctly in <strong>Metadata</strong>
+before exporting physical areas. Temporal and nasal labels follow the volume's
+laterality, or the segmentation's <code>eye_side</code> when volume laterality is unavailable.
+When laterality is unknown, the grid is drawn without temporal and nasal labels.</p>
 <table>
 <thead>
 <tr>

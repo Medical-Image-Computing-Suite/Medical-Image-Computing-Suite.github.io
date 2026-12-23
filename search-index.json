@@ -735,7 +735,7 @@
    "section": "Overview",
    "id": "overview",
    "url": "docs/retinal-layer-segmentation.html#overview",
-   "text": "Overview Retinal Layer Segmentation runs on OCT volume for segmenting retina. It runs a deep-learning model on every B-scan, detects the retinal layer boundaries, reconstructs them into smooth curves, and builds a 3-D view of the layers across the volume. Everything runs locally. Your data never leave the machine. The extension opens its own window, titled RetinalLayerSegmentation . Retinal Layer Segmentation. The current empty workspace has controls on the left and four linked views on the right."
+   "text": "Overview Retinal Layer Segmentation runs on OCT volume for segmenting retina. It runs a deep-learning model on every B-scan, detects the retinal layer boundaries, reconstructs them into smooth curves, and builds a 3-D view of the layers across the volume. Everything runs locally. Your data never leave the machine. The extension opens its own window, titled RetinalLayerSegmentation . Retinal Layer Segmentation. The main window places file loading, metadata, segmentation controls and layer visibility on the left, with linked B-scan, en-face and 3-D views on the right."
   },
   {
    "page": "docs/retinal-layer-segmentation.html",
@@ -855,7 +855,7 @@
    "section": "The Retinal Layer Segmentation window",
    "id": "the-retinal-layer-segmentation-window",
    "url": "docs/retinal-layer-segmentation.html#the-retinal-layer-segmentation-window",
-   "text": "The Retinal Layer Segmentation window The window has two areas. The left panel holds everything you operate; the right side shows four linked views of the data. Synthetic example. This 32-frame TIFF stack contains a geometric object, not retinal anatomy. No segmentation or OCTA is loaded; the image illustrates the current views and frame controls, not segmentation results. Fabricated boundaries. The colored curves were generated separately for illustration and loaded over the same geometric stack. They are not AI predictions or retinal measurements. The 3-D panel remains blank in this capture."
+   "text": "The Retinal Layer Segmentation window The window has two areas. The left panel holds everything you operate; the right side shows four linked views of the data. Loaded OCT example. This screenshot uses 10004.med and shows the same retinal B-scan with layer curves in both B-scan panels, an en-face layer projection and the 3-D surface view. The frame indicator shows 182 of 400."
   },
   {
    "page": "docs/retinal-layer-segmentation.html",
@@ -863,7 +863,7 @@
    "section": "Data source",
    "id": "data-source",
    "url": "docs/retinal-layer-segmentation.html#data-source",
-   "text": "Data source The top of the left panel loads input data. It has two tabs. Switch between File (load) and Save to WS (transfer)."
+   "text": "Data source The top of the left panel loads input data. It has two tabs. Switch between File (load) and Save to WS (transfer). Data source panel. Set the OCT input, optionally add OCTA or an existing segmentation, and load the selected files together. The Save to WS tab transfers loaded data and segmentation back to the MedICS workspace."
   },
   {
    "page": "docs/retinal-layer-segmentation.html",
@@ -903,15 +903,15 @@
    "section": "Frame & resolution",
    "id": "frame-resolution",
    "url": "docs/retinal-layer-segmentation.html#frame-resolution",
-   "text": "Frame & resolution Control What it does Frame The B-scan currently shown. Use mouse wheel or use the arrows to move through the volume; every view follows. total Read-only total number of frames in the loaded volume. Upate data resolution Opens a helper to set or correct the physical resolution (pixel size, scan width/height/depth) so measurements and the 3-D view are to scale. Useful when combining volumes acquired at different scales."
+   "text": "Frame & resolution Control What it does Frame The B-scan currently shown. Use mouse wheel or use the arrows to move through the volume; every view follows. total Read-only total number of frames in the loaded volume. Metadata Opens editable patient and image/study fields for the current volume."
   },
   {
    "page": "docs/retinal-layer-segmentation.html",
    "pageTitle": "RetinalLayerSegmentation",
-   "section": "Scan Resolution",
-   "id": "scan-resolution",
-   "url": "docs/retinal-layer-segmentation.html#scan-resolution",
-   "text": "Scan Resolution Upate data resolution opens the Scan Resolution dialog. It converts the physical size of the scan into a per-pixel resolution so that measurements and the 3-D view are to scale. Scan Resolution. Enter the physical scan size and the axial resolution; the lateral resolution is calculated as you type. Enter the two required values and the lateral resolution updates live. Click OK to write the new resolution to the loaded data. Element What it does Scan size in mm (width, height) The physical width and height of the scan in millimetres. Required. Axel resolution The axial (depth) r"
+   "section": "Metadata",
+   "id": "metadata",
+   "url": "docs/retinal-layer-segmentation.html#metadata",
+   "text": "Metadata The Metadata button opens an editable patient and image/study record for the loaded volume. The dialog includes patient identifier, name, birth date and sex, plus volume dimensions, modality, description, study date and time, laterality, physical scan size, and axial spacing. Volume dimensions are shown for reference. The source acquisition section is collapsed by default and can be expanded with Show Source Acquisition ; those source values are read-only. DICOM import does not imply that every tag is exposed. Metadata. Laterality is selected from OD, OS, and Unknown. Physical size is"
   },
   {
    "page": "docs/retinal-layer-segmentation.html",
@@ -1007,7 +1007,7 @@
    "section": "Layer boundaries",
    "id": "layer-boundaries",
    "url": "docs/retinal-layer-segmentation.html#layer-boundaries",
-   "text": "Layer boundaries The Layer boundaries group lists every boundary the model can detect. Tick a box to show and export that boundary; use the small dropdown next to it to choose how it is drawn (dashed or solid line). Select All toggles every boundary at once. Layer boundaries. Each boundary has a visibility checkbox and a line-style dropdown; Select All is at the bottom. Only the boundaries that default to On are produced by the AI model. The entries that default to Off — PVD, GCL/IPL, ELM, IZ/RPE and SAT/HAL — are listed for completeness but are not implemented in the auto-segmentation model ."
+   "text": "Layer boundaries The Layer boundaries group lists every boundary the model can detect. Tick a box to show and export that boundary; use the small dropdown next to it to choose how it is drawn (dashed or solid line). Select All toggles every boundary at once. Layer boundaries. Toggle each boundary independently, adjust its line style, or use Select All . Open OCTAnalyzer opens the companion analysis extension. Only the boundaries that default to On are produced by the AI model. The entries that default to Off — PVD, GCL/IPL, ELM, IZ/RPE and SAT/HAL — are listed for completeness but are not impl"
   },
   {
    "page": "docs/retinal-layer-segmentation.html",
@@ -2295,7 +2295,7 @@
    "section": "Window layout",
    "id": "window-layout",
    "url": "docs/oct-viewer.html#window-layout",
-   "text": "Window layout The left panel has File and Transfer tabs, followed by frame, resolution, flattening, Analyzer and slab controls. Drag a workspace variable onto the window to load it; the former Workspace selector tab is hidden. Transfer sends loaded data back to the workspace. The Analyzer checkboxes below Flatten show or hide OCT Enface, OCTA Enface, Thickness, Vessel Density and Skeleton panels. Other analyzer controls are currently hidden. Only OCT and OCTA are enabled initially. Hover over the sidebar controls and panel tools for descriptions. Hiding a panel retains it for reopening; change"
+   "text": "Window layout The left panel has File and Transfer tabs, followed by frame, metadata, flattening, Analyzer and slab controls. Drag a workspace variable onto the window to load it; the former Workspace selector tab is hidden. Transfer sends loaded data back to the workspace. The Analyzer checkboxes below Flatten show or hide OCT Enface, OCTA Enface, Thickness, Vessel Density and Skeleton panels. Other analyzer controls are currently hidden. Only OCT and OCTA are enabled initially. Hover over the sidebar controls and panel tools for descriptions. Hiding a panel retains it for reopening; changes "
   },
   {
    "page": "docs/oct-viewer.html",
@@ -2303,7 +2303,7 @@
    "section": "Load data",
    "id": "load-data",
    "url": "docs/oct-viewer.html#load-data",
-   "text": "Load data"
+   "text": "Load data Controls. Use the analyzer checkboxes to show OCT Enface, OCTA Enface, Thickness and Vessel Density panels. Select a slab in the anatomical grid below."
   },
   {
    "page": "docs/oct-viewer.html",
@@ -2340,10 +2340,10 @@
   {
    "page": "docs/oct-viewer.html",
    "pageTitle": "OCTAnalyzer (formerly OCT Viewer)",
-   "section": "Worked example: browse and transfer a synthetic stack",
-   "id": "worked-example-browse-and-transfer-a-synthetic-stack",
-   "url": "docs/oct-viewer.html#worked-example-browse-and-transfer-a-synthetic-stack",
-   "text": "Worked example: browse and transfer a synthetic stack Download the synthetic TIFF stack . It contains 32 frames of 128 x 128 pixels and depicts a geometric object, not retinal anatomy. No OCTA volume or layer segmentation is included. Import the TIFF as a three-dimensional variable into the MedICS workspace. For example, in Volume Viewer select File > Load Volume... , then use the volume card's Save to Workspace button and name the variable synthetic_volume . The workspace should show shape (32, 128, 128) and type uint8 . Open OCTAnalyzer and drag synthetic_volume from the Variables panel onto"
+   "section": "Worked example: browse a loaded OCT volume",
+   "id": "worked-example-browse-a-loaded-oct-volume",
+   "url": "docs/oct-viewer.html#worked-example-browse-a-loaded-oct-volume",
+   "text": "Worked example: browse a loaded OCT volume The workspace screenshot shows a 400-frame OCT volume with paired OCTA and layer boundaries. Use Frame to navigate the B-scans; the crosshairs on the en-face views indicate the current positions. Select a slab in the sidebar to change the shared projection boundaries, or use a panel's slab button to choose a local preset. Open Transfer to send loaded OCT, OCTA or segmentation data to the MedICS workspace under the names shown in that tab."
   },
   {
    "page": "docs/oct-viewer.html",
@@ -2399,7 +2399,7 @@
    "section": "Presets",
    "id": "presets",
    "url": "docs/oct-viewer.html#presets",
-   "text": "Presets Group Slabs Regions Vitreous, Retina, Inner, Outer, Choroid Vascular (OCTA) SVC, DVC, NFLP, GCLP, ICP, DCP Layers NFL, GCIPL, INL, OPL, ONL, EZ, IZ, RPE Choroid CC, Sattler, Haller Retina (ILM → EZ) is selected by default. Each preset is a linear combination of two layer surfaces plus a pixel offset, for example: upper = 1.0 × ILM + 0.0 × ILM + 0 lower = 1.0 × EZ + 0.0 × ILM + 0 You can mix two layers (ratios need not sum to 1) and shift the surface in depth with the + offset spin boxes. Sidebar choices set the global slab and B-scan overlay. A panel follows that slab until its own sla"
+   "text": "Presets Group Slabs Regions Vitreous, Retina, Inner, Outer, Choroid Vascular (OCTA) SVC, DVC, NFLP, GCLP, ICP, DCP, Sub Layers NFL, GCIPL, INL, OPL, ONL, EZRPE, EZ, IZ, RPE Choroid CC, Sattler, Haller Retina (ILM to RPEBM) is selected by default. Inner spans ILM to INLOPL, Outer spans INLOPL to RPEBM, Sub spans OPLONL to RPEBM, and EZRPE spans EZ to RPEBM. Each preset is a linear combination of two layer surfaces plus a pixel offset, for example: upper = 1.0 × ILM + 0.0 × ILM + 0 lower = 1.0 × RPEBM + 0.0 × ILM + 0 You can mix two layers (ratios need not sum to 1) and shift the surface in dept"
   },
   {
    "page": "docs/oct-viewer.html",
@@ -2444,10 +2444,10 @@
   {
    "page": "docs/oct-viewer.html",
    "pageTitle": "OCTAnalyzer (formerly OCT Viewer)",
-   "section": "Scan resolution",
-   "id": "scan-resolution",
-   "url": "docs/oct-viewer.html#scan-resolution",
-   "text": "Scan resolution Click Update data resolution to set: scan width and height in millimetres axial (depth) sampling in millimetres per pixel Lateral pixel size is computed from scan size ÷ number of A-scans / B-scans. The initial axial sampling is 0.003 mm/pixel ; enter the acquisition-specific value. Axial resolution is a device specification — use the help button in the dialog if you are unsure. Correct calibration matters if you later quantify thickness or export to other MedICS tools. Thickness maps display millimetres; ETDRS thickness metrics are reported in micrometres."
+   "section": "Metadata and physical size",
+   "id": "metadata-and-physical-size",
+   "url": "docs/oct-viewer.html#metadata-and-physical-size",
+   "text": "Metadata and physical size Click Metadata to review and edit patient and image/study information, laterality, physical scan width and height, and axial spacing. Source acquisition information is hidden by default and can be expanded for read-only review. Set physical size and axial spacing to the acquisition values so thickness measurements and ETDRS metrics use the correct scale. Thickness display limits and ETDRS thickness values are in micrometres."
   },
   {
    "page": "docs/oct-viewer.html",
@@ -2519,7 +2519,7 @@
    "section": "Vessel skeleton and projection defaults",
    "id": "vessel-skeleton-and-projection-defaults",
    "url": "docs/oct-viewer.html#vessel-skeleton-and-projection-defaults",
-   "text": "Vessel skeleton and projection defaults Skeleton thresholds the selected OCTA slab projection, skeletonizes the vessel mask, and removes 2-D 8-connected skeleton components of five pixels or fewer. The remaining native-resolution skeleton is used for its pixel-count metric. Vessel Density and Skeleton default to Maximum projection; the currently hidden Fractal Dimension panel defaults to Mean . Projection choices are retained when a panel is hidden and reopened during the same viewer session."
+   "text": "Vessel skeleton and projection defaults The Vessel Skeleton analyzer is currently hidden. It thresholds the selected OCTA slab projection, skeletonizes the vessel mask, and removes 2-D 8-connected skeleton components of five pixels or fewer. The remaining native-resolution skeleton is used for its pixel-count metric. Vessel Density and Skeleton default to Maximum projection; the currently hidden Fractal Dimension panel defaults to Mean . Projection choices are retained when a panel is hidden and reopened during the same viewer session."
   },
   {
    "page": "docs/oct-viewer.html",
@@ -2527,7 +2527,7 @@
    "section": "ETDRS statistics and hidden analyzers",
    "id": "etdrs-statistics-and-hidden-analyzers",
    "url": "docs/oct-viewer.html#etdrs-statistics-and-hidden-analyzers",
-   "text": "ETDRS statistics and hidden analyzers Each en-face context menu includes ETDRS gride with show gride and export metrics . The grid shows the nine 1/3/6 mm ETDRS sectors and their current values. Values update when the input, slab or projection changes. Transpose and display contrast do not change the measurements. Native OCT/OCTA panels also support repositioning the grid with Draw Center Point . CSV exports contain all nine sectors plus Whole , which includes the entire valid image, including pixels outside the outer ring. Empty/unavailable sectors contain NaN. Set the scan width and height c"
+   "text": "ETDRS statistics and hidden analyzers Each en-face context menu includes ETDRS gride with show gride and export metrics . The grid shows the nine 1/3/6 mm ETDRS sectors and their current values. Values update when the input, slab or projection changes. Transpose and display contrast do not change the measurements. Native OCT/OCTA panels also support repositioning the grid with Draw Center Point . ETDRS example. The Vessel Density panel displays the central, inner and outer sector values over the en-face map. Whole reports the vessel fraction across the valid image. CSV exports contain all nine"
   },
   {
    "page": "docs/volume-viewer.html",
