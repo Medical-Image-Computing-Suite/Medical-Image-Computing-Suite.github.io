@@ -219,7 +219,7 @@
     }
 
     function pipCommand() {
-      return "pip install medics";
+      return "python -m pip install medics";
     }
 
     function uvCommand() {
