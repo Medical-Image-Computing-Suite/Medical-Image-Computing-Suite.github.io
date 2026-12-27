@@ -695,7 +695,7 @@
    "section": "Use MedICS from another agent",
    "id": "other-agents",
    "url": "docs/ai-assistant.html#other-agents",
-   "text": "Use MedICS from another agent Other coding and research agents can use MedICS through its installable Agent Skill and the medics command-line interface. Installing the Skill does not install the MedICS runtime. MedICS requires Python 3.11 or later; install the runtime separately, then make its medics command available in the agent's terminal. Use the official desktop installer , or install from PyPI in an existing Python 3.11+ environment: python -m pip install medics medics --help Install the Skill from the standalone repository: npx skills add Medical-Image-Computing-Suite/MedICS_Skill --ski"
+   "text": "Use MedICS from another agent Install the runtime from the official desktop installer , or in a Python 3.11+ environment run python -m pip install medics . Skill installation does not install the runtime. Codex project install npx skills add Medical-Image-Computing-Suite/MedICS_Skill --skill medics --agent codex --project Claude Code project install npx skills add Medical-Image-Computing-Suite/MedICS_Skill --skill medics --agent claude-code --project On Windows PowerShell, use npx.cmd if needed. Start a new agent session after installation. Keep MedICS open when the agent needs the live GUI wo"
   },
   {
    "page": "docs/retinal-layer-segmentation.html",

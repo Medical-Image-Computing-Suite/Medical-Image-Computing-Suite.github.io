@@ -193,18 +193,13 @@ prompt — instructions, personality, notes about you, long-term memory and more
 
 
 <h3 id="other-agents">Use MedICS from another agent</h3>
-<p>Other coding and research agents can use MedICS through its installable <strong>Agent Skill</strong> and the <code>medics</code> command-line interface. Installing the Skill does not install the MedICS runtime. MedICS requires Python 3.11 or later; install the runtime separately, then make its <code>medics</code> command available in the agent's terminal.</p>
-<ol class="plain">
-<li>Use the <a href="../get-started.html">official desktop installer</a>, or install from PyPI in an existing Python 3.11+ environment:</li>
-</ol>
-<pre><code>python -m pip install medics
-medics --help</code></pre>
-<ol class="plain" start="2">
-<li>Install the Skill from the standalone repository:</li>
-</ol>
-<pre><code>npx skills add Medical-Image-Computing-Suite/MedICS_Skill --skill medics</code></pre>
-<p>On Windows PowerShell, use <code>npx.cmd</code> if the shell blocks the <code>npx</code> script.</p>
-<p>After the agent loads the Skill, it can list the installed tool schemas and call a tool by name:</p>
+<p>Install the runtime from the <a href="../get-started.html">official desktop installer</a>, or in a Python 3.11+ environment run <code>python -m pip install medics</code>. Skill installation does not install the runtime.</p>
+<p><strong>Codex project install</strong></p>
+<pre><code>npx skills add Medical-Image-Computing-Suite/MedICS_Skill --skill medics --agent codex --project</code></pre>
+<p><strong>Claude Code project install</strong></p>
+<pre><code>npx skills add Medical-Image-Computing-Suite/MedICS_Skill --skill medics --agent claude-code --project</code></pre>
+<p>On Windows PowerShell, use <code>npx.cmd</code> if needed. Start a new agent session after installation. Keep MedICS open when the agent needs the live GUI workspace; see the <a href="https://github.com/Medical-Image-Computing-Suite/MedICS_Skill/tree/main/skills/medics">Skill guide</a>.</p>
+<p>After the agent loads the Skill, it can list schemas and call a tool:</p>
 <pre><code>medics tool
 medics tool ui_state --args-json '{}'</code></pre>
 <p>Keep the MedICS desktop app running when the agent needs the current GUI session. In that mode, CLI calls share the live workspace and permission rules; actions that need approval appear in MedICS. Without a running GUI, the CLI uses a separate headless runtime, so it cannot access in-memory GUI state and tools that require a desktop session will report that limitation.</p>
